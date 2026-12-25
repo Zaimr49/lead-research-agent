@@ -1,0 +1,65 @@
+"""Scores the agent on made-up websites whose right answers are known.
+
+python -m evals.run --models claude-haiku-5-5 claude-sonnet-5-6 --repeat 2
+"""
+import argparse
+import asyncio
+import json
+from pathlib import Path
+
+from lead_agent.agent import DEFAULT_MODEL, research
+from lead_agent.models import load_criteria
+from lead_agent.sites import SavedSite, load_cases
+
+HERE = Path(__file__).parent
+AT_ONCE = 6
+
+
+async def run_case(case, model, criteria, gate, judge):
+    async with gate:
+        result = await research(SavedSite(case["home"], case["pages"]), criteria, model, use_judge=judge)
+    answers = {f.criterion: f.answer for f in result.report.findings} if result.report else {}
+    wrong = {
+        k: {"expected": v, "got": answers.get(k, "none")}
+        for k, v in case["expected"].items() if answers.get(k) != v
+    }
+    return {"case": case["name"], "wrong": wrong, "rejected": result.rejected_reports, "pages": result.pages_read,
+            "seconds": result.seconds, "cost": result.cost_usd, "trace": result.trace_id, "error": result.error}
+
+
+def summarise(model, judge, rows, per_case):
+    total = len(rows) * per_case
+    wrong = [w for r in rows for w in r["wrong"].values()]
+    # The costly mistake: stating yes or no when the truth is something else.
+    false_claims = sum(w["got"] in ("yes", "no") for w in wrong)
+    return {
+        "model": model, "judge": judge, "runs": len(rows), "correct": f"{total - len(wrong)}/{total}",
+        "false_claims": false_claims, "missed": len(wrong) - false_claims,
+        "reports_rejected": sum(r["rejected"] for r in rows), "errors": sum(bool(r["error"]) for r in rows),
+        "average_seconds": round(sum(r["seconds"] for r in rows) / len(rows), 1),
+        "average_cost_usd": round(sum(r["cost"] for r in rows) / len(rows), 4),
+    }
+
+
+async def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--models", nargs="+", default=[DEFAULT_MODEL])
+    parser.add_argument("--repeat", type=int, default=1)
+    parser.add_argument("--no-judge", action="store_true", help="Turn off the second evidence check")
+    args = parser.parse_args()
+    criteria, cases = load_criteria(HERE.parent / "icp.json"), load_cases(HERE / "cases.json")
+    gate = asyncio.Semaphore(AT_ONCE)
+    report = []
+    for model in args.models:
+        rows = await asyncio.gather(*(run_case(c, model, criteria, gate, not args.no_judge) for c in cases for _ in range(args.repeat)))
+        summary = summarise(model, not args.no_judge, rows, len(criteria))
+        report.append({**summary, "cases": rows})
+        print(json.dumps(summary, indent=2))
+        for r in rows:
+            if r["wrong"] or r["error"]:
+                print(f"  {r['case']}: {json.dumps(r['wrong'])} {r['error']} (trace {r['trace']})")
+    (HERE / "results.json").write_text(json.dumps(report, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
