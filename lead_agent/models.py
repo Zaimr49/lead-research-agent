@@ -17,13 +17,13 @@ class Criterion(BaseModel):
 class Finding(BaseModel):
     criterion: str
     answer: Answer
-    quote: str = Field(default="", description="Exact words from the page. Empty when unknown.")
+    quote: str = Field(default="", description="Exact words from the page, as a full phrase of at least 12 characters. Empty when unknown.")
     url: str = Field(default="", description="The page the quote is on. Empty when unknown.")
 
 
 class Report(BaseModel):
     summary: str = Field(description="One sentence on what the company does.")
-    findings: list[Finding]
+    findings: list[Finding] = Field(description="One finding for every criterion, including the unknown ones.")
 
 
 def load_criteria(path: str | Path) -> list[Criterion]:

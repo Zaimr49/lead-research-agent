@@ -18,7 +18,8 @@ def problems(report: Report, criteria: list[Criterion], pages: dict[str, Page]) 
     wanted, given = [c.id for c in criteria], [f.criterion for f in report.findings]
     if sorted(wanted) != sorted(given):
         found.append(f"Answer each criterion exactly once: {', '.join(wanted)}.")
-    by_url = {url.rstrip("/"): page for url, page in pages.items()}
+    # A page can be cited by the address asked for or the one it redirected to.
+    by_url = {u.rstrip("/"): page for asked, page in pages.items() for u in (asked, page.url)}
     for f in report.findings:
         if f.answer == "unknown":
             continue

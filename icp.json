@@ -1,7 +1,7 @@
 {
   "criteria": [
-    {"id": "b2b_software", "question": "Does the company sell software to other businesses?", "must": true},
-    {"id": "public_pricing", "question": "Does the company publish its own prices on its website? A statement that prices are only given on request means no.", "must": false},
-    {"id": "sales_team", "question": "Does the company have a sales team now, or is it hiring one now?", "must": true}
+    {"id": "b2b_software", "question": "Is the company's main product software that other businesses use for their work?", "must": true},
+    {"id": "public_pricing", "question": "Does the website show what the company's own product costs? If prices are only given on request, the answer is no.", "must": false},
+    {"id": "sales_team", "question": "Does the company employ its own salespeople today?", "must": true}
   ]
 }

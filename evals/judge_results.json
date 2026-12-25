@@ -1,0 +1,7 @@
+{
+  "model": "claude-haiku-5-5",
+  "checks": 60,
+  "correct": 57,
+  "bad_evidence_accepted": 3,
+  "good_evidence_rejected": 0
+}

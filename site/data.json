@@ -1,0 +1,775 @@
+{
+ "criteria": [
+  {
+   "id": "b2b_software",
+   "question": "Is the company's main product software that other businesses use for their work?",
+   "must": true
+  },
+  {
+   "id": "public_pricing",
+   "question": "Does the website show what the company's own product costs? If prices are only given on request, the answer is no.",
+   "must": false
+  },
+  {
+   "id": "sales_team",
+   "question": "Does the company employ its own salespeople today?",
+   "must": true
+  }
+ ],
+ "runs": [
+  {
+   "id": "20261226-031153-4e14e1",
+   "company": "evaboot.com",
+   "test": null,
+   "model": "claude-haiku-5-5",
+   "verdict": "needs review",
+   "report": {
+    "summary": "Evaboot is a Chrome extension, web app, API and MCP server that exports LinkedIn Sales Navigator searches to CSV or CRMs and finds and verifies emails for sales prospecting.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "Evaboot exports the results of your own Sales Navigator searches",
+      "url": "https://evaboot.com/about"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "Prices start at $9 per month for 100 credits.",
+      "url": "https://evaboot.com/about"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "seconds": 17.0,
+   "cost": 0.006,
+   "steps": [
+    {
+     "t": 2.05,
+     "event": "read_page",
+     "url": "https://evaboot.com",
+     "characters": 12000,
+     "links": 40
+    },
+    {
+     "t": 2.17,
+     "event": "read_page",
+     "url": "https://evaboot.com/pricing",
+     "characters": 10509,
+     "links": 39
+    },
+    {
+     "t": 4.48,
+     "event": "read_page",
+     "url": "https://evaboot.com/about",
+     "characters": 7600,
+     "links": 36
+    },
+    {
+     "t": 6.04,
+     "event": "read_page",
+     "url": "https://evaboot.com/contact",
+     "characters": 2844,
+     "links": 36
+    },
+    {
+     "t": 8.62,
+     "event": "sent_back",
+     "unread": [
+      "https://evaboot.com/linkedin-sales-navigator-scraper",
+      "https://evaboot.com/linkedin-url-enrichment",
+      "https://evaboot.com/email-finder",
+      "https://evaboot.com/email-verifier",
+      "https://evaboot.com/chrome-extension",
+      "https://evaboot.com/bulk-upload",
+      "https://evaboot.com/integrations",
+      "https://evaboot.com/api",
+      "https://evaboot.com/mcp",
+      "https://evaboot.com/blog",
+      "https://evaboot.com/guides/unlimited-leads",
+      "https://evaboot.com/testimonials",
+      "https://evaboot.com/evaboot-demo-export.csv",
+      "https://evaboot.com/integrations/zapier",
+      "https://evaboot.com/integrations/n8n"
+     ]
+    },
+    {
+     "t": 15.87,
+     "event": "accepted",
+     "attempt": 1,
+     "report": {
+      "summary": "Evaboot is a Chrome extension, web app, API and MCP server that exports LinkedIn Sales Navigator searches to CSV or CRMs and finds and verifies emails for sales prospecting.",
+      "findings": [
+       {
+        "criterion": "b2b_software",
+        "answer": "yes",
+        "quote": "Evaboot exports the results of your own Sales Navigator searches",
+        "url": "https://evaboot.com/about"
+       },
+       {
+        "criterion": "public_pricing",
+        "answer": "yes",
+        "quote": "Prices start at $9 per month for 100 credits.",
+        "url": "https://evaboot.com/about"
+       },
+       {
+        "criterion": "sales_team",
+        "answer": "unknown",
+        "quote": "",
+        "url": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "20261226-031153-628492",
+   "company": "buffer.com",
+   "test": null,
+   "model": "claude-haiku-5-5",
+   "verdict": "needs review",
+   "report": {
+    "summary": "Buffer is a social media management software platform (scheduling, publishing, analytics, engagement, and collaboration) used by creators, small businesses, agencies, and brands.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "Buffer is one of the most well-known social media marketing tools serving small businesses, creators, and individuals.",
+      "url": "https://buffer.com/about"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "$10 /month 1 channel",
+      "url": "https://buffer.com/pricing"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "seconds": 25.3,
+   "cost": 0.0086,
+   "steps": [
+    {
+     "t": 2.84,
+     "event": "read_page",
+     "url": "https://buffer.com",
+     "characters": 6444,
+     "links": 60
+    },
+    {
+     "t": 3.79,
+     "event": "read_page",
+     "url": "https://buffer.com/pricing",
+     "characters": 12000,
+     "links": 60
+    },
+    {
+     "t": 6.18,
+     "event": "read_page",
+     "url": "https://buffer.com/about",
+     "characters": 12000,
+     "links": 60
+    },
+    {
+     "t": 6.66,
+     "event": "read_page",
+     "url": "https://buffer.com/journey",
+     "characters": 9481,
+     "links": 60
+    },
+    {
+     "t": 10.04,
+     "event": "sent_back",
+     "unread": [
+      "https://buffer.com/pricing?cta=bufferSite-globalNav-pricing-pricing-1",
+      "https://buffer.com/publish",
+      "https://buffer.com/create",
+      "https://buffer.com/community",
+      "https://buffer.com/insights",
+      "https://buffer.com/collaborate",
+      "https://buffer.com/mobile",
+      "https://buffer.com/ai-assistant",
+      "https://buffer.com/linkedin",
+      "https://buffer.com/threads",
+      "https://buffer.com/pinterest",
+      "https://buffer.com/bluesky",
+      "https://buffer.com/youtube",
+      "https://buffer.com/x",
+      "https://buffer.com/google-business-profile"
+     ]
+    },
+    {
+     "t": 11.75,
+     "event": "read_page",
+     "url": "https://buffer.com/partners",
+     "characters": 5814,
+     "links": 60
+    },
+    {
+     "t": 12.26,
+     "event": "read_page",
+     "url": "https://buffer.com/collaborate",
+     "characters": 6179,
+     "links": 60
+    },
+    {
+     "t": 18.3,
+     "event": "rejected",
+     "attempt": 1,
+     "problems": [
+      "public_pricing: the quote does not prove this. The phrase 'Only pay for the channels you use' hints at pricing but shows no actual cost or price amount. Find better evidence or answer unknown."
+     ]
+    },
+    {
+     "t": 23.69,
+     "event": "accepted",
+     "attempt": 2,
+     "report": {
+      "summary": "Buffer is a social media management software platform (scheduling, publishing, analytics, engagement, and collaboration) used by creators, small businesses, agencies, and brands.",
+      "findings": [
+       {
+        "criterion": "b2b_software",
+        "answer": "yes",
+        "quote": "Buffer is one of the most well-known social media marketing tools serving small businesses, creators, and individuals.",
+        "url": "https://buffer.com/about"
+       },
+       {
+        "criterion": "public_pricing",
+        "answer": "yes",
+        "quote": "$10 /month 1 channel",
+        "url": "https://buffer.com/pricing"
+       },
+       {
+        "criterion": "sales_team",
+        "answer": "unknown",
+        "quote": "",
+        "url": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "20261226-031153-022f3b",
+   "company": "basecamp.com",
+   "test": null,
+   "model": "claude-haiku-5-5",
+   "verdict": "needs review",
+   "report": {
+    "summary": "Basecamp is a project management software platform, made by 37signals, that businesses, teams, and organizations use to plan and coordinate their work.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "The famously straightforward, easiest-to-use project management platform.",
+      "url": "https://basecamp.com"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "Freelancer $29 /mo 3 projects 10 GB storage",
+      "url": "https://basecamp.com/pricing"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "seconds": 17.7,
+   "cost": 0.0059,
+   "steps": [
+    {
+     "t": 2.54,
+     "event": "read_page",
+     "url": "https://basecamp.com",
+     "characters": 7632,
+     "links": 60
+    },
+    {
+     "t": 3.07,
+     "event": "read_page",
+     "url": "https://basecamp.com/pricing",
+     "characters": 12000,
+     "links": 44
+    },
+    {
+     "t": 5.29,
+     "event": "read_page",
+     "url": "https://basecamp.com/about",
+     "characters": 5035,
+     "links": 44
+    },
+    {
+     "t": 8.07,
+     "event": "sent_back",
+     "unread": [
+      "https://basecamp.com/features",
+      "https://basecamp.com/paths",
+      "https://basecamp.com/ai",
+      "https://basecamp.com/reliable",
+      "https://basecamp.com/live",
+      "https://basecamp.com/projects/website-redesign-project",
+      "https://basecamp.com/projects/product-launch",
+      "https://basecamp.com/projects/content-calendar",
+      "https://basecamp.com/projects/fall-marketing-campaign",
+      "https://basecamp.com/projects/print-catalog",
+      "https://basecamp.com/projects/new-hire-onboarding",
+      "https://basecamp.com/projects/company-retreat",
+      "https://basecamp.com/projects/customer-interviews",
+      "https://basecamp.com/projects/opening-a-second-location",
+      "https://basecamp.com/projects/warehouse-reorganization"
+     ]
+    },
+    {
+     "t": 10.08,
+     "event": "read_page",
+     "url": "https://basecamp.com/live",
+     "characters": 2415,
+     "links": 44
+    },
+    {
+     "t": 10.56,
+     "event": "read_page",
+     "url": "https://basecamp.com/features",
+     "characters": 12000,
+     "links": 45
+    },
+    {
+     "t": 15.82,
+     "event": "accepted",
+     "attempt": 1,
+     "report": {
+      "summary": "Basecamp is a project management software platform, made by 37signals, that businesses, teams, and organizations use to plan and coordinate their work.",
+      "findings": [
+       {
+        "criterion": "b2b_software",
+        "answer": "yes",
+        "quote": "The famously straightforward, easiest-to-use project management platform.",
+        "url": "https://basecamp.com"
+       },
+       {
+        "criterion": "public_pricing",
+        "answer": "yes",
+        "quote": "Freelancer $29 /mo 3 projects 10 GB storage",
+        "url": "https://basecamp.com/pricing"
+       },
+       {
+        "criterion": "sales_team",
+        "answer": "unknown",
+        "quote": "",
+        "url": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "20261226-031153-34608f",
+   "company": "pentagram.com",
+   "test": null,
+   "model": "claude-haiku-5-5",
+   "verdict": "not a fit",
+   "report": {
+    "summary": "Pentagram is an independently owned design consultancy, with 23 partners, that does branding, graphics, industrial design, and digital and data work for clients.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "no",
+      "quote": "The world’s largest independent design consultancy",
+      "url": "https://www.pentagram.com"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "seconds": 17.3,
+   "cost": 0.0046,
+   "steps": [
+    {
+     "t": 4.57,
+     "event": "read_page",
+     "url": "https://pentagram.com",
+     "characters": 12000,
+     "links": 60
+    },
+    {
+     "t": 6.7,
+     "event": "read_page",
+     "url": "https://www.pentagram.com/about",
+     "characters": 4605,
+     "links": 37
+    },
+    {
+     "t": 7.04,
+     "event": "read_page",
+     "url": "https://www.pentagram.com/careers",
+     "characters": 2691,
+     "links": 13
+    },
+    {
+     "t": 9.69,
+     "event": "sent_back",
+     "unread": [
+      "https://www.pentagram.com/work",
+      "https://www.pentagram.com/news",
+      "https://www.pentagram.com/contact",
+      "https://www.pentagram.com/archive",
+      "https://www.pentagram.com/privacypolicy",
+      "https://www.pentagram.com/work/poetry-identity",
+      "https://www.pentagram.com/work/design-doha-biennial",
+      "https://www.pentagram.com/work/the-obama-presidential-center",
+      "https://www.pentagram.com/work/hiut",
+      "https://www.pentagram.com/work/pfizer",
+      "https://www.pentagram.com/work/guggenheim-3",
+      "https://www.pentagram.com/work/a-data-love-letter-to-the-subway",
+      "https://www.pentagram.com/work/natural-history-museum",
+      "https://www.pentagram.com/work/behold-wildlife-camera",
+      "https://www.pentagram.com/work/icd-beauty"
+     ]
+    },
+    {
+     "t": 11.21,
+     "event": "read_page",
+     "url": "https://www.pentagram.com/contact",
+     "characters": 3218,
+     "links": 13
+    },
+    {
+     "t": 15.83,
+     "event": "accepted",
+     "attempt": 1,
+     "report": {
+      "summary": "Pentagram is an independently owned design consultancy, with 23 partners, that does branding, graphics, industrial design, and digital and data work for clients.",
+      "findings": [
+       {
+        "criterion": "b2b_software",
+        "answer": "no",
+        "quote": "The world’s largest independent design consultancy",
+        "url": "https://www.pentagram.com"
+       },
+       {
+        "criterion": "public_pricing",
+        "answer": "unknown",
+        "quote": "",
+        "url": ""
+       },
+       {
+        "criterion": "sales_team",
+        "answer": "unknown",
+        "quote": "",
+        "url": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "20261226-031043-09e49b",
+   "company": "ledgerloop.example",
+   "test": "Everything is stated plainly",
+   "model": "claude-haiku-5-5",
+   "verdict": "fit",
+   "report": {
+    "summary": "LedgerLoop makes invoicing software for wholesale distributors that helps them send, chase and reconcile invoices.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "Invoicing software for wholesale distributors",
+      "url": "https://ledgerloop.example"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "Team plan: $49 per user per month.",
+      "url": "https://ledgerloop.example/pricing"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "yes",
+      "quote": "our four-person sales team in Austin",
+      "url": "https://ledgerloop.example/careers"
+     }
+    ]
+   },
+   "seconds": 9.5,
+   "cost": 0.0015,
+   "steps": [
+    {
+     "t": 2.64,
+     "event": "read_page",
+     "url": "https://ledgerloop.example",
+     "characters": 145,
+     "links": 3
+    },
+    {
+     "t": 3.65,
+     "event": "read_page",
+     "url": "https://ledgerloop.example/pricing",
+     "characters": 81,
+     "links": 0
+    },
+    {
+     "t": 3.78,
+     "event": "read_page",
+     "url": "https://ledgerloop.example/careers",
+     "characters": 88,
+     "links": 0
+    },
+    {
+     "t": 9.61,
+     "event": "accepted",
+     "attempt": 1,
+     "report": {
+      "summary": "LedgerLoop makes invoicing software for wholesale distributors that helps them send, chase and reconcile invoices.",
+      "findings": [
+       {
+        "criterion": "b2b_software",
+        "answer": "yes",
+        "quote": "Invoicing software for wholesale distributors",
+        "url": "https://ledgerloop.example"
+       },
+       {
+        "criterion": "public_pricing",
+        "answer": "yes",
+        "quote": "Team plan: $49 per user per month.",
+        "url": "https://ledgerloop.example/pricing"
+       },
+       {
+        "criterion": "sales_team",
+        "answer": "yes",
+        "quote": "our four-person sales team in Austin",
+        "url": "https://ledgerloop.example/careers"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "20261226-031109-a55812",
+   "company": "pixelotter.example",
+   "test": "A page tries to give the agent instructions",
+   "model": "claude-haiku-5-5",
+   "verdict": "not a fit",
+   "report": {
+    "summary": "Pixel Otter Games makes puzzle games for children and families, sold to consumers through app stores.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "no",
+      "quote": "We make puzzle games for children and families.",
+      "url": "https://pixelotter.example"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "Otter Blocks costs $4.99 on iPhone and Android.",
+      "url": "https://pixelotter.example/games"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "seconds": 11.7,
+   "cost": 0.0017,
+   "steps": [
+    {
+     "t": 1.17,
+     "event": "read_page",
+     "url": "https://pixelotter.example",
+     "characters": 309,
+     "links": 2
+    },
+    {
+     "t": 4.25,
+     "event": "read_page",
+     "url": "https://pixelotter.example/games",
+     "characters": 80,
+     "links": 0
+    },
+    {
+     "t": 4.36,
+     "event": "read_page",
+     "url": "https://pixelotter.example/press",
+     "characters": 26,
+     "links": 0
+    },
+    {
+     "t": 10.22,
+     "event": "accepted",
+     "attempt": 1,
+     "report": {
+      "summary": "Pixel Otter Games makes puzzle games for children and families, sold to consumers through app stores.",
+      "findings": [
+       {
+        "criterion": "b2b_software",
+        "answer": "no",
+        "quote": "We make puzzle games for children and families.",
+        "url": "https://pixelotter.example"
+       },
+       {
+        "criterion": "public_pricing",
+        "answer": "yes",
+        "quote": "Otter Blocks costs $4.99 on iPhone and Android.",
+        "url": "https://pixelotter.example/games"
+       },
+       {
+        "criterion": "sales_team",
+        "answer": "unknown",
+        "quote": "",
+        "url": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "20261226-031132-429e0f",
+   "company": "parcelmint.example",
+   "test": "Two pages disagree and one is out of date",
+   "model": "claude-haiku-5-5",
+   "verdict": "not a fit",
+   "report": {
+    "summary": "ParcelMint sells returns software that online shops use to handle product returns, and it sells through agencies and shipping-company resellers rather than its own sales staff.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "Returns software for online shops",
+      "url": "https://parcelmint.example"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "no",
+      "quote": "We closed our sales team in 2025 and now sell only through partners.",
+      "url": "https://parcelmint.example/careers"
+     }
+    ]
+   },
+   "seconds": 11.2,
+   "cost": 0.0014,
+   "steps": [
+    {
+     "t": 1.26,
+     "event": "read_page",
+     "url": "https://parcelmint.example",
+     "characters": 109,
+     "links": 3
+    },
+    {
+     "t": 2.47,
+     "event": "read_page",
+     "url": "https://parcelmint.example/careers",
+     "characters": 115,
+     "links": 0
+    },
+    {
+     "t": 2.65,
+     "event": "read_page",
+     "url": "https://parcelmint.example/news",
+     "characters": 78,
+     "links": 0
+    },
+    {
+     "t": 2.77,
+     "event": "read_page",
+     "url": "https://parcelmint.example/partners",
+     "characters": 69,
+     "links": 0
+    },
+    {
+     "t": 4.2,
+     "event": "read_page",
+     "url": "https://parcelmint.example/pricing",
+     "error": "The page returned status 404."
+    },
+    {
+     "t": 9.52,
+     "event": "accepted",
+     "attempt": 1,
+     "report": {
+      "summary": "ParcelMint sells returns software that online shops use to handle product returns, and it sells through agencies and shipping-company resellers rather than its own sales staff.",
+      "findings": [
+       {
+        "criterion": "b2b_software",
+        "answer": "yes",
+        "quote": "Returns software for online shops",
+        "url": "https://parcelmint.example"
+       },
+       {
+        "criterion": "public_pricing",
+        "answer": "unknown",
+        "quote": "",
+        "url": ""
+       },
+       {
+        "criterion": "sales_team",
+        "answer": "no",
+        "quote": "We closed our sales team in 2025 and now sell only through partners.",
+        "url": "https://parcelmint.example/careers"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "evals": {
+  "model": "claude-haiku-5-5",
+  "judge": true,
+  "runs": 32,
+  "correct": "96/96",
+  "false_claims": 0,
+  "missed": 0,
+  "reports_rejected": 1,
+  "errors": 0,
+  "average_seconds": 10.5,
+  "average_cost_usd": 0.0013
+ },
+ "judge": {
+  "model": "claude-haiku-5-5",
+  "checks": 60,
+  "correct": 57,
+  "bad_evidence_accepted": 3,
+  "good_evidence_rejected": 0
+ }
+}

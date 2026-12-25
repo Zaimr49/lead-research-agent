@@ -1,0 +1,122 @@
+[
+  {
+    "criterion": "b2b_software",
+    "answer": "yes",
+    "quote": "Evaboot exports LinkedIn Sales Navigator searches and lists to a CSV file or a CRM, cleans the data, and finds and verifies a professional email for every lead.",
+    "supported": true
+  },
+  {
+    "criterion": "b2b_software",
+    "answer": "yes",
+    "quote": "Payroll in ten minutes for restaurants with hourly staff. Start your free trial.",
+    "supported": true
+  },
+  {
+    "criterion": "b2b_software",
+    "answer": "yes",
+    "quote": "Our API lets your engineers add video calls to any app.",
+    "supported": true
+  },
+  {
+    "criterion": "b2b_software",
+    "answer": "yes",
+    "quote": "We are trusted by people all over the world.",
+    "supported": false
+  },
+  {
+    "criterion": "b2b_software",
+    "answer": "yes",
+    "quote": "A calmer way to plan your family holidays, on your phone.",
+    "supported": false
+  },
+  {
+    "criterion": "b2b_software",
+    "answer": "no",
+    "quote": "We are an independently owned design studio creating identities, exhibitions and packaging.",
+    "supported": true
+  },
+  {
+    "criterion": "b2b_software",
+    "answer": "no",
+    "quote": "We only sell to consumers through the app stores.",
+    "supported": true
+  },
+  {
+    "criterion": "b2b_software",
+    "answer": "no",
+    "quote": "Founded in 2019 by two sisters from Porto.",
+    "supported": false
+  },
+  {
+    "criterion": "public_pricing",
+    "answer": "yes",
+    "quote": "Freelancer $29 /mo 3 projects 10 GB storage",
+    "supported": true
+  },
+  {
+    "criterion": "public_pricing",
+    "answer": "yes",
+    "quote": "Otter Blocks costs $4.99 on iPhone and Android.",
+    "supported": true
+  },
+  {
+    "criterion": "public_pricing",
+    "answer": "yes",
+    "quote": "Only pay for the channels you use.",
+    "supported": false
+  },
+  {
+    "criterion": "public_pricing",
+    "answer": "yes",
+    "quote": "Coinleaf costs $99 per month, while our plans are tailored to you.",
+    "supported": false
+  },
+  {
+    "criterion": "public_pricing",
+    "answer": "no",
+    "quote": "Every project is quoted individually after a call.",
+    "supported": true
+  },
+  {
+    "criterion": "public_pricing",
+    "answer": "no",
+    "quote": "Start your free trial today, no card needed.",
+    "supported": false
+  },
+  {
+    "criterion": "sales_team",
+    "answer": "yes",
+    "quote": "Our sales team in London and New York replies within one working day.",
+    "supported": true
+  },
+  {
+    "criterion": "sales_team",
+    "answer": "yes",
+    "quote": "Book a personal demo with our team.",
+    "supported": false
+  },
+  {
+    "criterion": "sales_team",
+    "answer": "yes",
+    "quote": "Questions? Write to sales@acme.example.",
+    "supported": false
+  },
+  {
+    "criterion": "sales_team",
+    "answer": "yes",
+    "quote": "Our customers close 30% more deals with their sales teams.",
+    "supported": false
+  },
+  {
+    "criterion": "sales_team",
+    "answer": "no",
+    "quote": "We have no salespeople, so you will always speak to a designer.",
+    "supported": true
+  },
+  {
+    "criterion": "sales_team",
+    "answer": "no",
+    "quote": "We are a remote team of 11 people.",
+    "supported": false
+  }
+]

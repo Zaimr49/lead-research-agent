@@ -67,6 +67,7 @@ class Session:
     trace: Trace
     pages: dict[str, Page] = field(default_factory=dict)
     attempts: int = 0
+    rejected: int = 0
     sent_back: bool = False
     judge: Judge | None = None
     judge_cost: float = 0.0
@@ -101,6 +102,7 @@ class Session:
             report = Report(**data)
         except ValidationError as error:
             wrong = [f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in error.errors()]
+            self.rejected += 1
             self.trace.add("rejected", attempt=self.attempts, problems=wrong)
             return "Rejected:\n- " + "\n- ".join(wrong)
 
@@ -112,12 +114,13 @@ class Session:
             wrong = [f"{c}: the quote does not prove this. {why} Find better evidence or answer unknown." for c, why in weak.items()]
         if not wrong:
             self.accepted = report
-            self.trace.add("accepted", attempt=self.attempts)
+            self.trace.add("accepted", attempt=self.attempts, report=report.model_dump())
             return "Accepted. You are finished."
+        self.rejected += 1
         self.trace.add("rejected", attempt=self.attempts, problems=wrong)
         if self.attempts >= MAX_REPORTS:
             self.accepted = self._only_proven(report, weak)
-            self.trace.add("downgraded", note="Unproven answers changed to unknown")
+            self.trace.add("downgraded", note="Unproven answers changed to unknown", report=self.accepted.model_dump())
             return "Too many attempts. Unproven answers were changed to unknown. You are finished."
         return "Rejected:\n- " + "\n- ".join(wrong)
 
@@ -191,6 +194,6 @@ async def research(site: Site, criteria: list[Criterion], model: str = DEFAULT_M
         result.error = "The agent stopped without an accepted report."
     result.cost_usd = round(result.cost_usd + session.judge_cost, 4)
     result.pages_read = len(session.pages)
-    result.rejected_reports = session.attempts - (1 if session.accepted else 0)
+    result.rejected_reports = session.rejected
     trace.add("end", verdict=result.verdict, turns=result.turns, seconds=result.seconds, cost_usd=result.cost_usd, error=result.error)
     return result

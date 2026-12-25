@@ -2,7 +2,9 @@
 import asyncio
 
 import pytest
+from claude_agent_sdk import ResultMessage
 
+from lead_agent import judge
 from lead_agent.agent import MAX_PAGES, Session
 from lead_agent.models import Criterion, Finding, Report, verdict
 from lead_agent.sites import LiveSite, PageError, SavedSite, parse
@@ -72,6 +74,25 @@ def test_judge_can_reject_a_real_quote_that_proves_nothing(session):
     for _ in range(2):
         submit(session, report())
     assert session.accepted.findings[0].answer == "unknown"
+
+
+def test_page_can_be_cited_by_the_address_it_redirected_to(session):
+    session.pages = {"https://acme.example/old": session.pages[HOME]}
+    assert submit(session, report(url=HOME)).startswith("Accepted")
+    assert session.rejected == 0
+
+
+def test_an_answer_the_judge_skipped_does_not_pass(monkeypatch):
+    async def answer(**_):
+        yield ResultMessage(
+            subtype="success", duration_ms=1, duration_api_ms=1, is_error=False, num_turns=1, session_id="x",
+            structured_output={"rulings": [{"criterion": "sales", "supported": True, "reason": ""}]},
+        )
+
+    monkeypatch.setattr(judge, "query", answer)
+    claims = [Finding(criterion=c.id, answer="yes", quote="q", url=HOME) for c in CRITERIA]
+    weak, _ = asyncio.run(judge.unsupported(claims, CRITERIA, "any"))
+    assert list(weak) == ["pricing"]
 
 
 def test_page_limit(session):

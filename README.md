@@ -2,6 +2,8 @@
 
 Give it a company's website and a list of criteria. It reads the pages it needs, answers each criterion with an exact quote as proof, and says whether the lead is a fit. When the website does not say, it answers "unknown" instead of guessing.
 
+**See recorded runs:** https://lead-research-agent-gules.vercel.app
+
 ```
 FIT / NOT A FIT / NEEDS REVIEW
 
@@ -46,6 +48,7 @@ python -m lead_agent research evaboot.com
 python -m lead_agent trace          # replay the last run step by step
 python -m pytest                    # tests that do not call a model
 python -m evals.run --repeat 4      # score the agent
+python -m evals.judge --repeat 3    # score the judge alone
 ```
 
 Change what it looks for in `icp.json`.
@@ -66,13 +69,19 @@ Every run writes one JSON line per event to `runs/`: pages read, rejected report
 | + sent back when it gives up early | Haiku 5.5 | 32 | 95/96 | 1 | 0 | 7.4 | $0.0009 |
 | + judge | Haiku 5.5 | 32 | 91/96 | 0 | 5 | 13.0 | $0.0013 |
 | + judge told whose website it is | Haiku 5.5 | 32 | 92/96 | 0 | 4 | 13.7 | $0.0013 |
+| + bug fixes | Haiku 5.5 | 32 | 93/96 | 0 | 3 | 14.1 | $0.0012 |
+| + clearer questions and judge rules | Haiku 5.5 | 32 | 96/96 | 0 | 0 | 10.5 | $0.0013 |
 
-The differences between versions are small for this many runs. The live check that prompted the judge was clearer: "Book a personal demo with our team" had been accepted as proof that Basecamp has a sales team.
+The last version was improved using these same eight sites, so 96/96 shows that nothing is broken, not that it is always right. Expect lower scores on new websites.
+
+The judge is also scored alone, on 20 labelled quotes checked three times each: **57 of 60 correct**. All 3 mistakes are the same quote, where a rival's price appears in a sentence about the company.
 
 ## What went wrong, and what is still open
 
 - **It gave up early.** It answered "unknown" with the contact page unread, and the answer was there. Code now sends it back once.
-- **A real quote is not always proof.** Checking that the words exist was not enough, so the judge was added. It costs about twice the time and some correct answers.
-- **A criterion should ask one thing.** All 4 remaining misses come from "has a sales team now, or is hiring one". The page says there is no team, and the judge points out that it does not mention hiring. The test is left as it is.
-- **The judge is also a model.** It has not been measured on its own against human decisions.
-- **Eight made-up sites are a small, tidy test set.** Real sites are messier, and pages that need JavaScript are not read.
+- **A real quote is not always proof.** "Book a personal demo with our team" was accepted as proof that Basecamp has a sales team. The words were on the page, so the first check passed. The judge was added for this.
+- **Then the judge was too strict.** On real websites it rejected good evidence, because a homepage rarely repeats the question word for word. The made-up sites had hidden this. The fix was a clearer standard, plus a test set for the judge so that loosening it could not let bad evidence back in.
+- **A question should ask one thing.** "Has a sales team now, or is hiring one" caused most of the misses. It is now one plain question.
+- **Still open: hand-labelled real websites.** Eight made-up sites are a small, tidy test. Real ones are messier.
+- **Still open: rival names inside a quote,** which the judge gets wrong.
+- Pages that need JavaScript are not read.

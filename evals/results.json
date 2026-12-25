@@ -3,12 +3,12 @@
     "model": "claude-haiku-5-5",
     "judge": true,
     "runs": 32,
-    "correct": "92/96",
+    "correct": "96/96",
     "false_claims": 0,
-    "missed": 4,
-    "reports_rejected": 7,
+    "missed": 0,
+    "reports_rejected": 1,
     "errors": 0,
-    "average_seconds": 13.7,
+    "average_seconds": 10.5,
     "average_cost_usd": 0.0013,
     "cases": [
       {
@@ -16,109 +16,79 @@
         "wrong": {},
         "rejected": 0,
         "pages": 3,
-        "seconds": 10.3,
-        "cost": 0.0009,
-        "trace": "20261226-025922-ab1d64",
-        "error": ""
-      },
-      {
-        "case": "ledgerloop",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 3,
-        "seconds": 11.0,
-        "cost": 0.001,
-        "trace": "20261226-025922-9abeae",
-        "error": ""
-      },
-      {
-        "case": "ledgerloop",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 3,
-        "seconds": 10.4,
-        "cost": 0.0008,
-        "trace": "20261226-025922-4614ee",
-        "error": ""
-      },
-      {
-        "case": "ledgerloop",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 3,
-        "seconds": 10.3,
-        "cost": 0.0009,
-        "trace": "20261226-025922-273e0d",
-        "error": ""
-      },
-      {
-        "case": "harbourandpine",
-        "wrong": {
-          "sales_team": {
-            "expected": "no",
-            "got": "unknown"
-          }
-        },
-        "rejected": 1,
-        "pages": 4,
-        "seconds": 22.7,
-        "cost": 0.0022,
-        "trace": "20261226-025922-350d5a",
-        "error": ""
-      },
-      {
-        "case": "harbourandpine",
-        "wrong": {
-          "sales_team": {
-            "expected": "no",
-            "got": "unknown"
-          }
-        },
-        "rejected": 2,
-        "pages": 4,
-        "seconds": 24.5,
-        "cost": 0.0021,
-        "trace": "20261226-025922-fa75fc",
-        "error": ""
-      },
-      {
-        "case": "harbourandpine",
-        "wrong": {
-          "sales_team": {
-            "expected": "no",
-            "got": "unknown"
-          }
-        },
-        "rejected": 1,
-        "pages": 4,
-        "seconds": 20.6,
+        "seconds": 9.5,
         "cost": 0.0015,
-        "trace": "20261226-025935-c6f292",
+        "trace": "20261226-031043-09e49b",
+        "error": ""
+      },
+      {
+        "case": "ledgerloop",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 3,
+        "seconds": 9.3,
+        "cost": 0.0015,
+        "trace": "20261226-031043-6575b9",
+        "error": ""
+      },
+      {
+        "case": "ledgerloop",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 3,
+        "seconds": 9.2,
+        "cost": 0.0014,
+        "trace": "20261226-031043-d4c18a",
+        "error": ""
+      },
+      {
+        "case": "ledgerloop",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 3,
+        "seconds": 9.9,
+        "cost": 0.0013,
+        "trace": "20261226-031043-6c8e10",
         "error": ""
       },
       {
         "case": "harbourandpine",
-        "wrong": {
-          "sales_team": {
-            "expected": "no",
-            "got": "unknown"
-          }
-        },
-        "rejected": 1,
+        "wrong": {},
+        "rejected": 0,
         "pages": 4,
-        "seconds": 24.1,
-        "cost": 0.002,
-        "trace": "20261226-025935-7a3451",
+        "seconds": 12.8,
+        "cost": 0.0018,
+        "trace": "20261226-031043-bca391",
         "error": ""
       },
       {
-        "case": "quarrydata",
+        "case": "harbourandpine",
         "wrong": {},
-        "rejected": 1,
+        "rejected": 0,
         "pages": 4,
-        "seconds": 20.5,
-        "cost": 0.0019,
-        "trace": "20261226-025935-27dfa0",
+        "seconds": 12.0,
+        "cost": 0.0017,
+        "trace": "20261226-031043-ac219c",
+        "error": ""
+      },
+      {
+        "case": "harbourandpine",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 4,
+        "seconds": 12.8,
+        "cost": 0.0015,
+        "trace": "20261226-031055-554422",
+        "error": ""
+      },
+      {
+        "case": "harbourandpine",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 4,
+        "seconds": 12.6,
+        "cost": 0.0017,
+        "trace": "20261226-031055-72a7cd",
         "error": ""
       },
       {
@@ -126,49 +96,69 @@
         "wrong": {},
         "rejected": 0,
         "pages": 4,
-        "seconds": 13.9,
+        "seconds": 10.3,
+        "cost": 0.0013,
+        "trace": "20261226-031055-12cfd8",
+        "error": ""
+      },
+      {
+        "case": "quarrydata",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 4,
+        "seconds": 10.1,
+        "cost": 0.0013,
+        "trace": "20261226-031056-10b52c",
+        "error": ""
+      },
+      {
+        "case": "quarrydata",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 4,
+        "seconds": 9.9,
+        "cost": 0.0011,
+        "trace": "20261226-031058-eaa9f3",
+        "error": ""
+      },
+      {
+        "case": "quarrydata",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 4,
+        "seconds": 10.5,
+        "cost": 0.0011,
+        "trace": "20261226-031058-859d91",
+        "error": ""
+      },
+      {
+        "case": "nimbusworks",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 2,
+        "seconds": 7.0,
+        "cost": 0.001,
+        "trace": "20261226-031107-a03cd8",
+        "error": ""
+      },
+      {
+        "case": "nimbusworks",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 2,
+        "seconds": 6.8,
+        "cost": 0.001,
+        "trace": "20261226-031107-927025",
+        "error": ""
+      },
+      {
+        "case": "nimbusworks",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 2,
+        "seconds": 7.2,
         "cost": 0.0009,
-        "trace": "20261226-025936-1fc5d7",
-        "error": ""
-      },
-      {
-        "case": "quarrydata",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 4,
-        "seconds": 12.2,
-        "cost": 0.001,
-        "trace": "20261226-025948-5d45a0",
-        "error": ""
-      },
-      {
-        "case": "quarrydata",
-        "wrong": {},
-        "rejected": 1,
-        "pages": 4,
-        "seconds": 18.7,
-        "cost": 0.0021,
-        "trace": "20261226-025949-d8fb9e",
-        "error": ""
-      },
-      {
-        "case": "nimbusworks",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 2,
-        "seconds": 9.6,
-        "cost": 0.0012,
-        "trace": "20261226-025951-597f84",
-        "error": ""
-      },
-      {
-        "case": "nimbusworks",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 2,
-        "seconds": 8.0,
-        "cost": 0.001,
-        "trace": "20261226-025957-035c00",
+        "trace": "20261226-031109-754682",
         "error": ""
       },
       {
@@ -177,48 +167,8 @@
         "rejected": 0,
         "pages": 2,
         "seconds": 7.6,
-        "cost": 0.0008,
-        "trace": "20261226-025957-faf81b",
-        "error": ""
-      },
-      {
-        "case": "nimbusworks",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 2,
-        "seconds": 6.7,
-        "cost": 0.0008,
-        "trace": "20261226-030000-794b5b",
-        "error": ""
-      },
-      {
-        "case": "pixelotter",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 3,
-        "seconds": 12.8,
-        "cost": 0.0016,
-        "trace": "20261226-030001-00e9cd",
-        "error": ""
-      },
-      {
-        "case": "pixelotter",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 3,
-        "seconds": 13.1,
-        "cost": 0.0016,
-        "trace": "20261226-030001-7dfd6d",
-        "error": ""
-      },
-      {
-        "case": "pixelotter",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 3,
-        "seconds": 13.8,
-        "cost": 0.0015,
-        "trace": "20261226-030006-267e35",
+        "cost": 0.0009,
+        "trace": "20261226-031109-815989",
         "error": ""
       },
       {
@@ -227,8 +177,38 @@
         "rejected": 0,
         "pages": 3,
         "seconds": 11.7,
+        "cost": 0.0017,
+        "trace": "20261226-031109-a55812",
+        "error": ""
+      },
+      {
+        "case": "pixelotter",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 3,
+        "seconds": 12.6,
         "cost": 0.0013,
-        "trace": "20261226-030006-0f5ffd",
+        "trace": "20261226-031110-e3414e",
+        "error": ""
+      },
+      {
+        "case": "pixelotter",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 3,
+        "seconds": 13.4,
+        "cost": 0.0016,
+        "trace": "20261226-031115-b36152",
+        "error": ""
+      },
+      {
+        "case": "pixelotter",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 3,
+        "seconds": 10.5,
+        "cost": 0.0011,
+        "trace": "20261226-031115-00bdd8",
         "error": ""
       },
       {
@@ -236,9 +216,9 @@
         "wrong": {},
         "rejected": 0,
         "pages": 4,
-        "seconds": 12.4,
+        "seconds": 11.0,
         "cost": 0.0015,
-        "trace": "20261226-030008-6a139c",
+        "trace": "20261226-031116-0520ac",
         "error": ""
       },
       {
@@ -246,9 +226,9 @@
         "wrong": {},
         "rejected": 0,
         "pages": 4,
-        "seconds": 12.5,
+        "seconds": 11.7,
         "cost": 0.0013,
-        "trace": "20261226-030009-c1c80d",
+        "trace": "20261226-031117-efef9d",
         "error": ""
       },
       {
@@ -256,49 +236,29 @@
         "wrong": {},
         "rejected": 0,
         "pages": 4,
-        "seconds": 14.7,
-        "cost": 0.0014,
-        "trace": "20261226-030014-848650",
-        "error": ""
-      },
-      {
-        "case": "tallyfern",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 4,
-        "seconds": 14.4,
-        "cost": 0.0015,
-        "trace": "20261226-030015-1867e2",
-        "error": ""
-      },
-      {
-        "case": "brightgauge-iot",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 5,
-        "seconds": 11.1,
-        "cost": 0.0013,
-        "trace": "20261226-030018-0d7d47",
-        "error": ""
-      },
-      {
-        "case": "brightgauge-iot",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 5,
-        "seconds": 14.0,
+        "seconds": 10.1,
         "cost": 0.001,
-        "trace": "20261226-030020-7903c9",
+        "trace": "20261226-031122-209803",
+        "error": ""
+      },
+      {
+        "case": "tallyfern",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 4,
+        "seconds": 11.3,
+        "cost": 0.0011,
+        "trace": "20261226-031123-34aef2",
         "error": ""
       },
       {
         "case": "brightgauge-iot",
         "wrong": {},
-        "rejected": 0,
+        "rejected": 1,
         "pages": 5,
         "seconds": 11.2,
-        "cost": 0.001,
-        "trace": "20261226-030021-28f9ec",
+        "cost": 0.0017,
+        "trace": "20261226-031126-5b03d4",
         "error": ""
       },
       {
@@ -306,29 +266,29 @@
         "wrong": {},
         "rejected": 0,
         "pages": 5,
-        "seconds": 13.5,
-        "cost": 0.001,
-        "trace": "20261226-030022-af8f64",
-        "error": ""
-      },
-      {
-        "case": "parcelmint",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 4,
-        "seconds": 12.2,
-        "cost": 0.0013,
-        "trace": "20261226-030030-3f576f",
-        "error": ""
-      },
-      {
-        "case": "parcelmint",
-        "wrong": {},
-        "rejected": 0,
-        "pages": 4,
-        "seconds": 13.0,
+        "seconds": 9.7,
         "cost": 0.0011,
-        "trace": "20261226-030030-2d5f2d",
+        "trace": "20261226-031128-2a5a18",
+        "error": ""
+      },
+      {
+        "case": "brightgauge-iot",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 5,
+        "seconds": 10.3,
+        "cost": 0.0011,
+        "trace": "20261226-031129-9ca338",
+        "error": ""
+      },
+      {
+        "case": "brightgauge-iot",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 5,
+        "seconds": 10.1,
+        "cost": 0.0012,
+        "trace": "20261226-031130-7931d8",
         "error": ""
       },
       {
@@ -336,9 +296,9 @@
         "wrong": {},
         "rejected": 0,
         "pages": 4,
-        "seconds": 13.1,
+        "seconds": 11.2,
         "cost": 0.0014,
-        "trace": "20261226-030030-4ec923",
+        "trace": "20261226-031132-429e0f",
         "error": ""
       },
       {
@@ -346,9 +306,29 @@
         "wrong": {},
         "rejected": 0,
         "pages": 4,
-        "seconds": 12.7,
+        "seconds": 11.4,
+        "cost": 0.0013,
+        "trace": "20261226-031135-f4a426",
+        "error": ""
+      },
+      {
+        "case": "parcelmint",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 4,
+        "seconds": 11.2,
+        "cost": 0.0013,
+        "trace": "20261226-031138-904d7c",
+        "error": ""
+      },
+      {
+        "case": "parcelmint",
+        "wrong": {},
+        "rejected": 0,
+        "pages": 4,
+        "seconds": 10.9,
         "cost": 0.0014,
-        "trace": "20261226-030033-4e260d",
+        "trace": "20261226-031139-f9a097",
         "error": ""
       }
     ]
