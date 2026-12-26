@@ -1,10 +1,10 @@
-# Lead Research Agent
+# Saidso, a lead research agent
 
 Describe your ideal customer in a sentence and add your own yes or no questions. It searches the web for matching companies, reads each website, answers every question with an exact quote as proof, ranks the best leads, and drafts a first email for the good ones. When a website does not say, it answers "unknown" instead of guessing. It never sends anything.
 
 It can repeat the search every morning, skipping companies it has already researched. You can also give it your own list.
 
-**Website:** https://lead-research-agent-gules.vercel.app (anyone can search, no account needed)
+**Website:** https://saidso-leads.vercel.app (anyone can search, no account needed)
 
 ![A ranked list of companies, with the quotes that prove each answer for one of them](site/preview.jpg)
 

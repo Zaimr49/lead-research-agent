@@ -568,11 +568,11 @@ function draw() {
       drawn.panel = look
     }
     if (focused) $('main').querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true })
-    document.title = `${lead ? nameOf(list, lead) : view === 'leads' ? 'My leads' : titleOf(list)} | Lead Research Agent`
+    document.title = `${lead ? nameOf(list, lead) : view === 'leads' ? 'My leads' : titleOf(list)} | Saidso`
   } else if (moved) {
     drawn.panel = ''
     view === 'how' ? drawHow() : drawHome()
-    document.title = 'Lead Research Agent'
+    document.title = 'Saidso: sales leads with proof'
   }
   drawn.place = location.hash
 }
