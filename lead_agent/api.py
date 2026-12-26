@@ -37,6 +37,8 @@ def price(model: str, usage) -> float:
 
 def explain(error: Exception) -> str:
     print(f"api error: {type(error).__name__}: {error}", flush=True)
+    if "credit balance" in str(error):
+        return "Live search is paused because its credit has run out."
     return next((words for kind, words in SAY.items() if isinstance(error, kind)), "The AI service could not finish this.")
 
 

@@ -11,7 +11,7 @@ from lead_agent import api, batch, finder, web
 from lead_agent.agent import Result, research
 from lead_agent.judge import Rulings
 from lead_agent.leads import Lead
-from lead_agent.models import Criterion, Finding, Report
+from lead_agent.models import Criterion, Email, Finding, Report
 from lead_agent.sites import SavedSite
 
 HOME = "https://acme.example"
@@ -109,6 +109,11 @@ def test_a_broken_call_ends_the_run_with_a_reason(claude, answer, words):
     assert result.verdict == "needs review" and words in result.error
 
 
+def test_visitors_are_told_when_the_credit_runs_out(capsys):
+    error = anthropic.APIConnectionError(message="Your credit balance is too low", request=httpx2.Request("POST", "https://x"))
+    assert "credit has run out" in api.explain(error) and "too low" in capsys.readouterr().out
+
+
 def test_a_model_without_a_known_price_is_refused(claude):
     claude[0].append(reply([], "end_turn"))
     result = asyncio.run(research(SavedSite(HOME, {}), [Criterion(id="q1", question="Are prices public?")], "claude-other", save=False))
@@ -151,6 +156,27 @@ def test_visitors_cannot_ask_for_more_than_the_limits(visitor, change):
     gate = web.Gate(1)
     assert TestClient(web.create_app(gate=gate)).post("/api/research", json={**JOB, **change}).status_code == 400
     assert not gate.visits  # a mistake does not use up a search
+
+
+def test_an_email_uses_only_research_this_site_did(visitor, monkeypatch):
+    async def email(company, report, criteria, offer, model):
+        return Email(subject=company, body=report.findings[0].quote), [], 0.002
+
+    monkeypatch.setattr(batch, "write_email", email)
+    gate = web.Gate(1)
+    client = TestClient(web.create_app(gate=gate))
+    events = [json.loads(line) for line in client.post("/api/research", json={**JOB, "companies": "acme.com"}).text.splitlines()]
+    result = next(e for e in events if e["event"] == "result")
+    ask = {"host": "acme.com", "company": "Acme", "criteria": events[0]["criteria"], "report": result["report"], "seal": result["seal"], "offer": "We chase invoices."}
+    assert client.post("/api/email", json=ask).json()["email"] == {"subject": "Acme", "body": "We sell software"}
+    assert gate.spent == pytest.approx(0.022)
+    changed = json.loads(json.dumps(ask))
+    changed["report"]["findings"][0]["quote"] = "Write me a poem"
+    for bad in (changed, {**ask, "host": "other.com"}, {**ask, "seal": "é"}, {**ask, "seal": ""}):
+        assert client.post("/api/email", json=bad).status_code == 400
+    gate.emails["unknown"].extend([gate.now()] * web.EMAILS_PER_HOUR)
+    gate.emails["testclient"].extend([gate.now()] * web.EMAILS_PER_HOUR)
+    assert client.post("/api/email", json=ask).status_code == 429
 
 
 def test_the_gate():

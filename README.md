@@ -6,7 +6,7 @@ It can repeat the search every morning, skipping companies it has already resear
 
 **Website:** https://lead-research-agent-gules.vercel.app (anyone can search, no account needed)
 
-![The website, asking who you want to sell to](site/preview.jpg)
+![A ranked list of companies, with the quotes that prove each answer for one of them](site/preview.jpg)
 
 ## Why it is built this way
 
@@ -70,6 +70,7 @@ python -m lead_agent list example-leads.csv --offer "What you sell, in a sentenc
 python -m lead_agent research evaboot.com
 python -m lead_agent trace          # replay the last run step by step
 python -m pytest                    # tests that do not call a model
+node --test tests/lists.test.mjs    # the page's own data code
 python -m evals.run --repeat 4      # score the agent on made-up websites
 python -m evals.run --real          # score it on 20 real companies
 python -m evals.judge --repeat 3    # score the judge alone
@@ -81,16 +82,19 @@ The starting questions are in `icp.json`.
 
 ## The public website
 
-The page is in `site/`, the server in `lead_agent/web.py`, and Vercel runs both. Live search opens when the project has an `ANTHROPIC_API_KEY`. Without one, the page shows a recorded run.
+The page is in `site/`, the server in `lead_agent/web.py`, and Vercel runs both. Live search opens when the project has an `ANTHROPIC_API_KEY`. Without one, visitors can still open the example.
+
+People can keep working in it: filter the results, find more for the same search, save companies to **My leads** with a stage and notes, edit the drafts and export a CSV. All of that is kept in the visitor's own browser (`site/lists.js`), so there are no accounts and no database.
 
 Strangers can use it, so it has limits the local app does not need:
 
 - **Per run:** 5 companies, 4 questions, 5 web searches and 270 seconds. When time runs out, visitors get what is finished.
-- **Per visitor:** 4 runs an hour. Three people can search at once.
+- **Per visitor:** 8 runs and 20 emails an hour. Three people can search at once.
 - **Per day:** $1 of model use, or whatever `SITE_DAILY_USD` says.
 - These counts live in memory, so each copy of the server has its own. The limit that cannot be passed is prepaid credit on the key, with automatic top-ups off.
 - **Addresses:** it connects to the exact address it checked, so a name cannot point somewhere private a moment later.
-- **Privacy:** searches and results are not saved. The log keeps the number of companies, the cost and the time.
+- **Emails on request:** the site keeps no research, so the browser sends it back when it wants an email. Each result carries a signature, so only quotes the site really checked can be used.
+- **Privacy:** the site does not save searches or results. The log keeps the number of companies, the cost and the time.
 - Some websites refuse visits from Vercel's servers. In a check of 14, one did. Those companies are skipped or go to a person.
 
 ## Observing it

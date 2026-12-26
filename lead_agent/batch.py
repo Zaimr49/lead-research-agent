@@ -12,9 +12,9 @@ from collections.abc import AsyncIterator
 from contextlib import nullcontext
 
 from . import finder
-from .agent import DEFAULT_MODEL, Result, research
+from .agent import DEFAULT_MODEL, research
 from .leads import Lead
-from .models import Criterion
+from .models import Criterion, Report
 from .outreach import write_email
 from .sites import LiveSite
 from .trace import RUNS
@@ -30,21 +30,21 @@ def rank(verdict: str, answers: list[str]) -> tuple[int, int, int]:
     return ORDER[verdict], -answers.count("yes"), answers.count("unknown")
 
 
-async def email_event(company: str, result: Result, criteria: list[Criterion], offer: str, model: str) -> dict:
+async def email_event(company: str, report: Report, criteria: list[Criterion], offer: str, model: str) -> dict:
     try:
-        email, problems, cost = await write_email(company, result.report, criteria, offer, model)
+        email, problems, cost = await write_email(company, report, criteria, offer, model)
     except Exception as error:  # one failed draft must not lose the research
         return {"event": "email", "email": None, "problems": [f"{type(error).__name__}: {error}"], "cost": 0.0}
     return {"event": "email", "email": email.model_dump() if email else None, "problems": problems, "cost": round(cost, 4)}
 
 
 async def research_list(leads: list[Lead], criteria: list[Criterion], offer: str = "", model: str = DEFAULT_MODEL,
-                        results: dict[str, Result] | None = None, site=LiveSite,
+                        site=LiveSite, skip: frozenset[str] = frozenset(),
                         search: str = "", wanted: int = 10, save: bool = True, searches: int = finder.MAX_SEARCHES,
                         seconds: float | None = None) -> AsyncIterator[dict]:
     """Yields events until every company is done. With `search`, it finds the companies itself. Stopping early cancels what is still running.
 
-    `save` keeps the run on disk and skips companies found before. `seconds` ends the run in time, with what is finished by then.
+    `skip` has websites it must not find again. `save` keeps the run on disk and skips companies found before. `seconds` ends the run in time, with what is finished by then.
     """
     began = time.monotonic()
     list_id = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
@@ -61,8 +61,6 @@ async def research_list(leads: list[Lead], criteria: list[Criterion], offer: str
         async with gate:
             tell({"event": "start"})
             result = await research(site(lead.host), criteria, model, on_event=lambda e: e["event"] in SHOWN and tell(e), save=save)
-            if results is not None:
-                results[result.trace_id] = result
             finished.add(number)
             answers = [f.answer for f in result.report.findings] if result.report else ["unknown"] * len(criteria)
             tell({"event": "result", "trace": result.trace_id, "verdict": result.verdict, "rank": rank(result.verdict, answers),
@@ -70,7 +68,7 @@ async def research_list(leads: list[Lead], criteria: list[Criterion], offer: str
                   "seconds": result.seconds, "cost": result.cost_usd, "error": result.error})
             if offer and result.verdict == "fit":
                 tell({"event": "writing"})
-                tell(await email_event(lead.name or lead.host, result, criteria, offer, model))
+                tell(await email_event(lead.name or lead.host, result.report, criteria, offer, model))
 
     async def everything() -> None:
         found, find_cost = leads, 0.0
@@ -78,7 +76,7 @@ async def research_list(leads: list[Lead], criteria: list[Criterion], offer: str
             events.put_nowait({"event": "finding", "id": list_id, "model": model, "search": search, "wanted": wanted})
             try:
                 found, find_cost = await finder.find_companies(
-                    search, wanted, model, finder.already_researched(LISTS) if save else set(), events.put_nowait,
+                    search, wanted, model, skip | (finder.already_researched(LISTS) if save else set()), events.put_nowait,
                     searches=searches, seconds=seconds and seconds * 0.5)
             except Exception as error:
                 events.put_nowait({"event": "failed", "error": str(error)})

@@ -12,11 +12,11 @@ from starlette.responses import JSONResponse, StreamingResponse
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from .agent import DEFAULT_MODEL, Result
+from .agent import DEFAULT_MODEL
 from . import batch, daily
 from .batch import email_event, research_list
-from .leads import MAX_LEADS, Lead, read_leads
-from .models import Criterion, load_criteria
+from .leads import MAX_LEADS, Lead, host_of, read_leads
+from .models import Criterion, Report, load_criteria
 
 ROOT = Path(__file__).parent.parent
 
@@ -32,12 +32,19 @@ class Job(BaseModel):
     wanted: int = Field(default=10, ge=1, le=MAX_LEADS)
     questions: list[Question] = Field(min_length=1, max_length=6)
     offer: str = Field(default="", max_length=600)
+    skip: list[str] = Field(default=[], max_length=200)  # websites already in the visitor's list
+
+    def skipped(self) -> frozenset[str]:
+        return frozenset(filter(None, map(host_of, self.skip)))
 
 
 class EmailRequest(BaseModel):
-    trace: str
+    host: str = Field(max_length=253)
     company: str = Field(max_length=80)
+    criteria: list[Criterion] = Field(max_length=6)
+    report: Report
     offer: str = Field(min_length=10, max_length=600)
+    seal: str = Field(default="", max_length=64)
 
 
 class PageFiles(StaticFiles):
@@ -63,6 +70,15 @@ async def read_json(request: Request, shape):
         raise ValueError("Send JSON.") from error
 
 
+async def check(request: Request):
+    """What a pasted list or CSV contains, before anything is spent."""
+    try:
+        leads, skipped = read_leads(str(json.loads(await request.body())["companies"]))
+    except (ValueError, KeyError, TypeError):
+        return JSONResponse({"error": "Send JSON."}, 400)
+    return JSONResponse({"count": len(leads), "skipped": skipped, "leads": [{"host": lead.host, "name": lead.name} for lead in leads[:500]]})
+
+
 def plan(job: Job, most: int, questions: int = 6) -> tuple[list[Lead], list[Criterion]]:
     """The companies and questions in a job, or a ValueError that says what to fix."""
     search = job.search.strip()
@@ -79,20 +95,8 @@ def plan(job: Job, most: int, questions: int = 6) -> tuple[list[Lead], list[Crit
 
 
 def create_app(model: str = DEFAULT_MODEL, criteria_path: Path = ROOT / "icp.json") -> Starlette:
-    results: dict[str, Result] = {}
-    asked: dict[str, list[Criterion]] = {}
-
     async def setup(_: Request):
         return JSONResponse({"mode": "local", "open": True, "max_leads": MAX_LEADS, "max_questions": 6, "criteria": [c.model_dump() for c in load_criteria(criteria_path)]})
-
-    async def check(request: Request):
-        """What a pasted list or CSV contains, before anything is spent."""
-        try:
-            data = json.loads(await request.body())
-            leads, skipped = read_leads(str(data["companies"]))
-        except (json.JSONDecodeError, KeyError, TypeError):
-            return JSONResponse({"error": "Send JSON."}, 400)
-        return JSONResponse({"count": len(leads), "skipped": skipped, "first": [lead.host for lead in leads[:3]]})
 
     async def start(request: Request):
         try:
@@ -105,11 +109,9 @@ def create_app(model: str = DEFAULT_MODEL, criteria_path: Path = ROOT / "icp.jso
             daily.remember(search, job.wanted, criteria, job.offer.strip())
 
         async def lines():
-            stream = research_list(leads, criteria, job.offer.strip(), model, results, search=search, wanted=job.wanted)
+            stream = research_list(leads, criteria, job.offer.strip(), model, search=search, wanted=job.wanted, skip=job.skipped())
             try:
                 async for event in stream:
-                    if event["event"] == "result":
-                        asked[event["trace"]] = criteria
                     yield json.dumps(event, ensure_ascii=False) + "\n"
             finally:
                 await stream.aclose()
@@ -121,10 +123,7 @@ def create_app(model: str = DEFAULT_MODEL, criteria_path: Path = ROOT / "icp.jso
             wanted = await read_json(request, EmailRequest)
         except ValueError as error:
             return JSONResponse({"error": str(error)}, 400)
-        result = results.get(wanted.trace)
-        if not result or not result.report:
-            return JSONResponse({"error": "That research is no longer open. Run the list again."}, 404)
-        return JSONResponse(await email_event(wanted.company, result, asked[wanted.trace], wanted.offer, model))
+        return JSONResponse(await email_event(wanted.company, wanted.report, wanted.criteria, wanted.offer, model))
 
     async def past(_: Request):
         """The newest saved lists, including the ones made overnight."""

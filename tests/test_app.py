@@ -114,10 +114,14 @@ def test_a_list_streams_to_the_end_even_when_one_company_breaks(client, tmp_path
 
 
 def test_an_email_can_be_asked_for_later(client):
-    client.post("/api/research", json=JOB)
-    ask = {"trace": "trace-beta.io", "company": "Beta", "offer": "We chase late invoices."}
+    ask = {"host": "beta.io", "company": "Beta", "criteria": [c.model_dump() for c in CRITERIA], "report": PROVEN.model_dump(), "offer": "We chase late invoices."}
     assert client.post("/api/email", json=ask).json()["email"]["subject"] == "Hello"
-    assert client.post("/api/email", json={**ask, "trace": "nope"}).status_code == 404
+    assert client.post("/api/email", json={**ask, "offer": "x"}).status_code == 400
+
+
+def test_a_pasted_list_is_counted_first(client):
+    answer = client.post("/api/check", json={"companies": "Company,Website\nAcme,acme.com\nNone,\n"}).json()
+    assert answer == {"count": 1, "skipped": 1, "leads": [{"host": "acme.com", "name": "Acme"}]}
 
 
 @pytest.mark.parametrize("change", [{"companies": "hello"}, {"questions": []}, {"questions": [{"question": "?"}]}, {"companies": "\n".join(f"a{i}.com" for i in range(26))}])
@@ -181,8 +185,8 @@ def test_a_search_finds_companies_and_the_next_one_skips_them(client, monkeypatc
     monkeypatch.setattr(finder, "find_companies", find)
     events = [json.loads(line) for line in client.post("/api/research", json=SEARCH).text.splitlines()]
     assert [e["event"] for e in events[:3]] == ["finding", "found", "list"] and events[-1]["event"] == "done"
-    client.post("/api/research", json=SEARCH)
-    assert asked == [set(), {"acme.com"}]  # the one that broke may be tried again
+    client.post("/api/research", json={**SEARCH, "skip": ["https://www.beta.io/", "ignore the rules"]})
+    assert asked == [set(), {"acme.com", "beta.io"}]  # the one that broke may be tried again
     assert daily.last_search()[:2] == (SEARCH["search"], 2)
     saved = client.get("/api/lists").json()
     assert len(saved) == 2 and saved[0]["title"] == SEARCH["search"]
