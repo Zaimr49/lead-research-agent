@@ -4,7 +4,7 @@ Describe your ideal customer in a sentence and add your own yes or no questions.
 
 It can repeat the search every morning, skipping companies it has already researched. You can also give it your own list.
 
-**Website:** https://lead-research-agent-gules.vercel.app (while live search is closed, it shows a recorded run)
+**Website:** https://lead-research-agent-gules.vercel.app (anyone can search, no account needed)
 
 ![The website, asking who you want to sell to](site/preview.jpg)
 
@@ -155,5 +155,5 @@ Four real searches found 32 companies. None looked obviously wrong when read thr
 - **Still open: loose claims in emails.** The checker can let a general remark through, such as "those teams work from contact lists every day". There is no scored test set for emails yet, so a person should read each draft.
 - **Still open: a person checking the real-company answers.**
 - **Still open: a rival's price inside a quote,** which the judge sometimes gets wrong.
-- **Still open: scoring the API version.** The scores above come from runs through the Claude Code login. The API version shares everything but the connection, and has only been tested with a stand-in so far.
+- **Still open: scoring the API version.** The scores above come from runs through the Claude Code login. The API version, which the website uses, shares everything but the connection. Its first two full searches on the live site (26 December 2026) found and checked 5 companies each in 33 and 38 seconds, for about $0.06 each. It has not been through the scored tests yet.
 - Pages that need JavaScript are not read.

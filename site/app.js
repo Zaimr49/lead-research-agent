@@ -149,7 +149,7 @@ function draw() {
   $('results').hidden = false
   $('heading').textContent = run.example ? `Example: ${run.search}` : run.search || 'Your list'
   $('progress').textContent = looking ? (run.error ? 'Nothing to research' : `Looking for companies. ${run.leads.length} of ${run.wanted} found so far`) : run.state === 'done'
-    ? `${done} ${done === 1 ? 'company' : 'companies'} in ${Math.round(run.seconds)} seconds, $${cost.toFixed(2)} of model use`
+    ? `${done} ${done === 1 ? 'company' : 'companies'} in ${Math.round(run.seconds)} seconds${server?.mode === 'local' ? `, $${cost.toFixed(2)} of model use` : ''}`
     : run.state === 'stopped' ? `Stopped after ${done} of ${run.leads.length}` : `Reading their websites. ${done} of ${run.leads.length} done`
   $('stop').hidden = !(!run.example && ['running', 'finding'].includes(run.state))
   $('replay').hidden = !run.example
@@ -271,7 +271,7 @@ function chooseSource() {
   $('drop').hidden = finding()
   if ($('start').disabled) return
   $('start').textContent = $('again').textContent = finding() ? 'Find companies' : 'Check my list'
-  $('promise').textContent = server.mode === 'local' ? '' : `Free, no account. ${finding() ? '' : `Up to ${server.max_leads} companies. `}Usually takes a minute or two.`
+  $('promise').textContent = server.mode === 'local' ? '' : `Free, no account. ${finding() ? '' : `Up to ${server.max_leads} companies. `}Usually takes about a minute.`
 }
 
 async function pastLists() {
