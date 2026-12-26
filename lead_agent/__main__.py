@@ -1,9 +1,11 @@
-"""python -m lead_agent serve | list leads.csv | research example.com | trace [run id]"""
+"""python -m lead_agent serve | find "who" | list leads.csv | research example.com | repeat | schedule | trace [run id]"""
 import argparse
 import asyncio
+import re
 import sys
 from pathlib import Path
 
+from . import daily
 from .agent import DEFAULT_MODEL, research
 from .batch import research_list
 from .leads import MAX_LEADS, read_leads
@@ -17,17 +19,32 @@ async def print_list(args, criteria) -> None:
     if not leads:
         sys.exit("No company websites were found in that file.")
     print(f"{len(leads)} companies found, {skipped} without a website. Researching {min(len(leads), MAX_LEADS)}.")
-    leads, done, emails = leads[:MAX_LEADS], [], {}
-    async for event in research_list(leads, criteria, args.offer, args.model):
-        if event["event"] == "result":
+    await follow(research_list(leads[:MAX_LEADS], criteria, args.offer, args.model))
+
+
+async def follow(stream) -> None:
+    """Prints what happens, then the ranked list."""
+    leads, done, emails = [], [], {}
+    async for event in stream:
+        if event["event"] == "searched":
+            print(f"  {event['t']:6.1f}s  Searched: {event['query']}")
+        elif event["event"] == "found":
+            print(f"  {event['t']:6.1f}s  Found {event['name']} ({event['host']}): {event['why']}")
+        elif event["event"] == "skipped":
+            print(f"  {event['t']:6.1f}s  Skipped {event['name']}: {event['reason']}")
+        elif event["event"] == "failed":
+            sys.exit(event["error"])
+        elif event["event"] == "list":
+            leads = [lead["host"] for lead in event["leads"]]
+        elif event["event"] == "result":
             done.append(event)
-            print(f"  {event['t']:6.1f}s  {leads[event['lead']].host}: {event['verdict']}")
+            print(f"  {event['t']:6.1f}s  {leads[event['lead']]}: {event['verdict']}")
         elif event["event"] == "email" and event["email"]:
             emails[event["lead"]] = event["email"]
     print("\nRanked")
     for place, event in enumerate(sorted(done, key=lambda e: (e["rank"], e["lead"])), 1):
         answers = [f["answer"] for f in event["report"]["findings"]] if event["report"] else []
-        print(f"{place:3}. {leads[event['lead']].host:<28} {event['verdict']:<13} {', '.join(answers) or event['error']}")
+        print(f"{place:3}. {leads[event['lead']]:<28} {event['verdict']:<13} {', '.join(answers) or event['error']}")
         if email := emails.get(event["lead"]):
             print(f"\n     Subject: {email['subject']}\n     " + email["body"].replace("\n", "\n     ") + "\n")
 
@@ -44,6 +61,17 @@ def main() -> None:
     many.add_argument("--offer", default="", help="What you sell. Drafts a first email for each fit")
     many.add_argument("--criteria", default="icp.json")
     many.add_argument("--model", default=DEFAULT_MODEL)
+    find = commands.add_parser("find", help="Find companies that match a description, then research and rank them")
+    find.add_argument("search", help='Such as "small software companies that sell to dentists"')
+    find.add_argument("--count", type=int, default=10, choices=range(1, MAX_LEADS + 1), metavar=f"1-{MAX_LEADS}")
+    find.add_argument("--offer", default="", help="What you sell. Drafts a first email for each fit")
+    find.add_argument("--criteria", default="icp.json")
+    find.add_argument("--model", default=DEFAULT_MODEL)
+    again = commands.add_parser("repeat", help="Run the last search again, skipping companies already researched")
+    again.add_argument("--model", default=DEFAULT_MODEL)
+    timer = commands.add_parser("schedule", help="Repeat the last search every day (macOS)")
+    timer.add_argument("--at", default="08:00", help="24-hour time, such as 08:00")
+    timer.add_argument("--off", action="store_true", help="Stop the daily search")
     app = commands.add_parser("serve", help="Open the app on this computer")
     app.add_argument("--port", type=int, default=8765)
     app.add_argument("--model", default=DEFAULT_MODEL)
@@ -64,7 +92,26 @@ def main() -> None:
         uvicorn.run(create_app(args.model), host="127.0.0.1", port=args.port, log_level="warning")
         return
 
+    if args.command == "schedule":
+        if args.off:
+            print("The daily search is off." if daily.turn_off() else "The daily search was not on.")
+        elif not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", args.at):
+            sys.exit("Write the time like 08:00.")
+        else:
+            daily.turn_on(args.at)
+            print(f"The last search will repeat every day at {args.at}. New lists appear in the app. To stop: python -m lead_agent schedule --off")
+        return
+
+    if args.command == "repeat":
+        search, wanted, criteria, offer = daily.last_search()
+        asyncio.run(follow(research_list([], criteria, offer, args.model, search=search, wanted=wanted)))
+        return
+
     criteria = load_criteria(args.criteria)
+    if args.command == "find":
+        daily.remember(args.search, args.count, criteria, args.offer)
+        asyncio.run(follow(research_list([], criteria, args.offer, args.model, search=args.search, wanted=args.count)))
+        return
     if args.command == "list":
         asyncio.run(print_list(args, criteria))
         return

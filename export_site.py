@@ -18,6 +18,7 @@ data = {
     "scores": {
         "real": scores("real_results.json"),
         "made_up": scores("results.json"),
+        "match": json.loads((EVALS / "match_results.json").read_text()),
         "judge": json.loads((EVALS / "judge_results.json").read_text()),
         "note": "Claude Code worked out the right answers for the real companies by reading their websites separately. Some questions there "
                 "have more than one fair answer, so the second line leaves those out. The very first run scored 59 of 60. "
@@ -25,4 +26,4 @@ data = {
     },
 }
 Path("site/data.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
-print(len(events), "events,", len(events[0]["leads"]), "companies")
+print(len(events), "events,", len(next(e for e in events if e["event"] == "list")["leads"]), "companies")

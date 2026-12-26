@@ -19,6 +19,9 @@ let timers = []
 
 const shortUrl = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 const stepText = (s) => ({
+  searched: () => `Searched the web: ${s.query}`,
+  found: () => `Found ${s.name} (${s.host}). ${s.why}`,
+  skipped: () => `Skipped ${s.name}. ${s.reason}.`.replace('..', '.'),
   read_page: () => (s.error ? `Tried ${shortUrl(s.url)}. ${s.error}` : `Read ${shortUrl(s.url)}`),
   sent_back: () => 'Sent back: it answered "unknown" with pages still unread',
   rejected: () => 'Answers rejected',
@@ -26,9 +29,20 @@ const stepText = (s) => ({
   downgraded: () => 'Unproven answers changed to "unknown"',
 })[s.event]()
 
+const FINDING = ['searched', 'found', 'skipped']
 function apply(event) {
-  if (event.event === 'list') {
-    run = { ...event, state: 'running', leads: event.leads.map((l, id) => ({ ...l, id, state: 'waiting', steps: [] })) }
+  if (event.event === 'finding') {
+    run = { ...event, state: 'finding', criteria: [], leads: [], finder: [] }
+    selected = null
+    picked = false
+  } else if (FINDING.includes(event.event)) {
+    run.finder.push(event)
+    if (event.event === 'found') run.leads.push({ host: event.host, name: event.name, id: run.leads.length, state: 'waiting', steps: [] })
+  } else if (event.event === 'failed') {
+    run.error = event.error
+  } else if (event.event === 'list') {
+    const finding = run?.state === 'finding' ? run : null
+    run = { ...event, finder: finding?.finder, search: finding?.search, state: 'running', leads: event.leads.map((l, id) => ({ ...l, id, state: 'waiting', steps: [] })) }
     selected = 0
     picked = false
   } else if (event.event === 'done') {
@@ -52,7 +66,7 @@ function ranked() {
 const answersOf = (lead) => (lead.result?.report ? run.criteria.map((c) => lead.result.report.findings.find((f) => f.criterion === c.id)) : [])
 
 function note(lead) {
-  if (lead.state === 'waiting') return 'Waiting'
+  if (lead.state === 'waiting') return run.state === 'finding' ? 'Found' : 'Waiting'
   if (lead.state === 'running') return run.state === 'stopped' ? 'Stopped' : lead.steps.length ? stepText(lead.steps.at(-1)) : 'Opening the website'
   if (lead.writing) return 'Writing the email'
   const yes = answersOf(lead).filter((f) => f.answer === 'yes').length
@@ -80,7 +94,7 @@ function drawEmail(lead) {
   if (lead.email) return el('section', { className: 'email' }, el('h3', {}, 'No email'), el('p', { className: 'muted' }, 'No draft passed the checks:'), ...lead.email.problems.map((p) => el('p', { className: 'muted' }, p)))
   const proven = answersOf(lead).some((f) => f.answer !== 'unknown')
   const offer = $('offer').value.trim()
-  if (!LIVE || !proven || run.state === 'running' || offer.length < 10) return null
+  if (!LIVE || run.past || !proven || run.state === 'running' || offer.length < 10) return null
   const draft = el('button', { type: 'button', className: 'button' }, 'Draft an email')
   const problem = el('p', { className: 'error' })
   draft.onclick = async () => {
@@ -99,6 +113,18 @@ function drawEmail(lead) {
   return el('section', { className: 'email' }, draft, problem)
 }
 
+const drawSteps = (steps, start) => el('ol', {}, steps.map((s) => el('li', {}, el('time', {}, `${(s.t - start).toFixed(1)} s`),
+  el('div', {}, stepText(s), s.problems && el('ul', {}, s.problems.map((p) => el('li', {}, p.replace(/^q(\d+):/, 'Question $1:'))))))))
+
+function drawFinder() {
+  return [
+    el('h2', {}, run.error ? 'No companies found' : run.state === 'finding' ? 'Looking for companies' : 'The search was stopped'),
+    el('p', { className: 'summary' }, run.search),
+    run.error && el('p', { className: 'error' }, run.error),
+    el('section', { className: 'steps' }, drawSteps(run.finder ?? [], 0)),
+  ].filter(Boolean)
+}
+
 function drawLead(lead) {
   const { result } = lead
   const start = lead.began ?? 0
@@ -110,30 +136,31 @@ function drawLead(lead) {
     ...answersOf(lead).map((finding, i) => drawFinding(run.criteria[i], finding)),
     result && drawEmail(lead),
     lead.state !== 'waiting' && el('section', { className: 'steps' }, el('h3', {}, 'What the agent did'),
-      el('ol', {}, lead.steps.map((s) => el('li', {}, el('time', {}, `${(s.t - start).toFixed(1)} s`),
-        el('div', {}, stepText(s), s.problems && el('ul', {}, s.problems.map((p) => el('li', {}, p.replace(/^q(\d+):/, 'Question $1:')))))))),
+      drawSteps(lead.steps, start),
       result && el('p', { className: 'muted' }, `Model: ${run.model}. Model cost: $${(result.cost + (lead.email?.cost ?? 0)).toFixed(4)}.`)),
   ].filter(Boolean)
 }
 
 function draw() {
   const leads = ranked()
-  if (!picked) selected = (leads.find((l) => l.state === 'done') ?? leads.find((l) => l.state === 'running') ?? leads[0]).id
+  const looking = !run.criteria.length
+  if (!picked && !looking) selected = (leads.find((l) => l.state === 'done') ?? leads.find((l) => l.state === 'running') ?? leads[0]).id
   const done = run.leads.filter((l) => l.state === 'done').length
-  const cost = run.leads.reduce((sum, l) => sum + (l.result?.cost ?? 0) + (l.email?.cost ?? 0), 0)
+  const cost = run.leads.reduce((sum, l) => sum + (l.result?.cost ?? 0) + (l.email?.cost ?? 0), run.find_cost ?? 0)
   $('results').hidden = false
-  $('progress').textContent = run.state === 'done'
+  $('progress').textContent = looking ? (run.error ? 'Nothing to research' : `${run.leads.length} of ${run.wanted} companies found`) : run.state === 'done'
     ? `${done} companies in ${Math.round(run.seconds)} seconds, $${cost.toFixed(2)} of model use`
     : run.state === 'stopped' ? `Stopped after ${done} of ${run.leads.length}` : `${done} of ${run.leads.length} done`
-  $('stop').hidden = !(LIVE && run.state === 'running')
+  $('stop').hidden = !(LIVE && ['running', 'finding'].includes(run.state))
   $('replay').hidden = LIVE
-  $('replay').textContent = run.state === 'running' ? 'Skip to the end' : 'Watch it work'
+  $('replay').textContent = ['running', 'finding'].includes(run.state) ? 'Skip to the end' : 'Watch it work'
   $('download').disabled = !done
   const focused = document.activeElement?.dataset?.lead
   $('leads').replaceChildren(...leads.map((lead, i) => {
     const button = el('button', { type: 'button' }, el('span', { className: 'place' }, lead.state === 'done' ? `${i + 1}` : ''), el('strong', {}, lead.host), el('small', {}, note(lead)))
     button.dataset.lead = lead.id
     button.setAttribute('aria-pressed', lead.id === selected)
+    button.disabled = looking
     button.onclick = () => {
       selected = lead.id
       picked = true
@@ -143,7 +170,9 @@ function draw() {
     return button
   }))
   if (focused !== undefined) $('leads').querySelector(`[data-lead="${focused}"]`)?.focus({ preventScroll: true })
-  $('lead').replaceChildren(...drawLead(run.leads[selected]))
+  const open = $('lead').querySelector('details')?.open
+  $('lead').replaceChildren(...(looking ? drawFinder() : drawLead(run.leads[selected])))
+  if (!looking && run.finder) $('lead').append(el('details', { className: 'steps', open: !!open }, el('summary', {}, 'How it found these companies'), el('p', { className: 'muted' }, run.search), drawSteps(run.finder, 0)))
 }
 
 function download() {
@@ -193,14 +222,17 @@ async function start(event) {
   event.preventDefault()
   $('problem').textContent = ''
   const questions = [...$('questions').children].map((row) => ({ question: row.querySelector('textarea').value.trim(), must: row.querySelector('[type=checkbox]').checked })).filter((q) => q.question)
-  if (!$('companies').value.trim()) return void ($('problem').textContent = 'Add at least one company website.')
+  const search = finding() ? $('search').value.trim() : ''
+  if (finding() && search.length < 10) return void ($('problem').textContent = 'Describe the companies you want in a few more words.')
+  if (finding() && !$('wanted').checkValidity()) return void ($('problem').textContent = 'Choose between 1 and 25 companies.')
+  if (!finding() && !$('companies').value.trim()) return void ($('problem').textContent = 'Add at least one company website.')
   if (!questions.length) return void ($('problem').textContent = 'Add at least one question.')
   if (questions.some((q) => q.question.length < 8)) return void ($('problem').textContent = 'Write each question as a full yes or no question.')
   $('start').disabled = true
   stopper = new AbortController()
   let finished = false
   try {
-    const answer = await send('/api/research', { companies: $('companies').value, questions, offer: $('offer').value.trim() }, stopper.signal)
+    const answer = await send('/api/research', { companies: search ? '' : $('companies').value, search, wanted: Number($('wanted').value) || 10, questions, offer: $('offer').value.trim() }, stopper.signal)
     const reader = answer.body.pipeThrough(new TextDecoderStream()).getReader()
     let rest = ''
     for (;;) {
@@ -211,7 +243,7 @@ async function start(event) {
       for (const line of lines) {
         const item = JSON.parse(line)
         apply(item)
-        if (item.event === 'list') { draw(); $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
+        if (item.event === 'finding' || (item.event === 'list' && !search)) { draw(); $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
         if (item.event === 'done') finished = true
       }
       draw()
@@ -219,10 +251,34 @@ async function start(event) {
     if (!finished) throw new Error('The connection was lost before the list was finished.')
   } catch (error) {
     if (error.name !== 'AbortError') $('problem').textContent = error.message
-    if (run?.state === 'running') { run.state = 'stopped'; run.leads.forEach((l) => { l.writing = false }); draw() }
+    if (['running', 'finding'].includes(run?.state)) { run.state = 'stopped'; run.leads.forEach((l) => { l.writing = false }); draw() }
   } finally {
     $('start').disabled = false
+    pastLists()
   }
+}
+
+const finding = () => document.querySelector('[name=source]:checked').value === 'find'
+function chooseSource() {
+  $('describe').hidden = !finding()
+  $('drop').hidden = finding()
+  $('start').textContent = finding() ? 'Find and research' : 'Research companies'
+}
+
+async function pastLists() {
+  const lists = await (await fetch('/api/lists')).json()
+  $('past').hidden = !lists.length
+  const when = (id) => `${id.slice(6, 8)}/${id.slice(4, 6)} at ${id.slice(9, 11)}:${id.slice(11, 13)}`
+  $('lists').replaceChildren(el('option', { value: '' }, 'Choose one'), ...lists.map((l) => el('option', { value: l.id }, `${when(l.id)}: ${l.title.slice(0, 70)}`)))
+}
+async function openList() {
+  if (!$('lists').value) return
+  if ($('start').disabled) return void ($('problem').textContent = 'Stop the current run before opening a past list.')
+  const events = await (await fetch(`/api/lists/${$('lists').value}`)).json()
+  events.forEach(apply)
+  run.past = true
+  if (run.state !== 'done') run.state = 'stopped'
+  draw()
 }
 
 let checking = 0
@@ -250,6 +306,10 @@ async function live() {
   $('form').hidden = false
   $('links').hidden = true
   $('form').onsubmit = start
+  document.querySelectorAll('[name=source]').forEach((r) => { r.onchange = chooseSource })
+  chooseSource()
+  $('lists').onchange = openList
+  await pastLists()
   $('add').onclick = () => addQuestion().focus()
   $('stop').onclick = () => stopper.abort()
   $('choose').onclick = () => $('file').click()
@@ -268,11 +328,11 @@ async function recorded() {
   const data = await answer.json()
   const finish = () => { timers.forEach(clearTimeout); timers = []; data.events.forEach(apply); draw() }
   $('replay').onclick = () => {
-    if (run.state === 'running') return finish()
+    if (['running', 'finding'].includes(run.state)) return finish()
     timers = data.events.map((e) => setTimeout(() => { apply(e); draw() }, (e.t * 1000) / SPEED))
   }
   finish()
-  const { real, made_up: madeUp, judge } = data.scores
+  const { real, made_up: madeUp, judge, match } = data.scores
   const of = (text) => text.replace('/', ' of ')
   const rows = [
     ['20 real companies, all questions', of(real.correct)],
@@ -280,6 +340,7 @@ async function recorded() {
     ['Wrong yes or no answers on real companies', real.false_claims],
     ['8 made-up websites, 4 runs each', of(madeUp.correct)],
     ['Evidence judge tested alone, 26 quotes 3 times', `${judge.correct} of ${judge.checks}`],
+    ['Right company check tested alone, 14 homepages 3 times', `${match.correct} of ${match.checks}`],
     ['Average time and model cost, real companies', `${real.average_seconds} s, $${real.average_cost_usd}`],
   ]
   $('scores').append(...rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, String(v))]))

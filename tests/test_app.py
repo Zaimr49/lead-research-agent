@@ -5,10 +5,11 @@ import json
 import pytest
 from starlette.testclient import TestClient
 
-from lead_agent import batch, outreach, server
+from lead_agent import batch, daily, finder, outreach, server
 from lead_agent.agent import Result, report_schema
 from lead_agent.leads import Lead, host_of, read_leads
 from lead_agent.models import Criterion, Email, Finding, Report
+from lead_agent.sites import Page, PageError
 from lead_agent.outreach import Check, Draft, mistakes, write_email
 
 CRITERIA = [Criterion(id="q1", question="Do they sell software?", must=True)]
@@ -93,8 +94,9 @@ def client(monkeypatch, tmp_path):
     monkeypatch.setattr(batch, "research", research)
     monkeypatch.setattr(batch, "write_email", email)
     monkeypatch.setattr(batch, "LISTS", tmp_path)
+    monkeypatch.setattr(daily, "LAST_SEARCH", tmp_path / "search.json")
     real = batch.research_list
-    monkeypatch.setattr(server, "research_list", lambda *a: real(*a, site=lambda host: host))
+    monkeypatch.setattr(server, "research_list", lambda *a, **k: real(*a, site=lambda host: host, **k))
     return TestClient(server.create_app(), base_url="http://127.0.0.1")
 
 
@@ -137,3 +139,84 @@ def test_hidden_files_are_never_served():
     assert Path("site/.gitignore").exists()
     for path in ("/.gitignore", "/.env.local", "/%2egitignore", "/.vercel/project.json"):
         assert client.get(path).status_code == 404
+
+
+class FakeSite:
+    def __init__(self, host):
+        self.host = self.home = host
+
+    async def read(self, _):
+        if self.host == "dead.com":
+            raise PageError("The page returned status 404.")
+        return Page(self.host, "Welcome to Acme, Inc. Invoicing for dentists.", [])
+
+
+def test_only_real_new_companies_count():
+    events = []
+    find = finder.Finder(2, {"old.com"}, events.append, site=FakeSite)
+    reply = asyncio.run(find.propose([
+        {"name": "Acme Inc", "website": "https://www.acme.com/", "why": "x"}, {"name": "Acme Inc", "website": "acme.com", "why": "x"},
+        {"name": "Old", "website": "old.com", "why": "x"}, {"name": "Dead", "website": "dead.com", "why": "x"},
+        {"name": "Other", "website": "parked.com", "why": "x"}, {"name": "G2", "website": "https://www.g2.com/acme", "why": "x"},
+    ]))
+    assert find.leads == [Lead("acme.com", "Acme Inc")] and "Find 1 more" in reply
+    assert [e.get("reason", "found") for e in events] == [
+        "found", "Already proposed", "Already researched before", "Its website could not be read. The page returned status 404.",
+        "Its website does not show that name", "That is not a company's own website"]
+    assert "finished" in asyncio.run(find.propose([{"name": "Acme", "website": "acme.io", "why": "x"}, {"name": "Acme", "website": "acme.dev", "why": "x"}]))
+    assert len(find.leads) == 2  # never more than asked for
+
+
+SEARCH = {**JOB, "companies": "", "search": "Software companies that help dentists", "wanted": 2}
+
+
+def test_a_search_finds_companies_and_the_next_one_skips_them(client, monkeypatch, tmp_path):
+    asked = []
+
+    async def find(description, wanted, model, seen, tell):
+        asked.append(seen)
+        tell({"event": "found", "host": "acme.com", "name": "Acme", "why": "x"})
+        return [Lead("acme.com", "Acme"), Lead("broken.com", "Broken")], 0.02
+
+    monkeypatch.setattr(finder, "find_companies", find)
+    events = [json.loads(line) for line in client.post("/api/research", json=SEARCH).text.splitlines()]
+    assert [e["event"] for e in events[:3]] == ["finding", "found", "list"] and events[-1]["event"] == "done"
+    client.post("/api/research", json=SEARCH)
+    assert asked == [set(), {"acme.com"}]  # the one that broke may be tried again
+    assert daily.last_search()[:2] == (SEARCH["search"], 2)
+    saved = client.get("/api/lists").json()
+    assert len(saved) == 2 and saved[0]["title"] == SEARCH["search"]
+    assert client.get(f"/api/lists/{events[0]['id']}").json() == events
+    assert client.get("/api/lists/..%2Fsearch").status_code == 404
+
+
+def test_a_failed_search_ends_with_the_reason(client, monkeypatch):
+    async def find(*_):
+        raise RuntimeError("No new companies were found.")
+
+    monkeypatch.setattr(finder, "find_companies", find)
+    events = [json.loads(line) for line in client.post("/api/research", json=SEARCH).text.splitlines()]
+    assert [e["event"] for e in events] == ["finding", "failed", "done"]
+    assert client.post("/api/research", json={**SEARCH, "search": "dentists"}).status_code == 400
+    assert client.post("/api/research", json={**SEARCH, "wanted": 26}).status_code == 400
+
+
+def test_the_daily_job_runs_the_last_search():
+    job = daily.job(8, 30)
+    assert job["ProgramArguments"][1:] == ["-m", "lead_agent", "repeat"]
+    assert job["StartCalendarInterval"] == {"Hour": 8, "Minute": 30}
+
+
+def test_another_company_with_the_same_name_does_not_count():
+    async def check(name, homepage):
+        return ("" if name == "Acme" else "Its homepage does not fit. It sells paint."), 0.01
+
+    async def broken(name, homepage):
+        raise RuntimeError("boom")
+
+    find = finder.Finder(2, set(), lambda e: None, site=FakeSite, check=check)
+    reply = asyncio.run(find.propose([{"name": "Acme", "website": "acme.com", "why": "x"}, {"name": "Acme Inc", "website": "acme.io", "why": "x"}]))
+    assert find.leads == [Lead("acme.com", "Acme")] and "sells paint" in reply and find.cost == 0.02
+    find.check = broken
+    asyncio.run(find.propose([{"name": "Acme", "website": "acme.dev", "why": "x"}]))
+    assert len(find.leads) == 1

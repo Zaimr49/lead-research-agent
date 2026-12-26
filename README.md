@@ -1,6 +1,8 @@
 # Lead Research Agent
 
-Give it a list of companies and your own yes or no questions. It reads each website, answers every question with an exact quote as proof, ranks the best leads, and drafts a first email for the good ones. When a website does not say, it answers "unknown" instead of guessing. It never sends anything.
+Describe your ideal customer in a sentence and add your own yes or no questions. It searches the web for matching companies, reads each website, answers every question with an exact quote as proof, ranks the best leads, and drafts a first email for the good ones. When a website does not say, it answers "unknown" instead of guessing. It never sends anything.
+
+It can repeat the search every morning, skipping companies it has already researched. You can also give it your own list.
 
 **See a recorded run:** https://lead-research-agent-gules.vercel.app
 
@@ -11,7 +13,16 @@ Give it a list of companies and your own yes or no questions. It reads each webs
 A sales team can live with a gap. It cannot live with a confident wrong answer, because nobody rechecks it. So the model chooses what to read, and code decides what it may do and what counts as proof.
 
 ```
-list of companies + your questions
+"software companies that sell to dentists" + your questions
+      |
+   finder  <->  web search
+      |
+ propose_companies
+      |-- a company's own website, and new?   checked by code
+      |-- website opens and shows the name?   checked by code
+      |-- homepage fits the description?      checked by a separate model call
+      |
+ list of companies   (or paste your own list and start here)
       |
  6 companies at a time, each with its own agent
       |
@@ -29,7 +40,9 @@ list of companies + your questions
  good fit?  ->  email drafted from the proven quotes  ->  checked by code and a separate model call
 ```
 
-- **Two tools only.** No shell, files or open web. `read_page` refuses other hosts, private addresses and pages excluded by robots.txt.
+- **Two agents, because the jobs carry different risks.** The finder needs the open web but only proposes names. The researcher decides what is true, so it never sees the open web, only the company's own website.
+- **A found company has to earn its place.** Search results are full of directories, dead sites and wrong addresses. The finder is told why each company was skipped, and looks for others.
+- **Two tools each.** The finder can search and propose. The researcher can read a page and submit a report. Neither has a shell or files. `read_page` refuses other hosts, private addresses and pages excluded by robots.txt.
 - **The judge sees only the question, answer, page address and quote.** It never sees the agent's reasoning, so it cannot be talked into agreeing.
 - **The email writer sees only proven quotes,** not the agent's own summary, which nobody has checked. If three drafts fail the checks, there is no email.
 - **One stream of events.** The app, the command line, the saved files and the public page all use the same events, so what you watch is what was recorded.
@@ -45,11 +58,14 @@ pip install -r requirements.txt
 python -m lead_agent serve          # the app, at http://127.0.0.1:8765
 ```
 
-Paste websites or drop in a CSV, such as `example-leads.csv`. The app finds the column with the websites. It only accepts connections from your own computer.
+Describe the companies you want, or paste websites or drop in a CSV, such as `example-leads.csv`. The app only accepts connections from your own computer. The description guides the search, but size or country is often not on a homepage, so put anything that must be true in a question too.
 
 The same things work without the app:
 
 ```bash
+python -m lead_agent find "Software companies that sell to dentists" --count 10 --offer "What you sell, in a sentence"
+python -m lead_agent repeat                 # the last search again, for new companies only
+python -m lead_agent schedule --at 08:00    # repeat it every day (macOS). Stop with: schedule --off
 python -m lead_agent list example-leads.csv --offer "What you sell, in a sentence"
 python -m lead_agent research evaboot.com
 python -m lead_agent trace          # replay the last run step by step
@@ -57,13 +73,15 @@ python -m pytest                    # tests that do not call a model
 python -m evals.run --repeat 4      # score the agent on made-up websites
 python -m evals.run --real          # score it on 20 real companies
 python -m evals.judge --repeat 3    # score the judge alone
+python -m evals.finder              # score the right company check alone
+python -m evals.finder --live       # run four real searches to look through
 ```
 
 The starting questions are in `icp.json`.
 
 ## Observing it
 
-The app shows each step as it happens: pages opened, answers sent back or rejected and why, time and cost. Every run also writes one JSON line per event to `runs/`, and `lead_agent trace` prints them as a timeline. Each wrong answer in an evaluation prints its trace id.
+The app shows each step as it happens: searches, companies found or skipped and why, pages opened, answers sent back or rejected and why, time and cost. Every run also writes one JSON line per event to `runs/`, and `lead_agent trace` prints them as a timeline. Each wrong answer in an evaluation prints its trace id.
 
 ## Measuring it
 
@@ -105,8 +123,15 @@ The last version was improved using these same eight sites, so 96/96 shows that 
 
 26 labelled quotes, three times each: **77 of 78 correct**. The one mistake is a quote where a rival's price appears in a sentence about the company.
 
+### The finder
+
+The check that a homepage belongs to the right company is scored on 14 made-up homepages, three times each: **41 of 42 correct**. The one mistake let a wrong company in.
+
+Four real searches found 32 companies. None looked obviously wrong when read through, but that was a read by Claude Code, not a scored test.
+
 ## What went wrong, and what is still open
 
+- **It found the wrong company with the right name.** A search for recruitment software returned a closed image tool and a sales email app, because each shared its name with a recruitment company. Checking the name was not enough, so the homepage is now compared with the description. It has since refused a headphone amplifier maker in a search for podcast tools.
 - **It gave up early.** It answered "unknown" with the contact page unread, and the answer was there. Code now sends it back once.
 - **A real quote is not always proof.** "Book a personal demo with our team" was accepted as proof that Basecamp has a sales team. The words were on the page, so the first check passed. The judge was added for this.
 - **Then the judge was too strict.** On real websites it rejected good evidence, because a homepage rarely repeats the question word for word. The made-up sites had hidden this. The fix was a clearer standard, plus a test set for the judge so that loosening it could not let bad evidence back in.

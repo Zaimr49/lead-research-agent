@@ -1,5 +1,6 @@
 """The app, on this computer only: python -m lead_agent serve"""
 import json
+import re
 from pathlib import Path
 
 from pydantic import BaseModel, Field, ValidationError
@@ -12,6 +13,7 @@ from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
 from .agent import DEFAULT_MODEL, Result
+from . import batch, daily
 from .batch import email_event, research_list
 from .leads import MAX_LEADS, read_leads
 from .models import Criterion, load_criteria
@@ -25,7 +27,9 @@ class Question(BaseModel):
 
 
 class Job(BaseModel):
-    companies: str = Field(max_length=2_000_000)
+    companies: str = Field(default="", max_length=2_000_000)
+    search: str = Field(default="", max_length=600)  # used instead of a list of companies
+    wanted: int = Field(default=10, ge=1, le=MAX_LEADS)
     questions: list[Question] = Field(min_length=1, max_length=6)
     offer: str = Field(default="", max_length=600)
 
@@ -79,15 +83,21 @@ def create_app(model: str = DEFAULT_MODEL, criteria_path: Path = ROOT / "icp.jso
             job = await body(request, Job)
         except ValueError as error:
             return JSONResponse({"error": str(error)}, 400)
-        leads, _ = read_leads(job.companies)
-        if not leads:
+        search = job.search.strip()
+        leads, _ = ([], 0) if search else read_leads(job.companies)
+        if search and len(search) < 10:
+            return JSONResponse({"error": "Describe the companies in a few more words."}, 400)
+        if not leads and not search:
             return JSONResponse({"error": "No company websites were found in that list."}, 400)
         if len(leads) > MAX_LEADS:
             return JSONResponse({"error": f"That is {len(leads)} companies. The limit is {MAX_LEADS} at a time."}, 400)
         criteria = [Criterion(id=f"q{i}", question=q.question.strip(), must=q.must) for i, q in enumerate(job.questions, 1)]
 
+        if search:
+            daily.remember(search, job.wanted, criteria, job.offer.strip())
+
         async def lines():
-            stream = research_list(leads, criteria, job.offer.strip(), model, results)
+            stream = research_list(leads, criteria, job.offer.strip(), model, results, search=search, wanted=job.wanted)
             try:
                 async for event in stream:
                     if event["event"] == "result":
@@ -108,12 +118,30 @@ def create_app(model: str = DEFAULT_MODEL, criteria_path: Path = ROOT / "icp.jso
             return JSONResponse({"error": "That research is no longer open. Run the list again."}, 404)
         return JSONResponse(await email_event(wanted.company, result, asked[wanted.trace], wanted.offer, model))
 
+    async def past(_: Request):
+        """The newest saved lists, including the ones made overnight."""
+        rows = []
+        for path in sorted(batch.LISTS.glob("*.jsonl"), reverse=True)[:30]:
+            with path.open() as saved:
+                first = json.loads(saved.readline() or "{}")
+            if first:
+                rows.append({"id": path.stem, "title": first.get("search") or f"{len(first.get('leads', []))} companies"})
+        return JSONResponse(rows)
+
+    async def one_list(request: Request):
+        path = batch.LISTS / f"{request.path_params['id']}.jsonl"
+        if not re.fullmatch(r"[0-9a-f-]+", path.stem) or not path.exists():
+            return JSONResponse({"error": "That list no longer exists."}, 404)
+        return JSONResponse([json.loads(line) for line in path.read_text().splitlines()])
+
     return Starlette(
         routes=[
             Route("/api/setup", setup),
             Route("/api/check", check, methods=["POST"]),
             Route("/api/research", start, methods=["POST"]),
             Route("/api/email", email, methods=["POST"]),
+            Route("/api/lists", past),
+            Route("/api/lists/{id}", one_list),
             Mount("/", PageFiles(directory=ROOT / "site", html=True)),
         ],
         middleware=[Middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])],

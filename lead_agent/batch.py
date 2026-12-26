@@ -1,4 +1,4 @@
-"""Researches a list of companies at the same time and ranks them.
+"""Researches a list of companies at the same time and ranks them. It can find the companies first.
 
 Everything that happens is one stream of events. The command line prints it, the
 app draws it live, and the public page replays a saved one, so all three show the
@@ -10,6 +10,7 @@ import time
 import uuid
 from collections.abc import AsyncIterator
 
+from . import finder
 from .agent import DEFAULT_MODEL, Result, research
 from .leads import Lead
 from .models import Criterion
@@ -37,8 +38,9 @@ async def email_event(company: str, result: Result, criteria: list[Criterion], o
 
 
 async def research_list(leads: list[Lead], criteria: list[Criterion], offer: str = "", model: str = DEFAULT_MODEL,
-                        results: dict[str, Result] | None = None, site=LiveSite) -> AsyncIterator[dict]:
-    """Yields events until every company is done. Stopping early cancels what is still running."""
+                        results: dict[str, Result] | None = None, site=LiveSite,
+                        search: str = "", wanted: int = 10) -> AsyncIterator[dict]:
+    """Yields events until every company is done. With `search`, it finds the companies itself. Stopping early cancels what is still running."""
     began = time.monotonic()
     list_id = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
     LISTS.mkdir(parents=True, exist_ok=True)
@@ -63,7 +65,19 @@ async def research_list(leads: list[Lead], criteria: list[Criterion], offer: str
                 tell(await email_event(lead.name or lead.host, result, criteria, offer, model))
 
     async def everything() -> None:
-        outcomes = await asyncio.gather(*(one(i, lead) for i, lead in enumerate(leads)), return_exceptions=True)
+        found, find_cost = leads, 0.0
+        if search:
+            events.put_nowait({"event": "finding", "id": list_id, "model": model, "search": search, "wanted": wanted})
+            try:
+                found, find_cost = await finder.find_companies(search, wanted, model, finder.already_researched(LISTS), events.put_nowait)
+            except Exception as error:
+                events.put_nowait({"event": "failed", "error": str(error)})
+                events.put_nowait({"event": "done"})
+                return
+        events.put_nowait({"event": "list", "id": list_id, "model": model, "offer": offer, "find_cost": find_cost,
+                           "criteria": [c.model_dump() for c in criteria],
+                           "leads": [{"host": lead.host, "name": lead.name} for lead in found]})
+        outcomes = await asyncio.gather(*(one(i, lead) for i, lead in enumerate(found)), return_exceptions=True)
         for number, outcome in enumerate(outcomes):
             if isinstance(outcome, Exception):
                 events.put_nowait({"event": "result", "lead": number, "trace": "", "verdict": "needs review",
@@ -71,9 +85,6 @@ async def research_list(leads: list[Lead], criteria: list[Criterion], offer: str
                                    "seconds": 0, "cost": 0, "error": f"{type(outcome).__name__}: {outcome}"})
         events.put_nowait({"event": "done"})
 
-    events.put_nowait({"event": "list", "id": list_id, "model": model, "offer": offer,
-                       "criteria": [c.model_dump() for c in criteria],
-                       "leads": [{"host": lead.host, "name": lead.name} for lead in leads]})
     work = asyncio.create_task(everything())
     try:
         with (LISTS / f"{list_id}.jsonl").open("a") as saved:

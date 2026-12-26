@@ -1,10 +1,127 @@
 {
  "events": [
   {
+   "event": "finding",
+   "id": "20261226-133232-dcd9d1",
+   "model": "claude-haiku-5-5",
+   "search": "Software companies that sell to dentists",
+   "wanted": 10,
+   "t": 0.03
+  },
+  {
+   "event": "searched",
+   "query": "dental practice management software companies for dentists",
+   "t": 2.46
+  },
+  {
+   "event": "searched",
+   "query": "dental software startups patient communication imaging for dental offices",
+   "t": 2.7
+  },
+  {
+   "event": "found",
+   "host": "curvedental.com",
+   "name": "Curve Dental",
+   "why": "Cloud dental practice management software with imaging and patient engagement for US and Canadian dentists.",
+   "t": 18.8
+  },
+  {
+   "event": "found",
+   "host": "carestack.com",
+   "name": "CareStack",
+   "why": "Cloud dental PMS covering scheduling, clinical, billing and reporting for practices.",
+   "t": 18.8
+  },
+  {
+   "event": "skipped",
+   "name": "Dentally",
+   "host": "dentally.co",
+   "reason": "Its website could not be read. Only pages on the company's own website can be read.",
+   "t": 18.8
+  },
+  {
+   "event": "found",
+   "host": "hellopearl.com",
+   "name": "Pearl",
+   "why": "AI dental imaging analysis software used by dentists to read radiographs.",
+   "t": 18.8
+  },
+  {
+   "event": "skipped",
+   "name": "Overjet",
+   "host": "overjet.ai",
+   "reason": "Its website could not be read. Only pages on the company's own website can be read.",
+   "t": 18.8
+  },
+  {
+   "event": "found",
+   "host": "vynedental.com",
+   "name": "Vyne Dental",
+   "why": "Dental practice software for patient communication, payments and reputation management.",
+   "t": 18.8
+  },
+  {
+   "event": "found",
+   "host": "nexhealth.com",
+   "name": "NexHealth",
+   "why": "Patient communication, online booking and integrations software for dental and healthcare practices.",
+   "t": 18.8
+  },
+  {
+   "event": "found",
+   "host": "adit.com",
+   "name": "Adit",
+   "why": "Dental software for insurance verification, claims and patient communication for dental offices.",
+   "t": 18.8
+  },
+  {
+   "event": "skipped",
+   "name": "Modento",
+   "host": "modento.com",
+   "reason": "Its website could not be read. Only pages on the company's own website can be read.",
+   "t": 18.8
+  },
+  {
+   "event": "found",
+   "host": "planetdds.com",
+   "name": "Planet DDS",
+   "why": "Denticon cloud dental practice management software vendor with patient communication modules.",
+   "t": 18.8
+  },
+  {
+   "event": "skipped",
+   "name": "Lighthouse 360",
+   "host": "lighthouse360.com",
+   "reason": "Its website could not be read. That address does not exist.",
+   "t": 25.95
+  },
+  {
+   "event": "found",
+   "host": "getweave.com",
+   "name": "Weave",
+   "why": "Dental communication, phone and payments software sold to dental practices.",
+   "t": 25.95
+  },
+  {
+   "event": "found",
+   "host": "dentalmonitoring.com",
+   "name": "Dental Monitoring",
+   "why": "Remote patient monitoring software used by dentists and orthodontists for treatment tracking.",
+   "t": 25.95
+  },
+  {
+   "event": "found",
+   "host": "oryxdental.com",
+   "name": "Oryx Dental",
+   "why": "Cloud dental practice management software for independent and multi-location dental groups.",
+   "t": 32.79
+  },
+  {
    "event": "list",
-   "id": "20261226-130904-382be6",
+   "id": "20261226-133232-dcd9d1",
    "model": "claude-haiku-5-5",
    "offer": "We clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.",
+   "find_cost": 0.0297,
    "criteria": [
     {
      "id": "b2b_software",
@@ -24,1157 +141,451 @@
    ],
    "leads": [
     {
-     "host": "posthog.com",
-     "name": "PostHog"
+     "host": "curvedental.com",
+     "name": "Curve Dental"
     },
     {
-     "host": "helpscout.com",
-     "name": "Help Scout"
+     "host": "carestack.com",
+     "name": "CareStack"
     },
     {
-     "host": "tuple.app",
-     "name": "Tuple"
+     "host": "hellopearl.com",
+     "name": "Pearl"
     },
     {
-     "host": "kit.com",
-     "name": "Kit"
+     "host": "vynedental.com",
+     "name": "Vyne Dental"
     },
     {
-     "host": "front.com",
-     "name": "Front"
+     "host": "nexhealth.com",
+     "name": "NexHealth"
     },
     {
-     "host": "ideo.com",
-     "name": "IDEO"
+     "host": "adit.com",
+     "name": "Adit"
     },
     {
-     "host": "allbirds.com",
-     "name": "Allbirds"
+     "host": "planetdds.com",
+     "name": "Planet DDS"
     },
     {
-     "host": "usefathom.com",
-     "name": "Fathom Analytics"
+     "host": "getweave.com",
+     "name": "Weave"
     },
     {
-     "host": "veeva.com",
-     "name": "Veeva"
+     "host": "dentalmonitoring.com",
+     "name": "Dental Monitoring"
     },
     {
-     "host": "gong.io",
-     "name": "Gong"
+     "host": "oryxdental.com",
+     "name": "Oryx Dental"
     }
    ],
-   "t": 0.0
+   "t": 35.9
   },
   {
    "event": "start",
    "lead": 0,
-   "t": 0.12
+   "t": 35.95
   },
   {
    "event": "start",
    "lead": 1,
-   "t": 0.12
+   "t": 35.95
   },
   {
    "event": "start",
    "lead": 2,
-   "t": 0.12
+   "t": 35.95
   },
   {
    "event": "start",
    "lead": 3,
-   "t": 0.12
+   "t": 35.95
   },
   {
    "event": "start",
    "lead": 4,
-   "t": 0.12
+   "t": 35.95
   },
   {
    "event": "start",
    "lead": 5,
-   "t": 0.12
+   "t": 35.95
   },
   {
-   "t": 2.18,
+   "t": 37.49,
    "event": "read_page",
-   "url": "https://kit.com",
-   "characters": 12000,
-   "links": 60,
-   "lead": 3
-  },
-  {
-   "t": 2.24,
-   "event": "read_page",
-   "url": "https://posthog.com",
-   "characters": 12000,
-   "links": 57,
-   "lead": 0
-  },
-  {
-   "t": 2.46,
-   "event": "read_page",
-   "url": "https://kit.com/pricing",
-   "characters": 12000,
-   "links": 60,
-   "lead": 3
-  },
-  {
-   "t": 2.54,
-   "event": "read_page",
-   "url": "https://posthog.com/pricing",
-   "characters": 12000,
-   "links": 37,
-   "lead": 0
-  },
-  {
-   "t": 2.56,
-   "event": "read_page",
-   "url": "https://helpscout.com",
-   "characters": 6626,
-   "links": 46,
-   "lead": 1
-  },
-  {
-   "t": 2.99,
-   "event": "read_page",
-   "url": "https://kit.com/careers",
-   "characters": 9307,
-   "links": 60,
-   "lead": 3
-  },
-  {
-   "t": 3.02,
-   "event": "read_page",
-   "url": "https://tuple.app",
-   "characters": 6645,
-   "links": 15,
-   "lead": 2
-  },
-  {
-   "t": 3.08,
-   "event": "read_page",
-   "url": "https://ideo.com",
-   "characters": 12000,
-   "links": 32,
-   "lead": 5
-  },
-  {
-   "t": 3.15,
-   "event": "read_page",
-   "url": "https://tuple.app/pricing",
-   "characters": 3456,
-   "links": 20,
-   "lead": 2
-  },
-  {
-   "t": 3.18,
-   "event": "read_page",
-   "url": "https://helpscout.com/pricing",
-   "characters": 12000,
-   "links": 43,
-   "lead": 1
-  },
-  {
-   "t": 3.38,
-   "event": "read_page",
-   "url": "https://front.com",
-   "characters": 9390,
-   "links": 60,
-   "lead": 4
-  },
-  {
-   "t": 3.73,
-   "event": "read_page",
-   "url": "https://front.com/pricing",
-   "characters": 12000,
-   "links": 60,
-   "lead": 4
-  },
-  {
-   "t": 4.68,
-   "event": "read_page",
-   "url": "https://front.com/careers",
-   "characters": 6891,
-   "links": 60,
-   "lead": 4
-  },
-  {
-   "t": 5.28,
-   "event": "read_page",
-   "url": "https://www.ideo.com/design-services",
-   "characters": 4637,
-   "links": 36,
-   "lead": 5
-  },
-  {
-   "t": 5.37,
-   "event": "read_page",
-   "url": "https://www.ideo.com/careers",
-   "characters": 2014,
-   "links": 21,
-   "lead": 5
-  },
-  {
-   "t": 6.32,
-   "event": "read_page",
-   "url": "https://tuple.app/jobs",
-   "characters": 840,
-   "links": 17,
-   "lead": 2
-  },
-  {
-   "t": 7.45,
-   "event": "rejected",
-   "attempt": 1,
-   "problems": [
-    "sales_team: those exact words are not on https://posthog.com/pricing. Copy them exactly or answer unknown."
-   ],
-   "lead": 0
-  },
-  {
-   "t": 7.88,
-   "event": "read_page",
-   "url": "https://www.ideo.com/about",
-   "characters": 10672,
-   "links": 26,
-   "lead": 5
-  },
-  {
-   "t": 8.63,
-   "event": "sent_back",
-   "unread": [
-    "https://tuple.app/changelog",
-    "https://tuple.app/blog",
-    "https://tuple.app/slack",
-    "https://tuple.app/gcal",
-    "https://tuple.app/ical",
-    "https://tuple.app/triggers",
-    "https://tuple.app/download",
-    "https://tuple.app/community-slack",
-    "https://tuple.app/privacy",
-    "https://tuple.app/terms",
-    "https://tuple.app/security",
-    "https://tuple.app/bug-bounty",
-    "https://tuple.app/startups",
-    "https://tuple.app/oss",
-    "https://tuple.app/linux"
-   ],
-   "lead": 2
-  },
-  {
-   "t": 10.56,
-   "event": "accepted",
-   "attempt": 1,
-   "report": {
-    "summary": "Help Scout is a customer support software company whose AI-driven help desk products (Inbox, Copilot, Envoy, Signal) are used by businesses to manage customer conversations.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "yes",
-      "quote": "Powering support for 12,000+ customer-first brands",
-      "url": "https://www.helpscout.com/"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "yes",
-      "quote": "Standard $ 25 per user/mo , billed annually",
-      "url": "https://www.helpscout.com/pricing/"
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "yes",
-      "quote": "Want to trial the Pro plan? Talk to our sales team",
-      "url": "https://www.helpscout.com/pricing/"
-     }
-    ]
-   },
-   "lead": 1
-  },
-  {
-   "t": 10.61,
-   "event": "accepted",
-   "attempt": 1,
-   "report": {
-    "summary": "Front (FrontApp, Inc.) sells a customer operations platform, a shared-inbox and ticketing system that businesses use to run support, sales, and operations work with AI agents.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "yes",
-      "quote": "The AI customer operations platform.",
-      "url": "https://front.com/"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "yes",
-      "quote": "$25 /seat/mo, up to 10 seats",
-      "url": "https://front.com/pricing"
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "yes",
-      "quote": "Mid-Market Account Executive Chicago, IL",
-      "url": "https://front.com/jobs"
-     }
-    ]
-   },
-   "lead": 4
-  },
-  {
-   "t": 10.63,
-   "event": "accepted",
-   "attempt": 1,
-   "report": {
-    "summary": "Kit (formerly ConvertKit) is an email marketing and newsletter platform for creator businesses, offering automation, landing pages, forms, and digital product sales.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "yes",
-      "quote": "The email platform for creator business owners",
-      "url": "https://kit.com"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "yes",
-      "quote": "For growing creators $ 33 /mo",
-      "url": "https://kit.com/pricing"
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "yes",
-      "quote": "Our Sales team needs a dedicated data partner",
-      "url": "https://kit.com/careers"
-     }
-    ]
-   },
-   "lead": 3
-  },
-  {
-   "t": 10.88,
-   "event": "sent_back",
-   "unread": [
-    "https://www.ideo.com/contact",
-    "https://www.ideo.com/leaders",
-    "https://www.ideo.com/cambridge",
-    "https://www.ideo.com/chicago",
-    "https://www.ideo.com/london",
-    "https://www.ideo.com/sanfrancisco",
-    "https://www.ideo.com/china",
-    "https://www.ideo.com/work",
-    "https://www.ideo.com/health",
-    "https://www.ideo.com/ai",
-    "https://www.ideo.com/playlab",
-    "https://www.ideo.com/iq",
-    "https://www.ideo.com/thinking",
-    "https://www.ideo.com/subscribe",
-    "https://www.ideo.com/redefining-everyday-intelligence"
-   ],
-   "lead": 5
-  },
-  {
-   "t": 11.21,
-   "event": "read_page",
-   "url": "https://tuple.app/blog",
-   "characters": 3146,
-   "links": 34,
-   "lead": 2
-  },
-  {
-   "t": 12.15,
-   "event": "read_page",
-   "url": "https://www.ideo.com/contact",
-   "characters": 1405,
-   "links": 21,
-   "lead": 5
-  },
-  {
-   "t": 12.29,
-   "event": "read_page",
-   "url": "https://www.ideo.com/leaders",
-   "characters": 9126,
-   "links": 46,
-   "lead": 5
-  },
-  {
-   "event": "result",
-   "trace": "20261226-130905-25a969",
-   "verdict": "fit",
-   "rank": [
-    0,
-    -3,
-    0
-   ],
-   "report": {
-    "summary": "Help Scout is a customer support software company whose AI-driven help desk products (Inbox, Copilot, Envoy, Signal) are used by businesses to manage customer conversations.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "yes",
-      "quote": "Powering support for 12,000+ customer-first brands",
-      "url": "https://www.helpscout.com/"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "yes",
-      "quote": "Standard $ 25 per user/mo , billed annually",
-      "url": "https://www.helpscout.com/pricing/"
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "yes",
-      "quote": "Want to trial the Pro plan? Talk to our sales team",
-      "url": "https://www.helpscout.com/pricing/"
-     }
-    ]
-   },
-   "pages": 2,
-   "seconds": 11.8,
-   "cost": 0.0031,
-   "error": "",
-   "lead": 1,
-   "t": 12.71
-  },
-  {
-   "event": "writing",
-   "lead": 1,
-   "t": 12.71
-  },
-  {
-   "event": "result",
-   "trace": "20261226-130905-7190fe",
-   "verdict": "fit",
-   "rank": [
-    0,
-    -3,
-    0
-   ],
-   "report": {
-    "summary": "Kit (formerly ConvertKit) is an email marketing and newsletter platform for creator businesses, offering automation, landing pages, forms, and digital product sales.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "yes",
-      "quote": "The email platform for creator business owners",
-      "url": "https://kit.com"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "yes",
-      "quote": "For growing creators $ 33 /mo",
-      "url": "https://kit.com/pricing"
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "yes",
-      "quote": "Our Sales team needs a dedicated data partner",
-      "url": "https://kit.com/careers"
-     }
-    ]
-   },
-   "pages": 3,
-   "seconds": 12.3,
-   "cost": 0.0044,
-   "error": "",
-   "lead": 3,
-   "t": 13.14
-  },
-  {
-   "event": "writing",
-   "lead": 3,
-   "t": 13.14
-  },
-  {
-   "event": "result",
-   "trace": "20261226-130905-bc8bf6",
-   "verdict": "fit",
-   "rank": [
-    0,
-    -3,
-    0
-   ],
-   "report": {
-    "summary": "Front (FrontApp, Inc.) sells a customer operations platform, a shared-inbox and ticketing system that businesses use to run support, sales, and operations work with AI agents.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "yes",
-      "quote": "The AI customer operations platform.",
-      "url": "https://front.com/"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "yes",
-      "quote": "$25 /seat/mo, up to 10 seats",
-      "url": "https://front.com/pricing"
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "yes",
-      "quote": "Mid-Market Account Executive Chicago, IL",
-      "url": "https://front.com/jobs"
-     }
-    ]
-   },
-   "pages": 3,
-   "seconds": 12.3,
-   "cost": 0.0037,
-   "error": "",
-   "lead": 4,
-   "t": 13.14
-  },
-  {
-   "event": "writing",
-   "lead": 4,
-   "t": 13.14
-  },
-  {
-   "t": 14.97,
-   "event": "accepted",
-   "attempt": 2,
-   "report": {
-    "summary": "PostHog is a product analytics platform that ingests, stores, and queries product, analytics, error, replay, and business data so teams and their AI agents can act on it.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "yes",
-      "quote": "PostHog is the single place to ingest, store, and query your product and company data.",
-      "url": "https://posthog.com"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "yes",
-      "quote": "each GB costs $0.05 for every month you keep it",
-      "url": "https://posthog.com/pricing"
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "yes",
-      "quote": "Talk to a technical account exec – no SDRs, no discovery calls.",
-      "url": "https://posthog.com/pricing"
-     }
-    ]
-   },
-   "lead": 0
-  },
-  {
-   "t": 16.28,
-   "event": "accepted",
-   "attempt": 1,
-   "report": {
-    "summary": "Tuple is a screen-sharing and pair-programming app for software teams, sold per user with a Standard plan and custom Enterprise pricing.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "yes",
-      "quote": "Tuple pays for itself in happier, more productive engineers",
-      "url": "https://tuple.app/pricing"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "yes",
-      "quote": "Standard $30 / per user per month",
-      "url": "https://tuple.app/pricing"
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
-     }
-    ]
-   },
-   "lead": 2
-  },
-  {
-   "t": 17.06,
-   "event": "rejected",
-   "attempt": 1,
-   "problems": [
-    "public_pricing: the quote does not prove this. Quote invites the visitor to chat, which is consistent with prices not being shown, but it does not state that prices are withheld. Find better evidence or answer unknown."
-   ],
-   "lead": 5
-  },
-  {
-   "event": "result",
-   "trace": "20261226-130904-f14887",
-   "verdict": "fit",
-   "rank": [
-    0,
-    -3,
-    0
-   ],
-   "report": {
-    "summary": "PostHog is a product analytics platform that ingests, stores, and queries product, analytics, error, replay, and business data so teams and their AI agents can act on it.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "yes",
-      "quote": "PostHog is the single place to ingest, store, and query your product and company data.",
-      "url": "https://posthog.com"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "yes",
-      "quote": "each GB costs $0.05 for every month you keep it",
-      "url": "https://posthog.com/pricing"
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "yes",
-      "quote": "Talk to a technical account exec – no SDRs, no discovery calls.",
-      "url": "https://posthog.com/pricing"
-     }
-    ]
-   },
-   "pages": 2,
-   "seconds": 16.9,
-   "cost": 0.0024,
-   "error": "",
-   "lead": 0,
-   "t": 17.78
-  },
-  {
-   "event": "writing",
-   "lead": 0,
-   "t": 17.78
-  },
-  {
-   "event": "result",
-   "trace": "20261226-130905-70c000",
-   "verdict": "fit",
-   "rank": [
-    0,
-    -2,
-    1
-   ],
-   "report": {
-    "summary": "Tuple is a screen-sharing and pair-programming app for software teams, sold per user with a Standard plan and custom Enterprise pricing.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "yes",
-      "quote": "Tuple pays for itself in happier, more productive engineers",
-      "url": "https://tuple.app/pricing"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "yes",
-      "quote": "Standard $30 / per user per month",
-      "url": "https://tuple.app/pricing"
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
-     }
-    ]
-   },
-   "pages": 4,
-   "seconds": 18.0,
-   "cost": 0.0024,
-   "error": "",
-   "lead": 2,
-   "t": 18.81
-  },
-  {
-   "event": "writing",
-   "lead": 2,
-   "t": 18.81
-  },
-  {
-   "event": "email",
-   "email": {
-    "subject": "Cleaner sales contact lists",
-    "body": "Hi Kit team,\n\nYour website mentions that your Sales team needs a dedicated data partner. We clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould a quick chat be worth your time?"
-   },
-   "problems": [],
-   "cost": 0.0008,
-   "lead": 3,
-   "t": 20.73
-  },
-  {
-   "event": "start",
-   "lead": 6,
-   "t": 20.74
-  },
-  {
-   "event": "email",
-   "email": {
-    "subject": "Keeping sales contact lists current",
-    "body": "Hi Front team,\n\nI saw you're hiring a Mid-Market Account Executive in Chicago.\n\nWe clean and verify sales contact lists, so teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
-   },
-   "problems": [],
-   "cost": 0.0008,
-   "lead": 4,
-   "t": 20.95
-  },
-  {
-   "event": "start",
-   "lead": 7,
-   "t": 20.96
-  },
-  {
-   "event": "email",
-   "email": {
-    "subject": "Clean sales contact lists",
-    "body": "Hi Help Scout team,\n\nI saw your site says to talk to your sales team about Pro trials.\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nIs it worth a quick chat?"
-   },
-   "problems": [],
-   "cost": 0.0009,
-   "lead": 1,
-   "t": 21.05
-  },
-  {
-   "event": "start",
-   "lead": 8,
-   "t": 21.06
-  },
-  {
-   "t": 22.83,
-   "event": "read_page",
-   "url": "https://usefathom.com",
-   "characters": 12000,
-   "links": 60,
-   "lead": 7
-  },
-  {
-   "t": 22.95,
-   "event": "read_page",
-   "url": "https://usefathom.com/pricing",
-   "characters": 9235,
-   "links": 36,
-   "lead": 7
-  },
-  {
-   "t": 22.95,
-   "event": "accepted",
-   "attempt": 2,
-   "report": {
-    "summary": "IDEO is a global design and innovation consultancy that helps organizations create products, services, strategies, and organizations, rather than selling a software product.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "no",
-      "quote": "IDEO helps organizations innovate by combining human-centered design, systems thinking, and creative experimentation",
-      "url": "https://www.ideo.com/"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
-     }
-    ]
-   },
-   "lead": 5
-  },
-  {
-   "t": 23.28,
-   "event": "read_page",
-   "url": "https://usefathom.com/careers",
-   "characters": 7324,
-   "links": 36,
-   "lead": 7
-  },
-  {
-   "t": 23.55,
-   "event": "read_page",
-   "url": "https://allbirds.com",
-   "characters": 12000,
-   "links": 60,
-   "lead": 6
-  },
-  {
-   "t": 24.17,
-   "event": "read_page",
-   "url": "https://veeva.com",
-   "characters": 12000,
-   "links": 60,
-   "lead": 8
-  },
-  {
-   "event": "email",
-   "email": {
-    "subject": "Clean sales contact lists",
-    "body": "Hi PostHog team,\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
-   },
-   "problems": [],
-   "cost": 0.0005,
-   "lead": 0,
-   "t": 25.74
-  },
-  {
-   "event": "start",
-   "lead": 9,
-   "t": 25.75
-  },
-  {
-   "event": "result",
-   "trace": "20261226-130905-238e1e",
-   "verdict": "not a fit",
-   "rank": [
-    2,
-    0,
-    2
-   ],
-   "report": {
-    "summary": "IDEO is a global design and innovation consultancy that helps organizations create products, services, strategies, and organizations, rather than selling a software product.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "no",
-      "quote": "IDEO helps organizations innovate by combining human-centered design, systems thinking, and creative experimentation",
-      "url": "https://www.ideo.com/"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
-     }
-    ]
-   },
-   "pages": 6,
-   "seconds": 24.8,
-   "cost": 0.0062,
-   "error": "",
-   "lead": 5,
-   "t": 25.75
-  },
-  {
-   "t": 26.28,
-   "event": "read_page",
-   "url": "https://www.veeva.com/contact-us/",
-   "characters": 12000,
-   "links": 60,
-   "lead": 8
-  },
-  {
-   "event": "email",
-   "email": {
-    "subject": "Clean sales contact lists",
-    "body": "Hi Tuple team,\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould a quick chat be worth your time?"
-   },
-   "problems": [],
-   "cost": 0.0008,
-   "lead": 2,
-   "t": 26.44
-  },
-  {
-   "t": 26.5,
-   "event": "read_page",
-   "url": "https://www.veeva.com/products/veeva-edc/",
-   "characters": 12000,
-   "links": 60,
-   "lead": 8
-  },
-  {
-   "t": 26.56,
-   "event": "read_page",
-   "url": "https://www.allbirds.com/pages/our-story",
-   "characters": 12000,
-   "links": 56,
-   "lead": 6
-  },
-  {
-   "t": 27.26,
-   "event": "read_page",
-   "url": "https://www.veeva.com/careers/",
-   "error": "Only pages on the company's own website can be read.",
-   "lead": 8
-  },
-  {
-   "t": 27.95,
-   "event": "sent_back",
-   "unread": [
-    "https://usefathom.com/features",
-    "https://usefathom.com/features/how-fathom-analytics-works",
-    "https://usefathom.com/features/data-isolation",
-    "https://usefathom.com/data",
-    "https://usefathom.com/legal/security",
-    "https://usefathom.com/changelog/teams",
-    "https://usefathom.com/why-fathom-analytics/simple-web-analytics",
-    "https://usefathom.com/why-fathom-analytics/privacy-focused-web-analytics",
-    "https://usefathom.com/why-fathom-analytics/cookieless-analytics",
-    "https://usefathom.com/why-fathom-analytics/web-analytics-software",
-    "https://usefathom.com/why-fathom-analytics/saas-analytics",
-    "https://usefathom.com/why-fathom-analytics/for-european-companies",
-    "https://usefathom.com/why-fathom-analytics/agency-analytics",
-    "https://usefathom.com/features/vs-google-analytics",
-    "https://usefathom.com/features/vs-matomo"
-   ],
-   "lead": 7
-  },
-  {
-   "t": 28.1,
-   "event": "sent_back",
-   "unread": [
-    "https://www.allbirds.com/collections/bfcm-mens",
-    "https://www.allbirds.com/collections/bfcm-womens",
-    "https://www.allbirds.com/collections/shop-all-26",
-    "https://www.allbirds.com/search",
-    "https://www.allbirds.com/collections/bfcm-all",
-    "https://www.allbirds.com/collections/mens-new-arrivals",
-    "https://www.allbirds.com/collections/mens-bestsellers",
-    "https://www.allbirds.com/collections/mens-terralux-cl",
-    "https://www.allbirds.com/products/digital-gift-cards",
-    "https://www.allbirds.com/collections/mens",
-    "https://www.allbirds.com/collections/mens-sneakers",
-    "https://www.allbirds.com/collections/mens-loungers",
-    "https://www.allbirds.com/collections/mens-sandals",
-    "https://www.allbirds.com/collections/mens-active-shoes",
-    "https://www.allbirds.com/collections/mens-final-few"
-   ],
-   "lead": 6
-  },
-  {
-   "t": 29.12,
-   "event": "read_page",
-   "url": "https://gong.io",
-   "characters": 10926,
-   "links": 60,
-   "lead": 9
-  },
-  {
-   "t": 29.71,
-   "event": "read_page",
-   "url": "https://usefathom.com/features",
-   "characters": 10851,
-   "links": 58,
-   "lead": 7
-  },
-  {
-   "t": 29.82,
-   "event": "read_page",
-   "url": "https://www.veeva.com/pricing/",
-   "error": "The page returned status 404.",
-   "lead": 8
-  },
-  {
-   "t": 29.86,
-   "event": "read_page",
-   "url": "https://usefathom.com/why-fathom-analytics/saas-analytics",
-   "characters": 10424,
-   "links": 48,
-   "lead": 7
-  },
-  {
-   "t": 29.91,
-   "event": "read_page",
-   "url": "https://gong.io/pricing",
-   "characters": 757,
-   "links": 4,
-   "lead": 9
-  },
-  {
-   "t": 29.96,
-   "event": "read_page",
-   "url": "https://usefathom.com/why-fathom-analytics/agency-analytics",
-   "characters": 8324,
+   "url": "https://hellopearl.com",
+   "characters": 9544,
    "links": 40,
-   "lead": 7
+   "lead": 2
   },
   {
-   "t": 30.52,
+   "t": 37.76,
    "event": "read_page",
-   "url": "https://www.allbirds.com/pages/help",
+   "url": "https://vynedental.com",
+   "characters": 12000,
+   "links": 60,
+   "lead": 3
+  },
+  {
+   "t": 38.2,
+   "event": "read_page",
+   "url": "https://carestack.com",
+   "characters": 12000,
+   "links": 2,
+   "lead": 1
+  },
+  {
+   "t": 38.3,
+   "event": "read_page",
+   "url": "https://curvedental.com",
    "characters": 12000,
    "links": 54,
-   "lead": 6
+   "lead": 0
   },
   {
-   "t": 30.56,
+   "t": 38.37,
    "event": "read_page",
-   "url": "https://www.veeva.com/about/",
+   "url": "https://carestack.com/pricing",
+   "characters": 9697,
+   "links": 1,
+   "lead": 1
+  },
+  {
+   "t": 38.89,
+   "event": "read_page",
+   "url": "https://nexhealth.com",
+   "characters": 11175,
+   "links": 51,
+   "lead": 4
+  },
+  {
+   "t": 38.95,
+   "event": "read_page",
+   "url": "https://hellopearl.com/careers",
+   "characters": 4467,
+   "links": 28,
+   "lead": 2
+  },
+  {
+   "t": 39.29,
+   "event": "read_page",
+   "url": "https://hellopearl.com/demo",
+   "characters": 11885,
+   "links": 28,
+   "lead": 2
+  },
+  {
+   "t": 39.82,
+   "event": "read_page",
+   "url": "https://vynedental.com/pricing/",
    "characters": 12000,
    "links": 60,
-   "lead": 8
+   "lead": 3
   },
   {
-   "t": 30.76,
+   "t": 40.09,
    "event": "read_page",
-   "url": "https://gong.io/careers",
-   "characters": 10486,
-   "links": 60,
-   "lead": 9
+   "url": "https://www.curvedental.com/pricing",
+   "characters": 6197,
+   "links": 59,
+   "lead": 0
   },
   {
-   "t": 30.8,
+   "t": 40.12,
    "event": "read_page",
-   "url": "https://www.veeva.com/products/vault-platform/",
+   "url": "https://adit.com",
    "characters": 12000,
    "links": 60,
-   "lead": 8
+   "lead": 5
   },
   {
-   "t": 35.32,
+   "t": 40.15,
+   "event": "read_page",
+   "url": "https://www.nexhealth.com/pricing",
+   "characters": 10106,
+   "links": 51,
+   "lead": 4
+  },
+  {
+   "t": 40.22,
+   "event": "read_page",
+   "url": "https://www.nexhealth.com/careers",
+   "characters": 11954,
+   "links": 53,
+   "lead": 4
+  },
+  {
+   "t": 40.29,
+   "event": "read_page",
+   "url": "https://carestack.com/about",
+   "error": "The page returned status 404.",
+   "lead": 1
+  },
+  {
+   "t": 40.47,
+   "event": "read_page",
+   "url": "https://www.curvedental.com/careers",
+   "characters": 4835,
+   "links": 51,
+   "lead": 0
+  },
+  {
+   "t": 40.52,
+   "event": "read_page",
+   "url": "https://vynedental.com/about/",
+   "characters": 8328,
+   "links": 60,
+   "lead": 3
+  },
+  {
+   "t": 40.61,
+   "event": "read_page",
+   "url": "https://vynedental.com/careers/",
+   "error": "Only pages on the company's own website can be read.",
+   "lead": 3
+  },
+  {
+   "t": 40.79,
+   "event": "read_page",
+   "url": "https://carestack.com/careers",
+   "characters": 7973,
+   "links": 5,
+   "lead": 1
+  },
+  {
+   "t": 41.52,
+   "event": "read_page",
+   "url": "https://hellopearl.com/products/second-opinion",
+   "characters": 12000,
+   "links": 39,
+   "lead": 2
+  },
+  {
+   "t": 41.97,
+   "event": "read_page",
+   "url": "https://hellopearl.com/about",
+   "characters": 5270,
+   "links": 28,
+   "lead": 2
+  },
+  {
+   "t": 42.18,
+   "event": "read_page",
+   "url": "https://adit.com/pricing",
+   "characters": 8484,
+   "links": 60,
+   "lead": 5
+  },
+  {
+   "t": 42.53,
+   "event": "read_page",
+   "url": "https://www.curvedental.com/about",
+   "characters": 9514,
+   "links": 54,
+   "lead": 0
+  },
+  {
+   "t": 42.6,
+   "event": "read_page",
+   "url": "https://carestack.com/leadership",
+   "error": "The page returned status 404.",
+   "lead": 1
+  },
+  {
+   "t": 43.2,
+   "event": "read_page",
+   "url": "https://vynedental.com/pricing",
+   "characters": 12000,
+   "links": 60,
+   "lead": 3
+  },
+  {
+   "t": 43.28,
+   "event": "read_page",
+   "url": "https://adit.com/careers",
+   "characters": 6104,
+   "links": 60,
+   "lead": 5
+  },
+  {
+   "t": 43.61,
+   "event": "read_page",
+   "url": "https://vynedental.com/contact/",
+   "characters": 7490,
+   "links": 60,
+   "lead": 3
+  },
+  {
+   "t": 43.88,
+   "event": "read_page",
+   "url": "https://carestack.com/demo",
+   "characters": 4227,
+   "links": 1,
+   "lead": 1
+  },
+  {
+   "t": 44.09,
+   "event": "read_page",
+   "url": "https://www.curvedental.com/contact",
+   "characters": 3006,
+   "links": 52,
+   "lead": 0
+  },
+  {
+   "t": 46.51,
    "event": "sent_back",
    "unread": [
-    "https://www.veeva.com/eu/",
-    "https://www.veeva.com/eu/de/",
-    "https://www.veeva.com/eu/es/",
-    "https://www.veeva.com/eu/fr/",
-    "https://www.veeva.com/eu/it/",
-    "https://www.veeva.com/cn/",
-    "https://www.veeva.com/jp/",
-    "https://www.veeva.com/ap/",
-    "https://www.veeva.com/kr/",
-    "https://www.veeva.com/br/",
-    "https://www.veeva.com/la/",
-    "https://www.veeva.com/medtech/",
-    "https://www.veeva.com/products/development-cloud/",
-    "https://www.veeva.com/products/veeva-clinical-platform/",
-    "https://www.veeva.com/products/clinical-operations/"
+    "https://www.curvedental.com/feature-overview",
+    "https://www.curvedental.com/curve-flo-care",
+    "https://www.curvedental.com/business-analytics",
+    "https://www.curvedental.com/dental-charting-software",
+    "https://www.curvedental.com/dental-patient-engagement-software",
+    "https://www.curvedental.com/payments",
+    "https://www.curvedental.com/eprescribe",
+    "https://www.curvedental.com/filesletters",
+    "https://www.curvedental.com/dental-image-software",
+    "https://www.curvedental.com/dental-billing-software",
+    "https://www.curvedental.com/eligibility-plus",
+    "https://www.curvedental.com/membership-plans",
+    "https://www.curvedental.com/dental-payment-processing",
+    "https://www.curvedental.com/perio-charting",
+    "https://www.curvedental.com/dental-report-software"
    ],
-   "lead": 8
+   "lead": 0
   },
   {
-   "t": 36.09,
+   "t": 46.64,
+   "event": "sent_back",
+   "unread": [
+    "https://vynedental.com/online-scheduling/",
+    "https://vynedental.com/appointment-reminders/",
+    "https://vynedental.com/online-reviews/",
+    "https://vynedental.com/recall-reminders/",
+    "https://vynedental.com/treatment-plan-campaigns/",
+    "https://vynedental.com/remaining-benefits-campaigns/",
+    "https://vynedental.com/real-time-eligibility/",
+    "https://vynedental.com/automated-eligibility/",
+    "https://vynedental.com/ask-to-verify/",
+    "https://vynedental.com/clearcoverage/",
+    "https://vynedental.com/eligibility-in-forms/",
+    "https://vynedental.com/patient-forms/",
+    "https://vynedental.com/custom-patient-forms/",
+    "https://vynedental.com/patient-messaging/",
+    "https://vynedental.com/secure-email/"
+   ],
+   "lead": 3
+  },
+  {
+   "t": 48.12,
+   "event": "sent_back",
+   "unread": [
+    "https://carestack.com/dental-software/reviews",
+    "https://carestack.com/dental-software/",
+    "https://carestack.com/who-we-serve/",
+    "https://carestack.com/support/community/carestack-champions"
+   ],
+   "lead": 1
+  },
+  {
+   "t": 48.62,
    "event": "rejected",
    "attempt": 1,
    "problems": [
-    "public_pricing: the quote does not prove this. A usage limit tier (monthly pageviews) shows no price, so it doesn't reveal what the product costs. Find better evidence or answer unknown."
+    "public_pricing: the quote does not prove this. The quote says pricing is discussed with a consultant, so it does not show the product's cost publicly. Find better evidence or answer unknown."
    ],
-   "lead": 7
+   "lead": 2
   },
   {
-   "t": 36.59,
+   "t": 49.07,
+   "event": "read_page",
+   "url": "https://www.curvedental.com/feature-overview",
+   "characters": 5477,
+   "links": 52,
+   "lead": 0
+  },
+  {
+   "t": 49.16,
+   "event": "read_page",
+   "url": "https://vynedental.com/online-scheduling/",
+   "characters": 4342,
+   "links": 7,
+   "lead": 3
+  },
+  {
+   "t": 49.34,
    "event": "accepted",
    "attempt": 1,
    "report": {
-    "summary": "Allbirds is a consumer brand that sells sustainable shoes and apparel (wool, tree fiber and sugarcane materials) directly to individual customers online.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "no",
-      "quote": "Allbirds: Comfortable, Sustainable Shoes & Apparel",
-      "url": "https://www.allbirds.com/"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "yes",
-      "quote": "Women's Cruiser Slip On Blizzard $80 $100",
-      "url": "https://www.allbirds.com/"
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
-     }
-    ]
-   },
-   "lead": 6
-  },
-  {
-   "t": 37.39,
-   "event": "read_page",
-   "url": "https://www.veeva.com/products/development-cloud/",
-   "characters": 12000,
-   "links": 60,
-   "lead": 8
-  },
-  {
-   "t": 37.43,
-   "event": "accepted",
-   "attempt": 1,
-   "report": {
-    "summary": "Gong is a revenue AI platform, sold to businesses, that records and analyzes sales calls and emails to help revenue teams with engagement, forecasting, enablement, and AI agents.",
+    "summary": "NexHealth sells scheduling, communications, forms, payments, insurance verification, and analytics software, plus a developer API, to dental and medical practices.",
     "findings": [
      {
       "criterion": "b2b_software",
       "answer": "yes",
-      "quote": "AI applications purpose-built for revenue teams, with tuned agents powering your workflows.",
-      "url": "https://www.gong.io/"
+      "quote": "We make the software your doctor’s office uses.",
+      "url": "https://www.nexhealth.com/"
      },
      {
       "criterion": "public_pricing",
       "answer": "no",
-      "quote": "We’d love to prepare a customized proposal for you!",
-      "url": "https://www.gong.io/pricing"
+      "quote": "Tell us about your practice to get a quote.",
+      "url": "https://www.nexhealth.com/pricing"
      },
      {
       "criterion": "sales_team",
       "answer": "yes",
-      "quote": "Sales at Gong is about more than hitting quota.",
-      "url": "https://www.gong.io/careers"
+      "quote": "Contact your sales rep to increase your locations and upgrade your package.",
+      "url": "https://www.nexhealth.com/pricing"
      }
     ]
    },
-   "lead": 9
+   "lead": 4
   },
   {
-   "t": 37.65,
+   "t": 49.61,
    "event": "read_page",
-   "url": "https://www.veeva.com/products/clinical-operations/",
+   "url": "https://vynedental.com/text-to-pay/",
+   "characters": 11446,
+   "links": 60,
+   "lead": 3
+  },
+  {
+   "t": 49.92,
+   "event": "read_page",
+   "url": "https://adit.com/about-us",
+   "characters": 10159,
+   "links": 60,
+   "lead": 5
+  },
+  {
+   "t": 50.05,
+   "event": "read_page",
+   "url": "https://vynedental.com/real-time-eligibility/",
+   "characters": 11100,
+   "links": 60,
+   "lead": 3
+  },
+  {
+   "t": 50.47,
+   "event": "read_page",
+   "url": "https://carestack.com/dental-software/",
    "characters": 12000,
-   "links": 60,
-   "lead": 8
+   "links": 6,
+   "lead": 1
   },
   {
-   "t": 37.8,
+   "t": 51.04,
    "event": "read_page",
-   "url": "https://www.veeva.com/medtech/",
-   "characters": 4680,
-   "links": 60,
-   "lead": 8
+   "url": "https://carestack.com/dental-software/reviews",
+   "characters": 12000,
+   "links": 2,
+   "lead": 1
   },
   {
    "event": "result",
-   "trace": "20261226-130925-dfea3f",
-   "verdict": "not a fit",
-   "rank": [
-    2,
-    -1,
-    1
-   ],
-   "report": {
-    "summary": "Allbirds is a consumer brand that sells sustainable shoes and apparel (wool, tree fiber and sugarcane materials) directly to individual customers online.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "no",
-      "quote": "Allbirds: Comfortable, Sustainable Shoes & Apparel",
-      "url": "https://www.allbirds.com/"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "yes",
-      "quote": "Women's Cruiser Slip On Blizzard $80 $100",
-      "url": "https://www.allbirds.com/"
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
-     }
-    ]
-   },
-   "pages": 3,
-   "seconds": 17.3,
-   "cost": 0.0045,
-   "error": "",
-   "lead": 6,
-   "t": 38.63
-  },
-  {
-   "event": "result",
-   "trace": "20261226-130930-060c35",
+   "trace": "20261226-133308-f4c9fb",
    "verdict": "fit",
    "rank": [
     0,
@@ -1182,58 +593,96 @@
     0
    ],
    "report": {
-    "summary": "Gong is a revenue AI platform, sold to businesses, that records and analyzes sales calls and emails to help revenue teams with engagement, forecasting, enablement, and AI agents.",
+    "summary": "NexHealth sells scheduling, communications, forms, payments, insurance verification, and analytics software, plus a developer API, to dental and medical practices.",
     "findings": [
      {
       "criterion": "b2b_software",
       "answer": "yes",
-      "quote": "AI applications purpose-built for revenue teams, with tuned agents powering your workflows.",
-      "url": "https://www.gong.io/"
+      "quote": "We make the software your doctor’s office uses.",
+      "url": "https://www.nexhealth.com/"
      },
      {
       "criterion": "public_pricing",
       "answer": "no",
-      "quote": "We’d love to prepare a customized proposal for you!",
-      "url": "https://www.gong.io/pricing"
+      "quote": "Tell us about your practice to get a quote.",
+      "url": "https://www.nexhealth.com/pricing"
      },
      {
       "criterion": "sales_team",
       "answer": "yes",
-      "quote": "Sales at Gong is about more than hitting quota.",
-      "url": "https://www.gong.io/careers"
+      "quote": "Contact your sales rep to increase your locations and upgrade your package.",
+      "url": "https://www.nexhealth.com/pricing"
      }
     ]
    },
    "pages": 3,
-   "seconds": 13.1,
-   "cost": 0.0014,
+   "seconds": 15.0,
+   "cost": 0.005,
    "error": "",
-   "lead": 9,
-   "t": 39.5
+   "lead": 4,
+   "t": 51.7
   },
   {
    "event": "writing",
-   "lead": 9,
-   "t": 39.5
+   "lead": 4,
+   "t": 51.7
   },
   {
-   "t": 41.66,
+   "t": 51.98,
+   "event": "read_page",
+   "url": "https://carestack.com/who-we-serve/",
+   "characters": 11996,
+   "links": 7,
+   "lead": 1
+  },
+  {
+   "t": 52.4,
+   "event": "read_page",
+   "url": "https://carestack.com/support/community/carestack-champions",
+   "characters": 5247,
+   "links": 1,
+   "lead": 1
+  },
+  {
+   "t": 52.47,
+   "event": "sent_back",
+   "unread": [
+    "https://adit.com/ai-coordinator",
+    "https://adit.com/ai-front-desk",
+    "https://adit.com/webchat",
+    "https://adit.com/call-intelligence",
+    "https://adit.com/crm",
+    "https://adit.com/patient-communication-software",
+    "https://adit.com/voip-phone-system",
+    "https://adit.com/hipaa-compliant-texting",
+    "https://adit.com/email-marketing",
+    "https://adit.com/instant-office-messaging",
+    "https://adit.com/efax",
+    "https://adit.com/practice-management-mobile-app",
+    "https://adit.com/healthcare-practice-operations-system",
+    "https://adit.com/online-patient-forms",
+    "https://adit.com/appointment-scheduling-software"
+   ],
+   "lead": 5
+  },
+  {
+   "t": 54.48,
    "event": "accepted",
-   "attempt": 2,
+   "attempt": 1,
    "report": {
-    "summary": "Fathom Analytics is a privacy-focused, cookieless website analytics software product (a Google Analytics alternative) sold on a subscription basis to websites, SaaS companies, agencies and enterprises.",
+    "summary": "Curve Dental sells cloud-based dental practice management software, covering scheduling, charting, insurance, billing, payments and patient engagement, for dental offices in the U.S. and Canada.",
     "findings": [
      {
       "criterion": "b2b_software",
       "answer": "yes",
-      "quote": "Fortune 100s, pioneers of the Open Web, Premier League football clubs, banks, and governments around the world all use our software",
-      "url": "https://usefathom.com"
+      "quote": "Curve Dental is the AI-powered, cloud-based dental practice management platform that connects clinical care, scheduling, insurance, billing, payments, patient engagement and more in one system.",
+      "url": "https://www.curvedental.com/"
      },
      {
       "criterion": "public_pricing",
-      "answer": "yes",
-      "quote": "$15/month Up to 100,000 monthly pageviews",
-      "url": "https://usefathom.com/pricing"
+      "answer": "no",
+      "quote": "Pricing depends on practice size and the features you need. Request a quote and our team will walk you through the plan that fits your practice.",
+      "url": "https://www.curvedental.com/"
      },
      {
       "criterion": "sales_team",
@@ -1243,40 +692,77 @@
      }
     ]
    },
-   "lead": 7
+   "lead": 0
   },
   {
-   "t": 44.1,
+   "t": 55.04,
    "event": "rejected",
-   "attempt": 1,
+   "attempt": 2,
    "problems": [
-    "sales_team: the quote does not prove this. A \"Contact Sales\" phone number shows a way to reach sales, not that the company employs salespeople. Find better evidence or answer unknown."
+    "public_pricing: the quote does not prove this. The quote says pricing is discussed with a consultant, not shown publicly. Answer 'no' is supported. Find better evidence or answer unknown."
    ],
-   "lead": 8
+   "lead": 2
   },
   {
-   "event": "result",
-   "trace": "20261226-130925-621193",
-   "verdict": "fit",
-   "rank": [
-    0,
-    -2,
-    1
-   ],
+   "t": 55.75,
+   "event": "accepted",
+   "attempt": 1,
    "report": {
-    "summary": "Fathom Analytics is a privacy-focused, cookieless website analytics software product (a Google Analytics alternative) sold on a subscription basis to websites, SaaS companies, agencies and enterprises.",
+    "summary": "Vyne Dental provides dental revenue cycle management (RCM) software and clearinghouse connections covering eligibility, claims, attachments, and patient payments for dental practices, payers, and software partners.",
     "findings": [
      {
       "criterion": "b2b_software",
       "answer": "yes",
-      "quote": "Fortune 100s, pioneers of the Open Web, Premier League football clubs, banks, and governments around the world all use our software",
-      "url": "https://usefathom.com"
+      "quote": "Vyne Trellis is dental insurance software from Vyne Dental, made for practices.",
+      "url": "https://vynedental.com/vyne-trellis/"
      },
      {
       "criterion": "public_pricing",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "lead": 3
+  },
+  {
+   "t": 56.28,
+   "event": "read_page",
+   "url": "https://adit.com/enterprise",
+   "characters": 10496,
+   "links": 60,
+   "lead": 5
+  },
+  {
+   "event": "result",
+   "trace": "20261226-133308-a6a337",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -1,
+    1
+   ],
+   "report": {
+    "summary": "Curve Dental sells cloud-based dental practice management software, covering scheduling, charting, insurance, billing, payments and patient engagement, for dental offices in the U.S. and Canada.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
       "answer": "yes",
-      "quote": "$15/month Up to 100,000 monthly pageviews",
-      "url": "https://usefathom.com/pricing"
+      "quote": "Curve Dental is the AI-powered, cloud-based dental practice management platform that connects clinical care, scheduling, insurance, billing, payments, patient engagement and more in one system.",
+      "url": "https://www.curvedental.com/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "no",
+      "quote": "Pricing depends on practice size and the features you need. Request a quote and our team will walk you through the plan that fits your practice.",
+      "url": "https://www.curvedental.com/"
      },
      {
       "criterion": "sales_team",
@@ -1287,71 +773,36 @@
     ]
    },
    "pages": 6,
-   "seconds": 23.0,
-   "cost": 0.0063,
+   "seconds": 20.5,
+   "cost": 0.0076,
    "error": "",
-   "lead": 7,
-   "t": 44.6
+   "lead": 0,
+   "t": 57.17
   },
   {
    "event": "writing",
-   "lead": 7,
-   "t": 44.6
+   "lead": 0,
+   "t": 57.17
   },
   {
-   "event": "email",
-   "email": {
-    "subject": "Cleaner contact lists for revenue teams",
-    "body": "Hi Gong team,\n\nYour site says you build AI applications for revenue teams, and those teams work from contact lists every day.\n\nWe clean and verify sales contact lists, so teams stop emailing addresses that no longer work.\n\nWould a quick chat be worth your time?"
-   },
-   "problems": [],
-   "cost": 0.0011,
-   "lead": 9,
-   "t": 49.71
+   "t": 57.35,
+   "event": "read_page",
+   "url": "https://adit.com/contact",
+   "characters": 6081,
+   "links": 60,
+   "lead": 5
   },
   {
-   "t": 50.92,
-   "event": "accepted",
-   "attempt": 2,
-   "report": {
-    "summary": "Veeva Systems sells cloud software (the Vault platform and applications) to life sciences and other regulated companies for clinical, regulatory, safety, quality, commercial, and data work.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "yes",
-      "quote": "The Industry Cloud for Life Sciences",
-      "url": "https://www.veeva.com/"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
-     }
-    ]
-   },
-   "lead": 8
-  },
-  {
-   "event": "email",
-   "email": {
-    "subject": "Clean sales contact lists",
-    "body": "Hi Fathom Analytics team,\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
-   },
-   "problems": [],
-   "cost": 0.0009,
-   "lead": 7,
-   "t": 53.21
+   "t": 58.06,
+   "event": "read_page",
+   "url": "https://hellopearl.com/contact",
+   "characters": 2521,
+   "links": 30,
+   "lead": 2
   },
   {
    "event": "result",
-   "trace": "20261226-130925-89c1d0",
+   "trace": "20261226-133308-d454f2",
    "verdict": "fit",
    "rank": [
     0,
@@ -1359,13 +810,13 @@
     2
    ],
    "report": {
-    "summary": "Veeva Systems sells cloud software (the Vault platform and applications) to life sciences and other regulated companies for clinical, regulatory, safety, quality, commercial, and data work.",
+    "summary": "Vyne Dental provides dental revenue cycle management (RCM) software and clearinghouse connections covering eligibility, claims, attachments, and patient payments for dental practices, payers, and software partners.",
     "findings": [
      {
       "criterion": "b2b_software",
       "answer": "yes",
-      "quote": "The Industry Cloud for Life Sciences",
-      "url": "https://www.veeva.com/"
+      "quote": "Vyne Trellis is dental insurance software from Vyne Dental, made for practices.",
+      "url": "https://vynedental.com/vyne-trellis/"
      },
      {
       "criterion": "public_pricing",
@@ -1382,31 +833,1014 @@
     ]
    },
    "pages": 8,
-   "seconds": 31.8,
-   "cost": 0.0132,
+   "seconds": 21.7,
+   "cost": 0.0105,
    "error": "",
-   "lead": 8,
-   "t": 53.36
+   "lead": 3,
+   "t": 58.42
   },
   {
    "event": "writing",
-   "lead": 8,
-   "t": 53.36
+   "lead": 3,
+   "t": 58.42
+  },
+  {
+   "t": 59.1,
+   "event": "accepted",
+   "attempt": 1,
+   "report": {
+    "summary": "CareStack is a cloud-based dental practice management software company that sells its all-in-one platform to dental practices, groups, and DSOs.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "More than 3000 dental practices trust CareStack to increase patient growth",
+      "url": "https://carestack.com"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "Starting at $ 829 / month",
+      "url": "https://carestack.com/pricing"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "lead": 1
+  },
+  {
+   "event": "result",
+   "trace": "20261226-133308-ef6366",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -2,
+    1
+   ],
+   "report": {
+    "summary": "CareStack is a cloud-based dental practice management software company that sells its all-in-one platform to dental practices, groups, and DSOs.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "More than 3000 dental practices trust CareStack to increase patient growth",
+      "url": "https://carestack.com"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "Starting at $ 829 / month",
+      "url": "https://carestack.com/pricing"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "pages": 8,
+   "seconds": 25.0,
+   "cost": 0.0089,
+   "error": "",
+   "lead": 1,
+   "t": 61.68
+  },
+  {
+   "event": "writing",
+   "lead": 1,
+   "t": 61.68
+  },
+  {
+   "t": 62.36,
+   "event": "sent_back",
+   "unread": [
+    "https://hellopearl.com/customers/dentists",
+    "https://hellopearl.com/customers/dsos",
+    "https://hellopearl.com/customers/universities",
+    "https://hellopearl.com/products/second-opinion-3d",
+    "https://hellopearl.com/products/practice-intelligence",
+    "https://hellopearl.com/products/voice",
+    "https://hellopearl.com/products/rcm",
+    "https://hellopearl.com/products/precheck-complete",
+    "https://hellopearl.com/products/clean-claims",
+    "https://hellopearl.com/products/calibrate",
+    "https://hellopearl.com/news",
+    "https://hellopearl.com/blog",
+    "https://hellopearl.com/webinars",
+    "https://hellopearl.com/case-studies-guides",
+    "https://hellopearl.com/testimonials"
+   ],
+   "lead": 2
+  },
+  {
+   "t": 63.64,
+   "event": "accepted",
+   "attempt": 1,
+   "report": {
+    "summary": "Adit sells an all-in-one, AI-powered software platform for healthcare practices (mainly dental, plus optometry, chiropractic and orthodontics) covering phones, texting, scheduling, forms, payments, insurance verification and AI front-desk agents.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "The all-in-one agentic AI platform for better patient care",
+      "url": "https://adit.com"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "lead": 5
+  },
+  {
+   "t": 63.98,
+   "event": "read_page",
+   "url": "https://hellopearl.com/products/practice-intelligence",
+   "characters": 12000,
+   "links": 40,
+   "lead": 2
+  },
+  {
+   "t": 64.38,
+   "event": "read_page",
+   "url": "https://hellopearl.com/products/rcm",
+   "characters": 12000,
+   "links": 29,
+   "lead": 2
   },
   {
    "event": "email",
    "email": {
-    "subject": "Cleaning up sales contact lists",
-    "body": "Hi Veeva team,\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
+    "subject": "Clean sales contact lists",
+    "body": "Hi Curve Dental team,\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
    },
    "problems": [],
-   "cost": 0.0004,
+   "cost": 0.0008,
+   "lead": 0,
+   "t": 64.73
+  },
+  {
+   "event": "start",
+   "lead": 6,
+   "t": 64.74
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Clean sales contact lists",
+    "body": "Hi Vyne Dental team,\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
+   },
+   "problems": [],
+   "cost": 0.0006,
+   "lead": 3,
+   "t": 64.9
+  },
+  {
+   "event": "start",
+   "lead": 7,
+   "t": 64.91
+  },
+  {
+   "event": "result",
+   "trace": "20261226-133308-0ffc1e",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -1,
+    2
+   ],
+   "report": {
+    "summary": "Adit sells an all-in-one, AI-powered software platform for healthcare practices (mainly dental, plus optometry, chiropractic and orthodontics) covering phones, texting, scheduling, forms, payments, insurance verification and AI front-desk agents.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "The all-in-one agentic AI platform for better patient care",
+      "url": "https://adit.com"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "pages": 6,
+   "seconds": 29.8,
+   "cost": 0.0083,
+   "error": "",
+   "lead": 5,
+   "t": 66.46
+  },
+  {
+   "event": "writing",
+   "lead": 5,
+   "t": 66.46
+  },
+  {
+   "t": 67.33,
+   "event": "read_page",
+   "url": "https://planetdds.com",
+   "characters": 12000,
+   "links": 53,
+   "lead": 6
+  },
+  {
+   "t": 67.66,
+   "event": "read_page",
+   "url": "https://getweave.com",
+   "characters": 9882,
+   "links": 46,
+   "lead": 7
+  },
+  {
+   "t": 68.99,
+   "event": "read_page",
+   "url": "https://www.planetdds.com/careers",
+   "characters": 12000,
+   "links": 51,
+   "lead": 6
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Clean sales contact lists",
+    "body": "Hi CareStack team,\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nIs this worth a quick chat?"
+   },
+   "problems": [],
+   "cost": 0.0007,
+   "lead": 1,
+   "t": 69.18
+  },
+  {
+   "event": "start",
    "lead": 8,
-   "t": 60.1
+   "t": 69.19
+  },
+  {
+   "t": 69.38,
+   "event": "read_page",
+   "url": "https://www.planetdds.com/denticon",
+   "characters": 12000,
+   "links": 57,
+   "lead": 6
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Sales contact list cleanup",
+    "body": "Hi NexHealth team,\n\nYour website says customers can contact a sales rep to add locations.\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould a quick chat be worth your time?"
+   },
+   "problems": [],
+   "cost": 0.0019,
+   "lead": 4,
+   "t": 69.53
+  },
+  {
+   "event": "start",
+   "lead": 9,
+   "t": 69.53
+  },
+  {
+   "t": 69.56,
+   "event": "read_page",
+   "url": "https://www.getweave.com/plans/",
+   "characters": 7448,
+   "links": 43,
+   "lead": 7
+  },
+  {
+   "t": 70.05,
+   "event": "read_page",
+   "url": "https://www.getweave.com/careers/",
+   "characters": 5187,
+   "links": 6,
+   "lead": 7
+  },
+  {
+   "t": 70.16,
+   "event": "accepted",
+   "attempt": 3,
+   "report": {
+    "summary": "Pearl (Pearl Inc.) makes FDA-cleared dental AI software, including x-ray diagnostic tools, practice intelligence, and insurance verification, sold to dental practices, DSOs, and universities.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "Pearl Dental AI Software for Dentists & DSOs",
+      "url": "https://hellopearl.com"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "yes",
+      "quote": "from sales and marketing to product and engineering",
+      "url": "https://hellopearl.com/careers"
+     }
+    ]
+   },
+   "lead": 2
+  },
+  {
+   "t": 71.94,
+   "event": "read_page",
+   "url": "https://dentalmonitoring.com",
+   "characters": 6871,
+   "links": 40,
+   "lead": 8
+  },
+  {
+   "t": 72.36,
+   "event": "read_page",
+   "url": "https://www.getweave.com/demo/",
+   "characters": 1010,
+   "links": 3,
+   "lead": 7
+  },
+  {
+   "t": 72.46,
+   "event": "read_page",
+   "url": "https://www.planetdds.com/compare",
+   "characters": 7821,
+   "links": 58,
+   "lead": 6
+  },
+  {
+   "t": 72.71,
+   "event": "read_page",
+   "url": "https://oryxdental.com",
+   "characters": 12000,
+   "links": 48,
+   "lead": 9
+  },
+  {
+   "t": 72.81,
+   "event": "read_page",
+   "url": "https://dentalmonitoring.com/pricing",
+   "error": "The page returned status 404.",
+   "lead": 8
+  },
+  {
+   "event": "result",
+   "trace": "20261226-133308-067e2c",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -2,
+    1
+   ],
+   "report": {
+    "summary": "Pearl (Pearl Inc.) makes FDA-cleared dental AI software, including x-ray diagnostic tools, practice intelligence, and insurance verification, sold to dental practices, DSOs, and universities.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "Pearl Dental AI Software for Dentists & DSOs",
+      "url": "https://hellopearl.com"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "yes",
+      "quote": "from sales and marketing to product and engineering",
+      "url": "https://hellopearl.com/careers"
+     }
+    ]
+   },
+   "pages": 8,
+   "seconds": 36.9,
+   "cost": 0.0129,
+   "error": "",
+   "lead": 2,
+   "t": 73.44
+  },
+  {
+   "event": "writing",
+   "lead": 2,
+   "t": 73.44
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Clean sales contact lists",
+    "body": "Hi Adit team,\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
+   },
+   "problems": [],
+   "cost": 0.0007,
+   "lead": 5,
+   "t": 73.95
+  },
+  {
+   "t": 74.28,
+   "event": "read_page",
+   "url": "https://www.oryxdental.com/pricing/",
+   "characters": 12000,
+   "links": 46,
+   "lead": 9
+  },
+  {
+   "t": 74.31,
+   "event": "read_page",
+   "url": "https://dentalmonitoring.com/careers",
+   "characters": 5693,
+   "links": 44,
+   "lead": 8
+  },
+  {
+   "t": 76.07,
+   "event": "read_page",
+   "url": "https://www.oryxdental.com/careers/",
+   "characters": 6123,
+   "links": 45,
+   "lead": 9
+  },
+  {
+   "t": 76.61,
+   "event": "read_page",
+   "url": "https://www.oryxdental.com/about/",
+   "characters": 7855,
+   "links": 45,
+   "lead": 9
+  },
+  {
+   "t": 76.97,
+   "event": "read_page",
+   "url": "https://dentalmonitoring.com/dental-monitoring/",
+   "characters": 7802,
+   "links": 38,
+   "lead": 8
+  },
+  {
+   "t": 77.02,
+   "event": "sent_back",
+   "unread": [
+    "https://www.planetdds.com/cloud9",
+    "https://www.planetdds.com/dental-os-suites-overview",
+    "https://www.planetdds.com/agents-plus",
+    "https://www.planetdds.com/clinical-voice-plus",
+    "https://www.planetdds.com/imaging-plus",
+    "https://www.planetdds.com/patient-plus",
+    "https://www.planetdds.com/payment-plus",
+    "https://www.planetdds.com/dentalos",
+    "https://www.planetdds.com/integrations-and-api-ecosystem",
+    "https://www.planetdds.com/security-and-compliance",
+    "https://www.planetdds.com/product-updates",
+    "https://www.planetdds.com/dsos-dental-groups",
+    "https://www.planetdds.com/dental-groups",
+    "https://www.planetdds.com/orthodontists",
+    "https://www.planetdds.com/revenue-cycle-management"
+   ],
+   "lead": 6
+  },
+  {
+   "t": 77.75,
+   "event": "read_page",
+   "url": "https://dentalmonitoring.com/contact-us/",
+   "characters": 6160,
+   "links": 37,
+   "lead": 8
+  },
+  {
+   "t": 78.56,
+   "event": "read_page",
+   "url": "https://dentalmonitoring.com/about-us/",
+   "characters": 6921,
+   "links": 38,
+   "lead": 8
+  },
+  {
+   "t": 78.96,
+   "event": "read_page",
+   "url": "https://www.planetdds.com/dental-os-suites-overview",
+   "characters": 11507,
+   "links": 50,
+   "lead": 6
+  },
+  {
+   "t": 79.42,
+   "event": "read_page",
+   "url": "https://www.planetdds.com/dentalos",
+   "characters": 12000,
+   "links": 50,
+   "lead": 6
+  },
+  {
+   "t": 79.61,
+   "event": "read_page",
+   "url": "https://www.planetdds.com/cloud9",
+   "characters": 12000,
+   "links": 53,
+   "lead": 6
+  },
+  {
+   "t": 79.66,
+   "event": "read_page",
+   "url": "https://www.oryxdental.com/ambassador-program/",
+   "characters": 12000,
+   "links": 45,
+   "lead": 9
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Clean sales contact lists",
+    "body": "Hi Pearl team,\n\nYour website mentions sales and marketing teams.\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
+   },
+   "problems": [],
+   "cost": 0.0008,
+   "lead": 2,
+   "t": 80.56
+  },
+  {
+   "t": 81.04,
+   "event": "read_page",
+   "url": "https://www.oryxdental.com/demo/",
+   "characters": 5715,
+   "links": 45,
+   "lead": 9
+  },
+  {
+   "t": 82.32,
+   "event": "rejected",
+   "attempt": 1,
+   "problems": [
+    "sales_team: the quote does not prove this. A careers listing titled 'Business Development' does not show current salespeople; the role's sales duties and filling are unstated. Find better evidence or answer unknown."
+   ],
+   "lead": 7
+  },
+  {
+   "t": 83.01,
+   "event": "read_page",
+   "url": "https://dentalmonitoring.com/en-gb/careers/",
+   "characters": 5689,
+   "links": 43,
+   "lead": 8
+  },
+  {
+   "t": 83.81,
+   "event": "read_page",
+   "url": "https://www.getweave.com/company/",
+   "characters": 1263,
+   "links": 10,
+   "lead": 7
+  },
+  {
+   "t": 85.53,
+   "event": "sent_back",
+   "unread": [
+    "https://dentalmonitoring.com/our-solutions/",
+    "https://dentalmonitoring.com/dm-engage/",
+    "https://dentalmonitoring.com/insights/",
+    "https://dentalmonitoring.com/smartstl/",
+    "https://dentalmonitoring.com/for-patients/",
+    "https://dentalmonitoring.com/evidence/",
+    "https://dentalmonitoring.com/dm-difference/",
+    "https://dentalmonitoring.com/resources/",
+    "https://dentalmonitoring.com/events/",
+    "https://dentalmonitoring.com/integration/",
+    "https://dentalmonitoring.com/in-the-news/",
+    "https://dentalmonitoring.com/marketing-materials/",
+    "https://dentalmonitoring.com/podcast/",
+    "https://dentalmonitoring.com/security/",
+    "https://dentalmonitoring.com/doctor/login"
+   ],
+   "lead": 8
+  },
+  {
+   "t": 85.65,
+   "event": "accepted",
+   "attempt": 1,
+   "report": {
+    "summary": "Planet DDS sells cloud-native dental practice management software (Denticon, Cloud 9) and add-on AI and patient-engagement suites on its DentalOS platform, aimed mainly at dental service organizations and multi-location groups.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "DentalOS® is the AI and cloud-native dental enterprise platform",
+      "url": "https://www.planetdds.com/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "yes",
+      "quote": "We’re growing fast across engineering, product, sales, implementation, and support",
+      "url": "https://www.planetdds.com/careers"
+     }
+    ]
+   },
+   "lead": 6
+  },
+  {
+   "t": 85.77,
+   "event": "sent_back",
+   "unread": [
+    "https://www.getweave.com/awards/",
+    "https://www.getweave.com/newsroom/",
+    "https://www.getweave.com/partners/",
+    "https://www.getweave.com/carecredit/",
+    "https://www.getweave.com/security/",
+    "https://www.getweave.com/questions/",
+    "https://www.getweave.com/weave-phones/",
+    "https://www.getweave.com/weave-reminders/",
+    "https://www.getweave.com/weave-payments/",
+    "https://www.getweave.com/weave-digital-forms/",
+    "https://www.getweave.com/weave-scheduling/",
+    "https://www.getweave.com/weave-texting/",
+    "https://www.getweave.com/weave-insurance-verification/",
+    "https://www.getweave.com/weave-email-marketing/",
+    "https://www.getweave.com/weave-marketing/"
+   ],
+   "lead": 7
+  },
+  {
+   "t": 87.28,
+   "event": "read_page",
+   "url": "https://www.getweave.com/newsroom/",
+   "characters": 1594,
+   "links": 10,
+   "lead": 7
+  },
+  {
+   "t": 87.79,
+   "event": "read_page",
+   "url": "https://www.getweave.com/partners/",
+   "characters": 3964,
+   "links": 13,
+   "lead": 7
+  },
+  {
+   "t": 87.81,
+   "event": "read_page",
+   "url": "https://dentalmonitoring.com/dm-engage/",
+   "characters": 4962,
+   "links": 37,
+   "lead": 8
+  },
+  {
+   "event": "result",
+   "trace": "20261226-133337-93dce9",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -2,
+    1
+   ],
+   "report": {
+    "summary": "Planet DDS sells cloud-native dental practice management software (Denticon, Cloud 9) and add-on AI and patient-engagement suites on its DentalOS platform, aimed mainly at dental service organizations and multi-location groups.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "DentalOS® is the AI and cloud-native dental enterprise platform",
+      "url": "https://www.planetdds.com/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "yes",
+      "quote": "We’re growing fast across engineering, product, sales, implementation, and support",
+      "url": "https://www.planetdds.com/careers"
+     }
+    ]
+   },
+   "pages": 7,
+   "seconds": 22.6,
+   "cost": 0.0107,
+   "error": "",
+   "lead": 6,
+   "t": 87.93
+  },
+  {
+   "event": "writing",
+   "lead": 6,
+   "t": 87.93
+  },
+  {
+   "t": 88.6,
+   "event": "read_page",
+   "url": "https://dentalmonitoring.com/our-solutions/",
+   "characters": 5090,
+   "links": 38,
+   "lead": 8
+  },
+  {
+   "t": 88.75,
+   "event": "accepted",
+   "attempt": 1,
+   "report": {
+    "summary": "Oryx is a cloud-based dental practice management software company that sells its platform (clinical charting, imaging, scheduling, billing and patient communication) to dental practices, DSOs and clinics in the US and Canada.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "Dental practice management software with native imaging, embedded AI, automation and the tools your team needs",
+      "url": "https://www.oryxdental.com/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "$650 /mo Payments start 3 months after signup (new customers only)",
+      "url": "https://www.oryxdental.com/pricing/"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "yes",
+      "quote": "coordinated with Oryx’s Sales team",
+      "url": "https://www.oryxdental.com/ambassador-program/"
+     }
+    ]
+   },
+   "lead": 9
+  },
+  {
+   "event": "result",
+   "trace": "20261226-133342-9d16a7",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -3,
+    0
+   ],
+   "report": {
+    "summary": "Oryx is a cloud-based dental practice management software company that sells its platform (clinical charting, imaging, scheduling, billing and patient communication) to dental practices, DSOs and clinics in the US and Canada.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "Dental practice management software with native imaging, embedded AI, automation and the tools your team needs",
+      "url": "https://www.oryxdental.com/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "$650 /mo Payments start 3 months after signup (new customers only)",
+      "url": "https://www.oryxdental.com/pricing/"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "yes",
+      "quote": "coordinated with Oryx’s Sales team",
+      "url": "https://www.oryxdental.com/ambassador-program/"
+     }
+    ]
+   },
+   "pages": 6,
+   "seconds": 20.8,
+   "cost": 0.0074,
+   "error": "",
+   "lead": 9,
+   "t": 90.96
+  },
+  {
+   "event": "writing",
+   "lead": 9,
+   "t": 90.96
+  },
+  {
+   "t": 92.04,
+   "event": "accepted",
+   "attempt": 2,
+   "report": {
+    "summary": "Weave (Weave Communications, Inc., Lehi, Utah) sells an all-in-one AI-powered communication and patient-engagement software platform, used mainly by dental, medical and other healthcare practices.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "All-in-one communication platform for small business",
+      "url": "https://www.getweave.com/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "Starting at just $199/mo",
+      "url": "https://www.getweave.com/plans/"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "lead": 7
+  },
+  {
+   "event": "result",
+   "trace": "20261226-133337-592d62",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -2,
+    1
+   ],
+   "report": {
+    "summary": "Weave (Weave Communications, Inc., Lehi, Utah) sells an all-in-one AI-powered communication and patient-engagement software platform, used mainly by dental, medical and other healthcare practices.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "All-in-one communication platform for small business",
+      "url": "https://www.getweave.com/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "Starting at just $199/mo",
+      "url": "https://www.getweave.com/plans/"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "pages": 7,
+   "seconds": 28.9,
+   "cost": 0.0065,
+   "error": "",
+   "lead": 7,
+   "t": 94.38
+  },
+  {
+   "event": "writing",
+   "lead": 7,
+   "t": 94.38
+  },
+  {
+   "t": 95.25,
+   "event": "rejected",
+   "attempt": 1,
+   "problems": [
+    "public_pricing: the quote does not prove this. A 'Book a demo' call to action does not say prices are withheld. Silence on prices is not a 'no'. Find better evidence or answer unknown."
+   ],
+   "lead": 8
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Clean sales contact lists",
+    "body": "Hi Planet DDS team,\n\nI saw you're growing across sales, among other teams.\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
+   },
+   "problems": [],
+   "cost": 0.0008,
+   "lead": 6,
+   "t": 95.5
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Clean sales contact lists",
+    "body": "Hi Oryx Dental team,\n\nYour website mentions coordinating with your Sales team, so I thought I'd reach out.\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
+   },
+   "problems": [],
+   "cost": 0.0008,
+   "lead": 9,
+   "t": 98.57
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Cleaning sales contact lists",
+    "body": "Hi Weave team,\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
+   },
+   "problems": [],
+   "cost": 0.0008,
+   "lead": 7,
+   "t": 102.02
+  },
+  {
+   "t": 102.15,
+   "event": "accepted",
+   "attempt": 2,
+   "report": {
+    "summary": "DentalMonitoring is an AI-powered remote orthodontic monitoring platform, sold as software (with a patient scanning device) to dental and orthodontic practices and DSOs.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "We are the orthodontic industry’s first and only AI-powered Software as a Medical Device.",
+      "url": "https://dentalmonitoring.com"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "lead": 8
+  },
+  {
+   "event": "result",
+   "trace": "20261226-133341-847e1d",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -1,
+    2
+   ],
+   "report": {
+    "summary": "DentalMonitoring is an AI-powered remote orthodontic monitoring platform, sold as software (with a patient scanning device) to dental and orthodontic practices and DSOs.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "We are the orthodontic industry’s first and only AI-powered Software as a Medical Device.",
+      "url": "https://dentalmonitoring.com"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "pages": 8,
+   "seconds": 35.2,
+   "cost": 0.0096,
+   "error": "",
+   "lead": 8,
+   "t": 104.93
+  },
+  {
+   "event": "writing",
+   "lead": 8,
+   "t": 104.93
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Cleaning sales contact lists",
+    "body": "Hi Dental Monitoring team,\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
+   },
+   "problems": [],
+   "cost": 0.0006,
+   "lead": 8,
+   "t": 111.49
   },
   {
    "event": "done",
-   "t": 60.1
+   "t": 111.49
   }
  ],
  "scores": {
@@ -1435,6 +1869,13 @@
    "errors": 0,
    "average_seconds": 11.4,
    "average_cost_usd": 0.0013
+  },
+  "match": {
+   "model": "claude-haiku-5-5",
+   "checks": 42,
+   "correct": 41,
+   "wrong_company_accepted": 1,
+   "right_company_refused": 0
   },
   "judge": {
    "model": "claude-haiku-5-5",

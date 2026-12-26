@@ -1,0 +1,7 @@
+{
+  "model": "claude-haiku-5-5",
+  "checks": 42,
+  "correct": 41,
+  "wrong_company_accepted": 1,
+  "right_company_refused": 0
+}
