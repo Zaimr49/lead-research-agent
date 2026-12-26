@@ -26,6 +26,11 @@ class Report(BaseModel):
     findings: list[Finding] = Field(description="One finding for every criterion, including the unknown ones.")
 
 
+class Email(BaseModel):
+    subject: str
+    body: str
+
+
 def load_criteria(path: str | Path) -> list[Criterion]:
     return [Criterion(**c) for c in json.loads(Path(path).read_text())["criteria"]]
 

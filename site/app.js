@@ -1,0 +1,291 @@
+// One page, two uses. On your own computer it runs the agent. On the public site it
+// plays back a saved run. Both draw the same stream of events.
+const $ = (id) => document.getElementById(id)
+const el = (tag, props = {}, ...kids) => {
+  const node = Object.assign(document.createElement(tag), props)
+  node.append(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false))
+  return node
+}
+const LIVE = ['localhost', '127.0.0.1'].includes(location.hostname)
+const SPEED = 4
+const VERDICT = { fit: 'Good fit', 'not a fit': 'Not a fit', 'needs review': 'Needs a person to check' }
+const capital = (text) => text[0].toUpperCase() + text.slice(1)
+
+let run = null
+let selected = null
+let picked = false // until someone picks a company, follow the best one
+let stopper = null
+let timers = []
+
+const shortUrl = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
+const stepText = (s) => ({
+  read_page: () => (s.error ? `Tried ${shortUrl(s.url)}. ${s.error}` : `Read ${shortUrl(s.url)}`),
+  sent_back: () => 'Sent back: it answered "unknown" with pages still unread',
+  rejected: () => 'Answers rejected',
+  accepted: () => 'Answers accepted',
+  downgraded: () => 'Unproven answers changed to "unknown"',
+})[s.event]()
+
+function apply(event) {
+  if (event.event === 'list') {
+    run = { ...event, state: 'running', leads: event.leads.map((l, id) => ({ ...l, id, state: 'waiting', steps: [] })) }
+    selected = 0
+    picked = false
+  } else if (event.event === 'done') {
+    run.state = 'done'
+  } else {
+    const lead = run.leads[event.lead]
+    if (event.event === 'start') Object.assign(lead, { state: 'running', began: event.t })
+    else if (event.event === 'result') Object.assign(lead, { state: 'done', result: event })
+    else if (event.event === 'writing') lead.writing = true
+    else if (event.event === 'email') Object.assign(lead, { writing: false, email: event })
+    else lead.steps.push(event)
+  }
+  run.seconds = event.t
+}
+
+const compare = (a, b) => a.reduce((found, value, i) => found || value - b[i], 0)
+function ranked() {
+  const group = { done: 0, running: 1, waiting: 2 }
+  return [...run.leads].sort((a, b) => group[a.state] - group[b.state] || (a.result && b.result ? compare(a.result.rank, b.result.rank) : 0) || a.id - b.id)
+}
+const answersOf = (lead) => (lead.result?.report ? run.criteria.map((c) => lead.result.report.findings.find((f) => f.criterion === c.id)) : [])
+
+function note(lead) {
+  if (lead.state === 'waiting') return 'Waiting'
+  if (lead.state === 'running') return run.state === 'stopped' ? 'Stopped' : lead.steps.length ? stepText(lead.steps.at(-1)) : 'Opening the website'
+  if (lead.writing) return 'Writing the email'
+  const yes = answersOf(lead).filter((f) => f.answer === 'yes').length
+  return `${VERDICT[lead.result.verdict]}, ${yes} of ${run.criteria.length} yes`
+}
+
+function drawFinding(criterion, finding) {
+  const unknown = finding.answer === 'unknown'
+  return el('div', { className: 'finding' },
+    el('h3', {}, criterion.question + ' ', el('span', { className: `answer ${finding.answer}` }, capital(finding.answer))),
+    unknown ? el('p', { className: 'muted' }, 'The pages it read do not prove an answer.') : el('blockquote', {}, el('mark', {}, finding.quote)),
+    /^https?:/.test(finding.url) && !unknown && el('p', { className: 'muted' }, el('a', { href: finding.url, target: '_blank', rel: 'noopener' }, shortUrl(finding.url))))
+}
+
+function drawEmail(lead) {
+  if (lead.writing) return el('section', { className: 'email' }, el('h3', {}, 'First email'), el('p', { className: 'muted' }, 'Writing and checking the email.'))
+  const email = lead.email?.email
+  if (email) {
+    const copy = el('button', { type: 'button', className: 'button' }, 'Copy email')
+    copy.onclick = () => navigator.clipboard.writeText(`${email.subject}\n\n${email.body}`).then(() => { copy.textContent = 'Copied' }, () => { copy.textContent = 'Could not copy' })
+    return el('section', { className: 'email' }, el('h3', {}, 'First email'),
+      el('div', { className: 'paper' }, el('p', { className: 'subject' }, email.subject), el('p', {}, email.body)),
+      copy, el('p', { className: 'muted', style: 'margin-top:8px' }, LIVE ? 'Uses proven quotes only. Nothing has been sent.' : `Example draft for a made-up seller: "${run.offer}" Nothing was sent.`))
+  }
+  if (lead.email) return el('section', { className: 'email' }, el('h3', {}, 'No email'), el('p', { className: 'muted' }, 'No draft passed the checks:'), ...lead.email.problems.map((p) => el('p', { className: 'muted' }, p)))
+  const proven = answersOf(lead).some((f) => f.answer !== 'unknown')
+  const offer = $('offer').value.trim()
+  if (!LIVE || !proven || run.state === 'running' || offer.length < 10) return null
+  const draft = el('button', { type: 'button', className: 'button' }, 'Draft an email')
+  const problem = el('p', { className: 'error' })
+  draft.onclick = async () => {
+    draft.disabled = true
+    draft.textContent = 'Writing the email'
+    try {
+      const answer = await send('/api/email', { trace: lead.result.trace, company: lead.name || lead.host, offer })
+      lead.email = await answer.json()
+      draw()
+    } catch (error) {
+      problem.textContent = error.message
+      draft.disabled = false
+      draft.textContent = 'Draft an email'
+    }
+  }
+  return el('section', { className: 'email' }, draft, problem)
+}
+
+function drawLead(lead) {
+  const { result } = lead
+  const start = lead.began ?? 0
+  const title = result ? `${lead.host}: ${VERDICT[result.verdict].toLowerCase()}` : lead.state === 'waiting' ? `${lead.host} is waiting` : run.state === 'stopped' ? `${lead.host} was stopped` : `Reading ${lead.host}`
+  return [
+    el('h2', {}, title),
+    result?.report && el('p', { className: 'summary' }, result.report.summary),
+    result?.error && el('p', { className: 'error' }, result.error),
+    ...answersOf(lead).map((finding, i) => drawFinding(run.criteria[i], finding)),
+    result && drawEmail(lead),
+    lead.state !== 'waiting' && el('section', { className: 'steps' }, el('h3', {}, 'What the agent did'),
+      el('ol', {}, lead.steps.map((s) => el('li', {}, el('time', {}, `${(s.t - start).toFixed(1)} s`),
+        el('div', {}, stepText(s), s.problems && el('ul', {}, s.problems.map((p) => el('li', {}, p.replace(/^q(\d+):/, 'Question $1:')))))))),
+      result && el('p', { className: 'muted' }, `Model: ${run.model}. Model cost: $${(result.cost + (lead.email?.cost ?? 0)).toFixed(4)}.`)),
+  ].filter(Boolean)
+}
+
+function draw() {
+  const leads = ranked()
+  if (!picked) selected = (leads.find((l) => l.state === 'done') ?? leads.find((l) => l.state === 'running') ?? leads[0]).id
+  const done = run.leads.filter((l) => l.state === 'done').length
+  const cost = run.leads.reduce((sum, l) => sum + (l.result?.cost ?? 0) + (l.email?.cost ?? 0), 0)
+  $('results').hidden = false
+  $('progress').textContent = run.state === 'done'
+    ? `${done} companies in ${Math.round(run.seconds)} seconds, $${cost.toFixed(2)} of model use`
+    : run.state === 'stopped' ? `Stopped after ${done} of ${run.leads.length}` : `${done} of ${run.leads.length} done`
+  $('stop').hidden = !(LIVE && run.state === 'running')
+  $('replay').hidden = LIVE
+  $('replay').textContent = run.state === 'running' ? 'Skip to the end' : 'Watch it work'
+  $('download').disabled = !done
+  const focused = document.activeElement?.dataset?.lead
+  $('leads').replaceChildren(...leads.map((lead, i) => {
+    const button = el('button', { type: 'button' }, el('span', { className: 'place' }, lead.state === 'done' ? `${i + 1}` : ''), el('strong', {}, lead.host), el('small', {}, note(lead)))
+    button.dataset.lead = lead.id
+    button.setAttribute('aria-pressed', lead.id === selected)
+    button.onclick = () => {
+      selected = lead.id
+      picked = true
+      draw()
+      if (matchMedia('(max-width: 820px)').matches) $('lead').scrollIntoView()
+    }
+    return button
+  }))
+  if (focused !== undefined) $('leads').querySelector(`[data-lead="${focused}"]`)?.focus({ preventScroll: true })
+  $('lead').replaceChildren(...drawLead(run.leads[selected]))
+}
+
+function download() {
+  // A leading =, +, - or @ would run as a formula in a spreadsheet, and quotes come from strangers.
+  const cell = (value) => `"${String(value).replace(/^[=+\-@\t\r]/, "'$&").replaceAll('"', '""')}"`
+  const rows = [['Rank', 'Website', 'Company', 'Result', ...run.criteria.flatMap((c) => [c.question, 'Quote', 'Page']), 'Email subject', 'Email']]
+  ranked().filter((l) => l.result).forEach((lead, i) => rows.push([i + 1, lead.host, lead.name, VERDICT[lead.result.verdict],
+    ...run.criteria.flatMap((_, n) => { const f = answersOf(lead)[n]; return [f?.answer ?? 'unknown', f?.quote ?? '', f?.url ?? ''] }),
+    lead.email?.email?.subject ?? '', lead.email?.email?.body ?? '']))
+  const link = el('a', { download: 'ranked-leads.csv', href: URL.createObjectURL(new Blob(['\ufeff' + rows.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv' })) })
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+}
+
+async function send(path, data, signal) {
+  let answer
+  try {
+    answer = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data), signal })
+  } catch (error) {
+    if (error.name === 'AbortError') throw error
+    throw new Error('The app is not running. Start it again in Terminal.')
+  }
+  if (!answer.ok) throw new Error((await answer.json().catch(() => ({}))).error ?? 'Something went wrong. Try again.')
+  return answer
+}
+
+function addQuestion(question = '', must = false) {
+  const text = el('textarea', { rows: 1, value: question, maxLength: 300, placeholder: 'A yes or no question, such as: Do they hire remotely?' })
+  text.setAttribute('aria-label', 'Question')
+  text.onkeydown = (e) => { if (e.key === 'Enter') e.preventDefault() }
+  const box = el('input', { type: 'checkbox', checked: must })
+  const remove = el('button', { type: 'button', title: 'Remove this question' }, '×')
+  remove.setAttribute('aria-label', 'Remove this question')
+  const row = el('div', { className: 'question' }, text, el('label', {}, box, 'Must be yes'), remove)
+  remove.onclick = () => { row.remove(); limitQuestions() }
+  $('questions').append(row)
+  limitQuestions()
+  return text
+}
+function limitQuestions() {
+  const rows = $('questions').children
+  $('add').disabled = rows.length >= 6
+  for (const row of rows) row.querySelector('button').disabled = rows.length === 1
+}
+
+async function start(event) {
+  event.preventDefault()
+  $('problem').textContent = ''
+  const questions = [...$('questions').children].map((row) => ({ question: row.querySelector('textarea').value.trim(), must: row.querySelector('[type=checkbox]').checked })).filter((q) => q.question)
+  if (!$('companies').value.trim()) return void ($('problem').textContent = 'Add at least one company website.')
+  if (!questions.length) return void ($('problem').textContent = 'Add at least one question.')
+  if (questions.some((q) => q.question.length < 8)) return void ($('problem').textContent = 'Write each question as a full yes or no question.')
+  $('start').disabled = true
+  stopper = new AbortController()
+  let finished = false
+  try {
+    const answer = await send('/api/research', { companies: $('companies').value, questions, offer: $('offer').value.trim() }, stopper.signal)
+    const reader = answer.body.pipeThrough(new TextDecoderStream()).getReader()
+    let rest = ''
+    for (;;) {
+      const { value, done } = await reader.read()
+      if (done) break
+      const lines = (rest + value).split('\n')
+      rest = lines.pop()
+      for (const line of lines) {
+        const item = JSON.parse(line)
+        apply(item)
+        if (item.event === 'list') { draw(); $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
+        if (item.event === 'done') finished = true
+      }
+      draw()
+    }
+    if (!finished) throw new Error('The connection was lost before the list was finished.')
+  } catch (error) {
+    if (error.name !== 'AbortError') $('problem').textContent = error.message
+    if (run?.state === 'running') { run.state = 'stopped'; run.leads.forEach((l) => { l.writing = false }); draw() }
+  } finally {
+    $('start').disabled = false
+  }
+}
+
+let checking = 0
+async function countCompanies() {
+  const mine = ++checking
+  const companies = $('companies').value
+  if (!companies.trim()) return void ($('found').textContent = '')
+  try {
+    const { count, skipped } = await (await send('/api/check', { companies })).json()
+    if (mine === checking) $('found').textContent = `${count} ${count === 1 ? 'company' : 'companies'} found${skipped ? `, ${skipped} ${skipped === 1 ? 'row' : 'rows'} without a website` : ''}`
+  } catch (error) {
+    if (mine === checking) $('found').textContent = error.message
+  }
+}
+async function useFile(file) {
+  if (!file) return
+  if (file.size > 2_000_000) return void ($('found').textContent = 'That file is too large. The limit is 2 MB.')
+  $('companies').value = await file.text()
+  countCompanies()
+}
+
+async function live() {
+  const setup = await (await fetch('/api/setup')).json()
+  setup.criteria.forEach((c) => addQuestion(c.question, c.must))
+  $('form').hidden = false
+  $('links').hidden = true
+  $('form').onsubmit = start
+  $('add').onclick = () => addQuestion().focus()
+  $('stop').onclick = () => stopper.abort()
+  $('choose').onclick = () => $('file').click()
+  $('file').onchange = () => { useFile($('file').files[0]); $('file').value = '' }
+  let wait
+  $('companies').oninput = () => { clearTimeout(wait); wait = setTimeout(countCompanies, 300) }
+  const drop = $('drop')
+  drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over') }
+  drop.ondragleave = () => drop.classList.remove('over')
+  drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); useFile(e.dataTransfer.files[0]) }
+}
+
+async function recorded() {
+  const answer = await fetch('data.json')
+  if (!answer.ok) throw new Error()
+  const data = await answer.json()
+  const finish = () => { timers.forEach(clearTimeout); timers = []; data.events.forEach(apply); draw() }
+  $('replay').onclick = () => {
+    if (run.state === 'running') return finish()
+    timers = data.events.map((e) => setTimeout(() => { apply(e); draw() }, (e.t * 1000) / SPEED))
+  }
+  finish()
+  const { real, made_up: madeUp, judge } = data.scores
+  const of = (text) => text.replace('/', ' of ')
+  const rows = [
+    ['20 real companies, all questions', of(real.correct)],
+    ['The same, only questions with one right answer', of(real.correct_strict)],
+    ['Wrong yes or no answers on real companies', real.false_claims],
+    ['8 made-up websites, 4 runs each', of(madeUp.correct)],
+    ['Evidence judge tested alone, 26 quotes 3 times', `${judge.correct} of ${judge.checks}`],
+    ['Average time and model cost, real companies', `${real.average_seconds} s, $${real.average_cost_usd}`],
+  ]
+  $('scores').append(...rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, String(v))]))
+  $('scorenote').textContent = data.scores.note
+  $('tested').hidden = false
+}
+
+$('download').onclick = download
+;(LIVE ? live() : recorded()).catch(() => { $('broken').textContent = LIVE ? 'The app could not start. Check Terminal, then refresh.' : 'The recorded run could not be loaded. Please refresh the page.' })

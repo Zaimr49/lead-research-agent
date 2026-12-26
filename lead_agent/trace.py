@@ -2,15 +2,17 @@
 import json
 import time
 import uuid
+from collections.abc import Callable
 from pathlib import Path
 
 RUNS = Path("runs")
 
 
 class Trace:
-    def __init__(self, folder: Path = RUNS):
+    def __init__(self, folder: Path = RUNS, on_event: Callable[[dict], object] | None = None):
         self.id = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
         self._start = time.monotonic()
+        self._on_event = on_event
         folder.mkdir(parents=True, exist_ok=True)
         self.path = folder / f"{self.id}.jsonl"
 
@@ -18,6 +20,8 @@ class Trace:
         line = {"t": round(time.monotonic() - self._start, 2), "event": event, **data}
         with self.path.open("a") as f:
             f.write(json.dumps(line, ensure_ascii=False) + "\n")
+        if self._on_event:
+            self._on_event(line)
 
 
 def show(path: Path) -> str:

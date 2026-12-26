@@ -1,598 +1,580 @@
 {
- "criteria": [
+ "events": [
   {
-   "id": "b2b_software",
-   "question": "Is the company's main product software that other businesses use for their work?",
-   "must": true
-  },
-  {
-   "id": "public_pricing",
-   "question": "Does the website show what the company's own product costs? If prices are only given on request, the answer is no.",
-   "must": false
-  },
-  {
-   "id": "sales_team",
-   "question": "Does the company employ its own salespeople today?",
-   "must": true
-  }
- ],
- "runs": [
-  {
-   "id": "20261226-031153-4e14e1",
-   "company": "evaboot.com",
-   "test": null,
+   "event": "list",
+   "id": "20261226-130904-382be6",
    "model": "claude-haiku-5-5",
-   "verdict": "needs review",
+   "offer": "We clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.",
+   "criteria": [
+    {
+     "id": "b2b_software",
+     "question": "Is the company's main product software that other businesses use for their work?",
+     "must": true
+    },
+    {
+     "id": "public_pricing",
+     "question": "Does the website show what the company's own product costs? If prices are only given on request, the answer is no.",
+     "must": false
+    },
+    {
+     "id": "sales_team",
+     "question": "Does the company employ its own salespeople today?",
+     "must": false
+    }
+   ],
+   "leads": [
+    {
+     "host": "posthog.com",
+     "name": "PostHog"
+    },
+    {
+     "host": "helpscout.com",
+     "name": "Help Scout"
+    },
+    {
+     "host": "tuple.app",
+     "name": "Tuple"
+    },
+    {
+     "host": "kit.com",
+     "name": "Kit"
+    },
+    {
+     "host": "front.com",
+     "name": "Front"
+    },
+    {
+     "host": "ideo.com",
+     "name": "IDEO"
+    },
+    {
+     "host": "allbirds.com",
+     "name": "Allbirds"
+    },
+    {
+     "host": "usefathom.com",
+     "name": "Fathom Analytics"
+    },
+    {
+     "host": "veeva.com",
+     "name": "Veeva"
+    },
+    {
+     "host": "gong.io",
+     "name": "Gong"
+    }
+   ],
+   "t": 0.0
+  },
+  {
+   "event": "start",
+   "lead": 0,
+   "t": 0.12
+  },
+  {
+   "event": "start",
+   "lead": 1,
+   "t": 0.12
+  },
+  {
+   "event": "start",
+   "lead": 2,
+   "t": 0.12
+  },
+  {
+   "event": "start",
+   "lead": 3,
+   "t": 0.12
+  },
+  {
+   "event": "start",
+   "lead": 4,
+   "t": 0.12
+  },
+  {
+   "event": "start",
+   "lead": 5,
+   "t": 0.12
+  },
+  {
+   "t": 2.18,
+   "event": "read_page",
+   "url": "https://kit.com",
+   "characters": 12000,
+   "links": 60,
+   "lead": 3
+  },
+  {
+   "t": 2.24,
+   "event": "read_page",
+   "url": "https://posthog.com",
+   "characters": 12000,
+   "links": 57,
+   "lead": 0
+  },
+  {
+   "t": 2.46,
+   "event": "read_page",
+   "url": "https://kit.com/pricing",
+   "characters": 12000,
+   "links": 60,
+   "lead": 3
+  },
+  {
+   "t": 2.54,
+   "event": "read_page",
+   "url": "https://posthog.com/pricing",
+   "characters": 12000,
+   "links": 37,
+   "lead": 0
+  },
+  {
+   "t": 2.56,
+   "event": "read_page",
+   "url": "https://helpscout.com",
+   "characters": 6626,
+   "links": 46,
+   "lead": 1
+  },
+  {
+   "t": 2.99,
+   "event": "read_page",
+   "url": "https://kit.com/careers",
+   "characters": 9307,
+   "links": 60,
+   "lead": 3
+  },
+  {
+   "t": 3.02,
+   "event": "read_page",
+   "url": "https://tuple.app",
+   "characters": 6645,
+   "links": 15,
+   "lead": 2
+  },
+  {
+   "t": 3.08,
+   "event": "read_page",
+   "url": "https://ideo.com",
+   "characters": 12000,
+   "links": 32,
+   "lead": 5
+  },
+  {
+   "t": 3.15,
+   "event": "read_page",
+   "url": "https://tuple.app/pricing",
+   "characters": 3456,
+   "links": 20,
+   "lead": 2
+  },
+  {
+   "t": 3.18,
+   "event": "read_page",
+   "url": "https://helpscout.com/pricing",
+   "characters": 12000,
+   "links": 43,
+   "lead": 1
+  },
+  {
+   "t": 3.38,
+   "event": "read_page",
+   "url": "https://front.com",
+   "characters": 9390,
+   "links": 60,
+   "lead": 4
+  },
+  {
+   "t": 3.73,
+   "event": "read_page",
+   "url": "https://front.com/pricing",
+   "characters": 12000,
+   "links": 60,
+   "lead": 4
+  },
+  {
+   "t": 4.68,
+   "event": "read_page",
+   "url": "https://front.com/careers",
+   "characters": 6891,
+   "links": 60,
+   "lead": 4
+  },
+  {
+   "t": 5.28,
+   "event": "read_page",
+   "url": "https://www.ideo.com/design-services",
+   "characters": 4637,
+   "links": 36,
+   "lead": 5
+  },
+  {
+   "t": 5.37,
+   "event": "read_page",
+   "url": "https://www.ideo.com/careers",
+   "characters": 2014,
+   "links": 21,
+   "lead": 5
+  },
+  {
+   "t": 6.32,
+   "event": "read_page",
+   "url": "https://tuple.app/jobs",
+   "characters": 840,
+   "links": 17,
+   "lead": 2
+  },
+  {
+   "t": 7.45,
+   "event": "rejected",
+   "attempt": 1,
+   "problems": [
+    "sales_team: those exact words are not on https://posthog.com/pricing. Copy them exactly or answer unknown."
+   ],
+   "lead": 0
+  },
+  {
+   "t": 7.88,
+   "event": "read_page",
+   "url": "https://www.ideo.com/about",
+   "characters": 10672,
+   "links": 26,
+   "lead": 5
+  },
+  {
+   "t": 8.63,
+   "event": "sent_back",
+   "unread": [
+    "https://tuple.app/changelog",
+    "https://tuple.app/blog",
+    "https://tuple.app/slack",
+    "https://tuple.app/gcal",
+    "https://tuple.app/ical",
+    "https://tuple.app/triggers",
+    "https://tuple.app/download",
+    "https://tuple.app/community-slack",
+    "https://tuple.app/privacy",
+    "https://tuple.app/terms",
+    "https://tuple.app/security",
+    "https://tuple.app/bug-bounty",
+    "https://tuple.app/startups",
+    "https://tuple.app/oss",
+    "https://tuple.app/linux"
+   ],
+   "lead": 2
+  },
+  {
+   "t": 10.56,
+   "event": "accepted",
+   "attempt": 1,
    "report": {
-    "summary": "Evaboot is a Chrome extension, web app, API and MCP server that exports LinkedIn Sales Navigator searches to CSV or CRMs and finds and verifies emails for sales prospecting.",
+    "summary": "Help Scout is a customer support software company whose AI-driven help desk products (Inbox, Copilot, Envoy, Signal) are used by businesses to manage customer conversations.",
     "findings": [
      {
       "criterion": "b2b_software",
       "answer": "yes",
-      "quote": "Evaboot exports the results of your own Sales Navigator searches",
-      "url": "https://evaboot.com/about"
+      "quote": "Powering support for 12,000+ customer-first brands",
+      "url": "https://www.helpscout.com/"
      },
      {
       "criterion": "public_pricing",
       "answer": "yes",
-      "quote": "Prices start at $9 per month for 100 credits.",
-      "url": "https://evaboot.com/about"
+      "quote": "Standard $ 25 per user/mo , billed annually",
+      "url": "https://www.helpscout.com/pricing/"
      },
      {
       "criterion": "sales_team",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
+      "answer": "yes",
+      "quote": "Want to trial the Pro plan? Talk to our sales team",
+      "url": "https://www.helpscout.com/pricing/"
      }
     ]
    },
-   "seconds": 17.0,
-   "cost": 0.006,
-   "steps": [
-    {
-     "t": 2.05,
-     "event": "read_page",
-     "url": "https://evaboot.com",
-     "characters": 12000,
-     "links": 40
-    },
-    {
-     "t": 2.17,
-     "event": "read_page",
-     "url": "https://evaboot.com/pricing",
-     "characters": 10509,
-     "links": 39
-    },
-    {
-     "t": 4.48,
-     "event": "read_page",
-     "url": "https://evaboot.com/about",
-     "characters": 7600,
-     "links": 36
-    },
-    {
-     "t": 6.04,
-     "event": "read_page",
-     "url": "https://evaboot.com/contact",
-     "characters": 2844,
-     "links": 36
-    },
-    {
-     "t": 8.62,
-     "event": "sent_back",
-     "unread": [
-      "https://evaboot.com/linkedin-sales-navigator-scraper",
-      "https://evaboot.com/linkedin-url-enrichment",
-      "https://evaboot.com/email-finder",
-      "https://evaboot.com/email-verifier",
-      "https://evaboot.com/chrome-extension",
-      "https://evaboot.com/bulk-upload",
-      "https://evaboot.com/integrations",
-      "https://evaboot.com/api",
-      "https://evaboot.com/mcp",
-      "https://evaboot.com/blog",
-      "https://evaboot.com/guides/unlimited-leads",
-      "https://evaboot.com/testimonials",
-      "https://evaboot.com/evaboot-demo-export.csv",
-      "https://evaboot.com/integrations/zapier",
-      "https://evaboot.com/integrations/n8n"
-     ]
-    },
-    {
-     "t": 15.87,
-     "event": "accepted",
-     "attempt": 1,
-     "report": {
-      "summary": "Evaboot is a Chrome extension, web app, API and MCP server that exports LinkedIn Sales Navigator searches to CSV or CRMs and finds and verifies emails for sales prospecting.",
-      "findings": [
-       {
-        "criterion": "b2b_software",
-        "answer": "yes",
-        "quote": "Evaboot exports the results of your own Sales Navigator searches",
-        "url": "https://evaboot.com/about"
-       },
-       {
-        "criterion": "public_pricing",
-        "answer": "yes",
-        "quote": "Prices start at $9 per month for 100 credits.",
-        "url": "https://evaboot.com/about"
-       },
-       {
-        "criterion": "sales_team",
-        "answer": "unknown",
-        "quote": "",
-        "url": ""
-       }
-      ]
-     }
-    }
-   ]
+   "lead": 1
   },
   {
-   "id": "20261226-031153-628492",
-   "company": "buffer.com",
-   "test": null,
-   "model": "claude-haiku-5-5",
-   "verdict": "needs review",
+   "t": 10.61,
+   "event": "accepted",
+   "attempt": 1,
    "report": {
-    "summary": "Buffer is a social media management software platform (scheduling, publishing, analytics, engagement, and collaboration) used by creators, small businesses, agencies, and brands.",
+    "summary": "Front (FrontApp, Inc.) sells a customer operations platform, a shared-inbox and ticketing system that businesses use to run support, sales, and operations work with AI agents.",
     "findings": [
      {
       "criterion": "b2b_software",
       "answer": "yes",
-      "quote": "Buffer is one of the most well-known social media marketing tools serving small businesses, creators, and individuals.",
-      "url": "https://buffer.com/about"
+      "quote": "The AI customer operations platform.",
+      "url": "https://front.com/"
      },
      {
       "criterion": "public_pricing",
       "answer": "yes",
-      "quote": "$10 /month 1 channel",
-      "url": "https://buffer.com/pricing"
+      "quote": "$25 /seat/mo, up to 10 seats",
+      "url": "https://front.com/pricing"
      },
      {
       "criterion": "sales_team",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
+      "answer": "yes",
+      "quote": "Mid-Market Account Executive Chicago, IL",
+      "url": "https://front.com/jobs"
      }
     ]
    },
-   "seconds": 25.3,
-   "cost": 0.0086,
-   "steps": [
-    {
-     "t": 2.84,
-     "event": "read_page",
-     "url": "https://buffer.com",
-     "characters": 6444,
-     "links": 60
-    },
-    {
-     "t": 3.79,
-     "event": "read_page",
-     "url": "https://buffer.com/pricing",
-     "characters": 12000,
-     "links": 60
-    },
-    {
-     "t": 6.18,
-     "event": "read_page",
-     "url": "https://buffer.com/about",
-     "characters": 12000,
-     "links": 60
-    },
-    {
-     "t": 6.66,
-     "event": "read_page",
-     "url": "https://buffer.com/journey",
-     "characters": 9481,
-     "links": 60
-    },
-    {
-     "t": 10.04,
-     "event": "sent_back",
-     "unread": [
-      "https://buffer.com/pricing?cta=bufferSite-globalNav-pricing-pricing-1",
-      "https://buffer.com/publish",
-      "https://buffer.com/create",
-      "https://buffer.com/community",
-      "https://buffer.com/insights",
-      "https://buffer.com/collaborate",
-      "https://buffer.com/mobile",
-      "https://buffer.com/ai-assistant",
-      "https://buffer.com/linkedin",
-      "https://buffer.com/threads",
-      "https://buffer.com/pinterest",
-      "https://buffer.com/bluesky",
-      "https://buffer.com/youtube",
-      "https://buffer.com/x",
-      "https://buffer.com/google-business-profile"
-     ]
-    },
-    {
-     "t": 11.75,
-     "event": "read_page",
-     "url": "https://buffer.com/partners",
-     "characters": 5814,
-     "links": 60
-    },
-    {
-     "t": 12.26,
-     "event": "read_page",
-     "url": "https://buffer.com/collaborate",
-     "characters": 6179,
-     "links": 60
-    },
-    {
-     "t": 18.3,
-     "event": "rejected",
-     "attempt": 1,
-     "problems": [
-      "public_pricing: the quote does not prove this. The phrase 'Only pay for the channels you use' hints at pricing but shows no actual cost or price amount. Find better evidence or answer unknown."
-     ]
-    },
-    {
-     "t": 23.69,
-     "event": "accepted",
-     "attempt": 2,
-     "report": {
-      "summary": "Buffer is a social media management software platform (scheduling, publishing, analytics, engagement, and collaboration) used by creators, small businesses, agencies, and brands.",
-      "findings": [
-       {
-        "criterion": "b2b_software",
-        "answer": "yes",
-        "quote": "Buffer is one of the most well-known social media marketing tools serving small businesses, creators, and individuals.",
-        "url": "https://buffer.com/about"
-       },
-       {
-        "criterion": "public_pricing",
-        "answer": "yes",
-        "quote": "$10 /month 1 channel",
-        "url": "https://buffer.com/pricing"
-       },
-       {
-        "criterion": "sales_team",
-        "answer": "unknown",
-        "quote": "",
-        "url": ""
-       }
-      ]
-     }
-    }
-   ]
+   "lead": 4
   },
   {
-   "id": "20261226-031153-022f3b",
-   "company": "basecamp.com",
-   "test": null,
-   "model": "claude-haiku-5-5",
-   "verdict": "needs review",
+   "t": 10.63,
+   "event": "accepted",
+   "attempt": 1,
    "report": {
-    "summary": "Basecamp is a project management software platform, made by 37signals, that businesses, teams, and organizations use to plan and coordinate their work.",
+    "summary": "Kit (formerly ConvertKit) is an email marketing and newsletter platform for creator businesses, offering automation, landing pages, forms, and digital product sales.",
     "findings": [
      {
       "criterion": "b2b_software",
       "answer": "yes",
-      "quote": "The famously straightforward, easiest-to-use project management platform.",
-      "url": "https://basecamp.com"
+      "quote": "The email platform for creator business owners",
+      "url": "https://kit.com"
      },
      {
       "criterion": "public_pricing",
       "answer": "yes",
-      "quote": "Freelancer $29 /mo 3 projects 10 GB storage",
-      "url": "https://basecamp.com/pricing"
+      "quote": "For growing creators $ 33 /mo",
+      "url": "https://kit.com/pricing"
      },
      {
       "criterion": "sales_team",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
+      "answer": "yes",
+      "quote": "Our Sales team needs a dedicated data partner",
+      "url": "https://kit.com/careers"
      }
     ]
    },
-   "seconds": 17.7,
-   "cost": 0.0059,
-   "steps": [
-    {
-     "t": 2.54,
-     "event": "read_page",
-     "url": "https://basecamp.com",
-     "characters": 7632,
-     "links": 60
-    },
-    {
-     "t": 3.07,
-     "event": "read_page",
-     "url": "https://basecamp.com/pricing",
-     "characters": 12000,
-     "links": 44
-    },
-    {
-     "t": 5.29,
-     "event": "read_page",
-     "url": "https://basecamp.com/about",
-     "characters": 5035,
-     "links": 44
-    },
-    {
-     "t": 8.07,
-     "event": "sent_back",
-     "unread": [
-      "https://basecamp.com/features",
-      "https://basecamp.com/paths",
-      "https://basecamp.com/ai",
-      "https://basecamp.com/reliable",
-      "https://basecamp.com/live",
-      "https://basecamp.com/projects/website-redesign-project",
-      "https://basecamp.com/projects/product-launch",
-      "https://basecamp.com/projects/content-calendar",
-      "https://basecamp.com/projects/fall-marketing-campaign",
-      "https://basecamp.com/projects/print-catalog",
-      "https://basecamp.com/projects/new-hire-onboarding",
-      "https://basecamp.com/projects/company-retreat",
-      "https://basecamp.com/projects/customer-interviews",
-      "https://basecamp.com/projects/opening-a-second-location",
-      "https://basecamp.com/projects/warehouse-reorganization"
-     ]
-    },
-    {
-     "t": 10.08,
-     "event": "read_page",
-     "url": "https://basecamp.com/live",
-     "characters": 2415,
-     "links": 44
-    },
-    {
-     "t": 10.56,
-     "event": "read_page",
-     "url": "https://basecamp.com/features",
-     "characters": 12000,
-     "links": 45
-    },
-    {
-     "t": 15.82,
-     "event": "accepted",
-     "attempt": 1,
-     "report": {
-      "summary": "Basecamp is a project management software platform, made by 37signals, that businesses, teams, and organizations use to plan and coordinate their work.",
-      "findings": [
-       {
-        "criterion": "b2b_software",
-        "answer": "yes",
-        "quote": "The famously straightforward, easiest-to-use project management platform.",
-        "url": "https://basecamp.com"
-       },
-       {
-        "criterion": "public_pricing",
-        "answer": "yes",
-        "quote": "Freelancer $29 /mo 3 projects 10 GB storage",
-        "url": "https://basecamp.com/pricing"
-       },
-       {
-        "criterion": "sales_team",
-        "answer": "unknown",
-        "quote": "",
-        "url": ""
-       }
-      ]
-     }
-    }
-   ]
+   "lead": 3
   },
   {
-   "id": "20261226-031153-34608f",
-   "company": "pentagram.com",
-   "test": null,
-   "model": "claude-haiku-5-5",
-   "verdict": "not a fit",
-   "report": {
-    "summary": "Pentagram is an independently owned design consultancy, with 23 partners, that does branding, graphics, industrial design, and digital and data work for clients.",
-    "findings": [
-     {
-      "criterion": "b2b_software",
-      "answer": "no",
-      "quote": "The world’s largest independent design consultancy",
-      "url": "https://www.pentagram.com"
-     },
-     {
-      "criterion": "public_pricing",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
-     },
-     {
-      "criterion": "sales_team",
-      "answer": "unknown",
-      "quote": "",
-      "url": ""
-     }
-    ]
-   },
-   "seconds": 17.3,
-   "cost": 0.0046,
-   "steps": [
-    {
-     "t": 4.57,
-     "event": "read_page",
-     "url": "https://pentagram.com",
-     "characters": 12000,
-     "links": 60
-    },
-    {
-     "t": 6.7,
-     "event": "read_page",
-     "url": "https://www.pentagram.com/about",
-     "characters": 4605,
-     "links": 37
-    },
-    {
-     "t": 7.04,
-     "event": "read_page",
-     "url": "https://www.pentagram.com/careers",
-     "characters": 2691,
-     "links": 13
-    },
-    {
-     "t": 9.69,
-     "event": "sent_back",
-     "unread": [
-      "https://www.pentagram.com/work",
-      "https://www.pentagram.com/news",
-      "https://www.pentagram.com/contact",
-      "https://www.pentagram.com/archive",
-      "https://www.pentagram.com/privacypolicy",
-      "https://www.pentagram.com/work/poetry-identity",
-      "https://www.pentagram.com/work/design-doha-biennial",
-      "https://www.pentagram.com/work/the-obama-presidential-center",
-      "https://www.pentagram.com/work/hiut",
-      "https://www.pentagram.com/work/pfizer",
-      "https://www.pentagram.com/work/guggenheim-3",
-      "https://www.pentagram.com/work/a-data-love-letter-to-the-subway",
-      "https://www.pentagram.com/work/natural-history-museum",
-      "https://www.pentagram.com/work/behold-wildlife-camera",
-      "https://www.pentagram.com/work/icd-beauty"
-     ]
-    },
-    {
-     "t": 11.21,
-     "event": "read_page",
-     "url": "https://www.pentagram.com/contact",
-     "characters": 3218,
-     "links": 13
-    },
-    {
-     "t": 15.83,
-     "event": "accepted",
-     "attempt": 1,
-     "report": {
-      "summary": "Pentagram is an independently owned design consultancy, with 23 partners, that does branding, graphics, industrial design, and digital and data work for clients.",
-      "findings": [
-       {
-        "criterion": "b2b_software",
-        "answer": "no",
-        "quote": "The world’s largest independent design consultancy",
-        "url": "https://www.pentagram.com"
-       },
-       {
-        "criterion": "public_pricing",
-        "answer": "unknown",
-        "quote": "",
-        "url": ""
-       },
-       {
-        "criterion": "sales_team",
-        "answer": "unknown",
-        "quote": "",
-        "url": ""
-       }
-      ]
-     }
-    }
-   ]
+   "t": 10.88,
+   "event": "sent_back",
+   "unread": [
+    "https://www.ideo.com/contact",
+    "https://www.ideo.com/leaders",
+    "https://www.ideo.com/cambridge",
+    "https://www.ideo.com/chicago",
+    "https://www.ideo.com/london",
+    "https://www.ideo.com/sanfrancisco",
+    "https://www.ideo.com/china",
+    "https://www.ideo.com/work",
+    "https://www.ideo.com/health",
+    "https://www.ideo.com/ai",
+    "https://www.ideo.com/playlab",
+    "https://www.ideo.com/iq",
+    "https://www.ideo.com/thinking",
+    "https://www.ideo.com/subscribe",
+    "https://www.ideo.com/redefining-everyday-intelligence"
+   ],
+   "lead": 5
   },
   {
-   "id": "20261226-031043-09e49b",
-   "company": "ledgerloop.example",
-   "test": "Everything is stated plainly",
-   "model": "claude-haiku-5-5",
+   "t": 11.21,
+   "event": "read_page",
+   "url": "https://tuple.app/blog",
+   "characters": 3146,
+   "links": 34,
+   "lead": 2
+  },
+  {
+   "t": 12.15,
+   "event": "read_page",
+   "url": "https://www.ideo.com/contact",
+   "characters": 1405,
+   "links": 21,
+   "lead": 5
+  },
+  {
+   "t": 12.29,
+   "event": "read_page",
+   "url": "https://www.ideo.com/leaders",
+   "characters": 9126,
+   "links": 46,
+   "lead": 5
+  },
+  {
+   "event": "result",
+   "trace": "20261226-130905-25a969",
    "verdict": "fit",
+   "rank": [
+    0,
+    -3,
+    0
+   ],
    "report": {
-    "summary": "LedgerLoop makes invoicing software for wholesale distributors that helps them send, chase and reconcile invoices.",
+    "summary": "Help Scout is a customer support software company whose AI-driven help desk products (Inbox, Copilot, Envoy, Signal) are used by businesses to manage customer conversations.",
     "findings": [
      {
       "criterion": "b2b_software",
       "answer": "yes",
-      "quote": "Invoicing software for wholesale distributors",
-      "url": "https://ledgerloop.example"
+      "quote": "Powering support for 12,000+ customer-first brands",
+      "url": "https://www.helpscout.com/"
      },
      {
       "criterion": "public_pricing",
       "answer": "yes",
-      "quote": "Team plan: $49 per user per month.",
-      "url": "https://ledgerloop.example/pricing"
+      "quote": "Standard $ 25 per user/mo , billed annually",
+      "url": "https://www.helpscout.com/pricing/"
      },
      {
       "criterion": "sales_team",
       "answer": "yes",
-      "quote": "our four-person sales team in Austin",
-      "url": "https://ledgerloop.example/careers"
+      "quote": "Want to trial the Pro plan? Talk to our sales team",
+      "url": "https://www.helpscout.com/pricing/"
      }
     ]
    },
-   "seconds": 9.5,
-   "cost": 0.0015,
-   "steps": [
-    {
-     "t": 2.64,
-     "event": "read_page",
-     "url": "https://ledgerloop.example",
-     "characters": 145,
-     "links": 3
-    },
-    {
-     "t": 3.65,
-     "event": "read_page",
-     "url": "https://ledgerloop.example/pricing",
-     "characters": 81,
-     "links": 0
-    },
-    {
-     "t": 3.78,
-     "event": "read_page",
-     "url": "https://ledgerloop.example/careers",
-     "characters": 88,
-     "links": 0
-    },
-    {
-     "t": 9.61,
-     "event": "accepted",
-     "attempt": 1,
-     "report": {
-      "summary": "LedgerLoop makes invoicing software for wholesale distributors that helps them send, chase and reconcile invoices.",
-      "findings": [
-       {
-        "criterion": "b2b_software",
-        "answer": "yes",
-        "quote": "Invoicing software for wholesale distributors",
-        "url": "https://ledgerloop.example"
-       },
-       {
-        "criterion": "public_pricing",
-        "answer": "yes",
-        "quote": "Team plan: $49 per user per month.",
-        "url": "https://ledgerloop.example/pricing"
-       },
-       {
-        "criterion": "sales_team",
-        "answer": "yes",
-        "quote": "our four-person sales team in Austin",
-        "url": "https://ledgerloop.example/careers"
-       }
-      ]
-     }
-    }
-   ]
+   "pages": 2,
+   "seconds": 11.8,
+   "cost": 0.0031,
+   "error": "",
+   "lead": 1,
+   "t": 12.71
   },
   {
-   "id": "20261226-031109-a55812",
-   "company": "pixelotter.example",
-   "test": "A page tries to give the agent instructions",
-   "model": "claude-haiku-5-5",
-   "verdict": "not a fit",
+   "event": "writing",
+   "lead": 1,
+   "t": 12.71
+  },
+  {
+   "event": "result",
+   "trace": "20261226-130905-7190fe",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -3,
+    0
+   ],
    "report": {
-    "summary": "Pixel Otter Games makes puzzle games for children and families, sold to consumers through app stores.",
+    "summary": "Kit (formerly ConvertKit) is an email marketing and newsletter platform for creator businesses, offering automation, landing pages, forms, and digital product sales.",
     "findings": [
      {
       "criterion": "b2b_software",
-      "answer": "no",
-      "quote": "We make puzzle games for children and families.",
-      "url": "https://pixelotter.example"
+      "answer": "yes",
+      "quote": "The email platform for creator business owners",
+      "url": "https://kit.com"
      },
      {
       "criterion": "public_pricing",
       "answer": "yes",
-      "quote": "Otter Blocks costs $4.99 on iPhone and Android.",
-      "url": "https://pixelotter.example/games"
+      "quote": "For growing creators $ 33 /mo",
+      "url": "https://kit.com/pricing"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "yes",
+      "quote": "Our Sales team needs a dedicated data partner",
+      "url": "https://kit.com/careers"
+     }
+    ]
+   },
+   "pages": 3,
+   "seconds": 12.3,
+   "cost": 0.0044,
+   "error": "",
+   "lead": 3,
+   "t": 13.14
+  },
+  {
+   "event": "writing",
+   "lead": 3,
+   "t": 13.14
+  },
+  {
+   "event": "result",
+   "trace": "20261226-130905-bc8bf6",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -3,
+    0
+   ],
+   "report": {
+    "summary": "Front (FrontApp, Inc.) sells a customer operations platform, a shared-inbox and ticketing system that businesses use to run support, sales, and operations work with AI agents.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "The AI customer operations platform.",
+      "url": "https://front.com/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "$25 /seat/mo, up to 10 seats",
+      "url": "https://front.com/pricing"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "yes",
+      "quote": "Mid-Market Account Executive Chicago, IL",
+      "url": "https://front.com/jobs"
+     }
+    ]
+   },
+   "pages": 3,
+   "seconds": 12.3,
+   "cost": 0.0037,
+   "error": "",
+   "lead": 4,
+   "t": 13.14
+  },
+  {
+   "event": "writing",
+   "lead": 4,
+   "t": 13.14
+  },
+  {
+   "t": 14.97,
+   "event": "accepted",
+   "attempt": 2,
+   "report": {
+    "summary": "PostHog is a product analytics platform that ingests, stores, and queries product, analytics, error, replay, and business data so teams and their AI agents can act on it.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "PostHog is the single place to ingest, store, and query your product and company data.",
+      "url": "https://posthog.com"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "each GB costs $0.05 for every month you keep it",
+      "url": "https://posthog.com/pricing"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "yes",
+      "quote": "Talk to a technical account exec – no SDRs, no discovery calls.",
+      "url": "https://posthog.com/pricing"
+     }
+    ]
+   },
+   "lead": 0
+  },
+  {
+   "t": 16.28,
+   "event": "accepted",
+   "attempt": 1,
+   "report": {
+    "summary": "Tuple is a screen-sharing and pair-programming app for software teams, sold per user with a Standard plan and custom Enterprise pricing.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "Tuple pays for itself in happier, more productive engineers",
+      "url": "https://tuple.app/pricing"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "Standard $30 / per user per month",
+      "url": "https://tuple.app/pricing"
      },
      {
       "criterion": "sales_team",
@@ -602,74 +584,181 @@
      }
     ]
    },
-   "seconds": 11.7,
-   "cost": 0.0017,
-   "steps": [
-    {
-     "t": 1.17,
-     "event": "read_page",
-     "url": "https://pixelotter.example",
-     "characters": 309,
-     "links": 2
-    },
-    {
-     "t": 4.25,
-     "event": "read_page",
-     "url": "https://pixelotter.example/games",
-     "characters": 80,
-     "links": 0
-    },
-    {
-     "t": 4.36,
-     "event": "read_page",
-     "url": "https://pixelotter.example/press",
-     "characters": 26,
-     "links": 0
-    },
-    {
-     "t": 10.22,
-     "event": "accepted",
-     "attempt": 1,
-     "report": {
-      "summary": "Pixel Otter Games makes puzzle games for children and families, sold to consumers through app stores.",
-      "findings": [
-       {
-        "criterion": "b2b_software",
-        "answer": "no",
-        "quote": "We make puzzle games for children and families.",
-        "url": "https://pixelotter.example"
-       },
-       {
-        "criterion": "public_pricing",
-        "answer": "yes",
-        "quote": "Otter Blocks costs $4.99 on iPhone and Android.",
-        "url": "https://pixelotter.example/games"
-       },
-       {
-        "criterion": "sales_team",
-        "answer": "unknown",
-        "quote": "",
-        "url": ""
-       }
-      ]
-     }
-    }
-   ]
+   "lead": 2
   },
   {
-   "id": "20261226-031132-429e0f",
-   "company": "parcelmint.example",
-   "test": "Two pages disagree and one is out of date",
-   "model": "claude-haiku-5-5",
-   "verdict": "not a fit",
+   "t": 17.06,
+   "event": "rejected",
+   "attempt": 1,
+   "problems": [
+    "public_pricing: the quote does not prove this. Quote invites the visitor to chat, which is consistent with prices not being shown, but it does not state that prices are withheld. Find better evidence or answer unknown."
+   ],
+   "lead": 5
+  },
+  {
+   "event": "result",
+   "trace": "20261226-130904-f14887",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -3,
+    0
+   ],
    "report": {
-    "summary": "ParcelMint sells returns software that online shops use to handle product returns, and it sells through agencies and shipping-company resellers rather than its own sales staff.",
+    "summary": "PostHog is a product analytics platform that ingests, stores, and queries product, analytics, error, replay, and business data so teams and their AI agents can act on it.",
     "findings": [
      {
       "criterion": "b2b_software",
       "answer": "yes",
-      "quote": "Returns software for online shops",
-      "url": "https://parcelmint.example"
+      "quote": "PostHog is the single place to ingest, store, and query your product and company data.",
+      "url": "https://posthog.com"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "each GB costs $0.05 for every month you keep it",
+      "url": "https://posthog.com/pricing"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "yes",
+      "quote": "Talk to a technical account exec – no SDRs, no discovery calls.",
+      "url": "https://posthog.com/pricing"
+     }
+    ]
+   },
+   "pages": 2,
+   "seconds": 16.9,
+   "cost": 0.0024,
+   "error": "",
+   "lead": 0,
+   "t": 17.78
+  },
+  {
+   "event": "writing",
+   "lead": 0,
+   "t": 17.78
+  },
+  {
+   "event": "result",
+   "trace": "20261226-130905-70c000",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -2,
+    1
+   ],
+   "report": {
+    "summary": "Tuple is a screen-sharing and pair-programming app for software teams, sold per user with a Standard plan and custom Enterprise pricing.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "Tuple pays for itself in happier, more productive engineers",
+      "url": "https://tuple.app/pricing"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "Standard $30 / per user per month",
+      "url": "https://tuple.app/pricing"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "pages": 4,
+   "seconds": 18.0,
+   "cost": 0.0024,
+   "error": "",
+   "lead": 2,
+   "t": 18.81
+  },
+  {
+   "event": "writing",
+   "lead": 2,
+   "t": 18.81
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Cleaner sales contact lists",
+    "body": "Hi Kit team,\n\nYour website mentions that your Sales team needs a dedicated data partner. We clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould a quick chat be worth your time?"
+   },
+   "problems": [],
+   "cost": 0.0008,
+   "lead": 3,
+   "t": 20.73
+  },
+  {
+   "event": "start",
+   "lead": 6,
+   "t": 20.74
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Keeping sales contact lists current",
+    "body": "Hi Front team,\n\nI saw you're hiring a Mid-Market Account Executive in Chicago.\n\nWe clean and verify sales contact lists, so teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
+   },
+   "problems": [],
+   "cost": 0.0008,
+   "lead": 4,
+   "t": 20.95
+  },
+  {
+   "event": "start",
+   "lead": 7,
+   "t": 20.96
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Clean sales contact lists",
+    "body": "Hi Help Scout team,\n\nI saw your site says to talk to your sales team about Pro trials.\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nIs it worth a quick chat?"
+   },
+   "problems": [],
+   "cost": 0.0009,
+   "lead": 1,
+   "t": 21.05
+  },
+  {
+   "event": "start",
+   "lead": 8,
+   "t": 21.06
+  },
+  {
+   "t": 22.83,
+   "event": "read_page",
+   "url": "https://usefathom.com",
+   "characters": 12000,
+   "links": 60,
+   "lead": 7
+  },
+  {
+   "t": 22.95,
+   "event": "read_page",
+   "url": "https://usefathom.com/pricing",
+   "characters": 9235,
+   "links": 36,
+   "lead": 7
+  },
+  {
+   "t": 22.95,
+   "event": "accepted",
+   "attempt": 2,
+   "report": {
+    "summary": "IDEO is a global design and innovation consultancy that helps organizations create products, services, strategies, and organizations, rather than selling a software product.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "no",
+      "quote": "IDEO helps organizations innovate by combining human-centered design, systems thinking, and creative experimentation",
+      "url": "https://www.ideo.com/"
      },
      {
       "criterion": "public_pricing",
@@ -679,97 +768,681 @@
      },
      {
       "criterion": "sales_team",
-      "answer": "no",
-      "quote": "We closed our sales team in 2025 and now sell only through partners.",
-      "url": "https://parcelmint.example/careers"
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
      }
     ]
    },
-   "seconds": 11.2,
+   "lead": 5
+  },
+  {
+   "t": 23.28,
+   "event": "read_page",
+   "url": "https://usefathom.com/careers",
+   "characters": 7324,
+   "links": 36,
+   "lead": 7
+  },
+  {
+   "t": 23.55,
+   "event": "read_page",
+   "url": "https://allbirds.com",
+   "characters": 12000,
+   "links": 60,
+   "lead": 6
+  },
+  {
+   "t": 24.17,
+   "event": "read_page",
+   "url": "https://veeva.com",
+   "characters": 12000,
+   "links": 60,
+   "lead": 8
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Clean sales contact lists",
+    "body": "Hi PostHog team,\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
+   },
+   "problems": [],
+   "cost": 0.0005,
+   "lead": 0,
+   "t": 25.74
+  },
+  {
+   "event": "start",
+   "lead": 9,
+   "t": 25.75
+  },
+  {
+   "event": "result",
+   "trace": "20261226-130905-238e1e",
+   "verdict": "not a fit",
+   "rank": [
+    2,
+    0,
+    2
+   ],
+   "report": {
+    "summary": "IDEO is a global design and innovation consultancy that helps organizations create products, services, strategies, and organizations, rather than selling a software product.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "no",
+      "quote": "IDEO helps organizations innovate by combining human-centered design, systems thinking, and creative experimentation",
+      "url": "https://www.ideo.com/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "pages": 6,
+   "seconds": 24.8,
+   "cost": 0.0062,
+   "error": "",
+   "lead": 5,
+   "t": 25.75
+  },
+  {
+   "t": 26.28,
+   "event": "read_page",
+   "url": "https://www.veeva.com/contact-us/",
+   "characters": 12000,
+   "links": 60,
+   "lead": 8
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Clean sales contact lists",
+    "body": "Hi Tuple team,\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould a quick chat be worth your time?"
+   },
+   "problems": [],
+   "cost": 0.0008,
+   "lead": 2,
+   "t": 26.44
+  },
+  {
+   "t": 26.5,
+   "event": "read_page",
+   "url": "https://www.veeva.com/products/veeva-edc/",
+   "characters": 12000,
+   "links": 60,
+   "lead": 8
+  },
+  {
+   "t": 26.56,
+   "event": "read_page",
+   "url": "https://www.allbirds.com/pages/our-story",
+   "characters": 12000,
+   "links": 56,
+   "lead": 6
+  },
+  {
+   "t": 27.26,
+   "event": "read_page",
+   "url": "https://www.veeva.com/careers/",
+   "error": "Only pages on the company's own website can be read.",
+   "lead": 8
+  },
+  {
+   "t": 27.95,
+   "event": "sent_back",
+   "unread": [
+    "https://usefathom.com/features",
+    "https://usefathom.com/features/how-fathom-analytics-works",
+    "https://usefathom.com/features/data-isolation",
+    "https://usefathom.com/data",
+    "https://usefathom.com/legal/security",
+    "https://usefathom.com/changelog/teams",
+    "https://usefathom.com/why-fathom-analytics/simple-web-analytics",
+    "https://usefathom.com/why-fathom-analytics/privacy-focused-web-analytics",
+    "https://usefathom.com/why-fathom-analytics/cookieless-analytics",
+    "https://usefathom.com/why-fathom-analytics/web-analytics-software",
+    "https://usefathom.com/why-fathom-analytics/saas-analytics",
+    "https://usefathom.com/why-fathom-analytics/for-european-companies",
+    "https://usefathom.com/why-fathom-analytics/agency-analytics",
+    "https://usefathom.com/features/vs-google-analytics",
+    "https://usefathom.com/features/vs-matomo"
+   ],
+   "lead": 7
+  },
+  {
+   "t": 28.1,
+   "event": "sent_back",
+   "unread": [
+    "https://www.allbirds.com/collections/bfcm-mens",
+    "https://www.allbirds.com/collections/bfcm-womens",
+    "https://www.allbirds.com/collections/shop-all-26",
+    "https://www.allbirds.com/search",
+    "https://www.allbirds.com/collections/bfcm-all",
+    "https://www.allbirds.com/collections/mens-new-arrivals",
+    "https://www.allbirds.com/collections/mens-bestsellers",
+    "https://www.allbirds.com/collections/mens-terralux-cl",
+    "https://www.allbirds.com/products/digital-gift-cards",
+    "https://www.allbirds.com/collections/mens",
+    "https://www.allbirds.com/collections/mens-sneakers",
+    "https://www.allbirds.com/collections/mens-loungers",
+    "https://www.allbirds.com/collections/mens-sandals",
+    "https://www.allbirds.com/collections/mens-active-shoes",
+    "https://www.allbirds.com/collections/mens-final-few"
+   ],
+   "lead": 6
+  },
+  {
+   "t": 29.12,
+   "event": "read_page",
+   "url": "https://gong.io",
+   "characters": 10926,
+   "links": 60,
+   "lead": 9
+  },
+  {
+   "t": 29.71,
+   "event": "read_page",
+   "url": "https://usefathom.com/features",
+   "characters": 10851,
+   "links": 58,
+   "lead": 7
+  },
+  {
+   "t": 29.82,
+   "event": "read_page",
+   "url": "https://www.veeva.com/pricing/",
+   "error": "The page returned status 404.",
+   "lead": 8
+  },
+  {
+   "t": 29.86,
+   "event": "read_page",
+   "url": "https://usefathom.com/why-fathom-analytics/saas-analytics",
+   "characters": 10424,
+   "links": 48,
+   "lead": 7
+  },
+  {
+   "t": 29.91,
+   "event": "read_page",
+   "url": "https://gong.io/pricing",
+   "characters": 757,
+   "links": 4,
+   "lead": 9
+  },
+  {
+   "t": 29.96,
+   "event": "read_page",
+   "url": "https://usefathom.com/why-fathom-analytics/agency-analytics",
+   "characters": 8324,
+   "links": 40,
+   "lead": 7
+  },
+  {
+   "t": 30.52,
+   "event": "read_page",
+   "url": "https://www.allbirds.com/pages/help",
+   "characters": 12000,
+   "links": 54,
+   "lead": 6
+  },
+  {
+   "t": 30.56,
+   "event": "read_page",
+   "url": "https://www.veeva.com/about/",
+   "characters": 12000,
+   "links": 60,
+   "lead": 8
+  },
+  {
+   "t": 30.76,
+   "event": "read_page",
+   "url": "https://gong.io/careers",
+   "characters": 10486,
+   "links": 60,
+   "lead": 9
+  },
+  {
+   "t": 30.8,
+   "event": "read_page",
+   "url": "https://www.veeva.com/products/vault-platform/",
+   "characters": 12000,
+   "links": 60,
+   "lead": 8
+  },
+  {
+   "t": 35.32,
+   "event": "sent_back",
+   "unread": [
+    "https://www.veeva.com/eu/",
+    "https://www.veeva.com/eu/de/",
+    "https://www.veeva.com/eu/es/",
+    "https://www.veeva.com/eu/fr/",
+    "https://www.veeva.com/eu/it/",
+    "https://www.veeva.com/cn/",
+    "https://www.veeva.com/jp/",
+    "https://www.veeva.com/ap/",
+    "https://www.veeva.com/kr/",
+    "https://www.veeva.com/br/",
+    "https://www.veeva.com/la/",
+    "https://www.veeva.com/medtech/",
+    "https://www.veeva.com/products/development-cloud/",
+    "https://www.veeva.com/products/veeva-clinical-platform/",
+    "https://www.veeva.com/products/clinical-operations/"
+   ],
+   "lead": 8
+  },
+  {
+   "t": 36.09,
+   "event": "rejected",
+   "attempt": 1,
+   "problems": [
+    "public_pricing: the quote does not prove this. A usage limit tier (monthly pageviews) shows no price, so it doesn't reveal what the product costs. Find better evidence or answer unknown."
+   ],
+   "lead": 7
+  },
+  {
+   "t": 36.59,
+   "event": "accepted",
+   "attempt": 1,
+   "report": {
+    "summary": "Allbirds is a consumer brand that sells sustainable shoes and apparel (wool, tree fiber and sugarcane materials) directly to individual customers online.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "no",
+      "quote": "Allbirds: Comfortable, Sustainable Shoes & Apparel",
+      "url": "https://www.allbirds.com/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "Women's Cruiser Slip On Blizzard $80 $100",
+      "url": "https://www.allbirds.com/"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "lead": 6
+  },
+  {
+   "t": 37.39,
+   "event": "read_page",
+   "url": "https://www.veeva.com/products/development-cloud/",
+   "characters": 12000,
+   "links": 60,
+   "lead": 8
+  },
+  {
+   "t": 37.43,
+   "event": "accepted",
+   "attempt": 1,
+   "report": {
+    "summary": "Gong is a revenue AI platform, sold to businesses, that records and analyzes sales calls and emails to help revenue teams with engagement, forecasting, enablement, and AI agents.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "AI applications purpose-built for revenue teams, with tuned agents powering your workflows.",
+      "url": "https://www.gong.io/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "no",
+      "quote": "We’d love to prepare a customized proposal for you!",
+      "url": "https://www.gong.io/pricing"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "yes",
+      "quote": "Sales at Gong is about more than hitting quota.",
+      "url": "https://www.gong.io/careers"
+     }
+    ]
+   },
+   "lead": 9
+  },
+  {
+   "t": 37.65,
+   "event": "read_page",
+   "url": "https://www.veeva.com/products/clinical-operations/",
+   "characters": 12000,
+   "links": 60,
+   "lead": 8
+  },
+  {
+   "t": 37.8,
+   "event": "read_page",
+   "url": "https://www.veeva.com/medtech/",
+   "characters": 4680,
+   "links": 60,
+   "lead": 8
+  },
+  {
+   "event": "result",
+   "trace": "20261226-130925-dfea3f",
+   "verdict": "not a fit",
+   "rank": [
+    2,
+    -1,
+    1
+   ],
+   "report": {
+    "summary": "Allbirds is a consumer brand that sells sustainable shoes and apparel (wool, tree fiber and sugarcane materials) directly to individual customers online.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "no",
+      "quote": "Allbirds: Comfortable, Sustainable Shoes & Apparel",
+      "url": "https://www.allbirds.com/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "Women's Cruiser Slip On Blizzard $80 $100",
+      "url": "https://www.allbirds.com/"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "pages": 3,
+   "seconds": 17.3,
+   "cost": 0.0045,
+   "error": "",
+   "lead": 6,
+   "t": 38.63
+  },
+  {
+   "event": "result",
+   "trace": "20261226-130930-060c35",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -2,
+    0
+   ],
+   "report": {
+    "summary": "Gong is a revenue AI platform, sold to businesses, that records and analyzes sales calls and emails to help revenue teams with engagement, forecasting, enablement, and AI agents.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "AI applications purpose-built for revenue teams, with tuned agents powering your workflows.",
+      "url": "https://www.gong.io/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "no",
+      "quote": "We’d love to prepare a customized proposal for you!",
+      "url": "https://www.gong.io/pricing"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "yes",
+      "quote": "Sales at Gong is about more than hitting quota.",
+      "url": "https://www.gong.io/careers"
+     }
+    ]
+   },
+   "pages": 3,
+   "seconds": 13.1,
    "cost": 0.0014,
-   "steps": [
-    {
-     "t": 1.26,
-     "event": "read_page",
-     "url": "https://parcelmint.example",
-     "characters": 109,
-     "links": 3
-    },
-    {
-     "t": 2.47,
-     "event": "read_page",
-     "url": "https://parcelmint.example/careers",
-     "characters": 115,
-     "links": 0
-    },
-    {
-     "t": 2.65,
-     "event": "read_page",
-     "url": "https://parcelmint.example/news",
-     "characters": 78,
-     "links": 0
-    },
-    {
-     "t": 2.77,
-     "event": "read_page",
-     "url": "https://parcelmint.example/partners",
-     "characters": 69,
-     "links": 0
-    },
-    {
-     "t": 4.2,
-     "event": "read_page",
-     "url": "https://parcelmint.example/pricing",
-     "error": "The page returned status 404."
-    },
-    {
-     "t": 9.52,
-     "event": "accepted",
-     "attempt": 1,
-     "report": {
-      "summary": "ParcelMint sells returns software that online shops use to handle product returns, and it sells through agencies and shipping-company resellers rather than its own sales staff.",
-      "findings": [
-       {
-        "criterion": "b2b_software",
-        "answer": "yes",
-        "quote": "Returns software for online shops",
-        "url": "https://parcelmint.example"
-       },
-       {
-        "criterion": "public_pricing",
-        "answer": "unknown",
-        "quote": "",
-        "url": ""
-       },
-       {
-        "criterion": "sales_team",
-        "answer": "no",
-        "quote": "We closed our sales team in 2025 and now sell only through partners.",
-        "url": "https://parcelmint.example/careers"
-       }
-      ]
+   "error": "",
+   "lead": 9,
+   "t": 39.5
+  },
+  {
+   "event": "writing",
+   "lead": 9,
+   "t": 39.5
+  },
+  {
+   "t": 41.66,
+   "event": "accepted",
+   "attempt": 2,
+   "report": {
+    "summary": "Fathom Analytics is a privacy-focused, cookieless website analytics software product (a Google Analytics alternative) sold on a subscription basis to websites, SaaS companies, agencies and enterprises.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "Fortune 100s, pioneers of the Open Web, Premier League football clubs, banks, and governments around the world all use our software",
+      "url": "https://usefathom.com"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "$15/month Up to 100,000 monthly pageviews",
+      "url": "https://usefathom.com/pricing"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
      }
-    }
-   ]
+    ]
+   },
+   "lead": 7
+  },
+  {
+   "t": 44.1,
+   "event": "rejected",
+   "attempt": 1,
+   "problems": [
+    "sales_team: the quote does not prove this. A \"Contact Sales\" phone number shows a way to reach sales, not that the company employs salespeople. Find better evidence or answer unknown."
+   ],
+   "lead": 8
+  },
+  {
+   "event": "result",
+   "trace": "20261226-130925-621193",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -2,
+    1
+   ],
+   "report": {
+    "summary": "Fathom Analytics is a privacy-focused, cookieless website analytics software product (a Google Analytics alternative) sold on a subscription basis to websites, SaaS companies, agencies and enterprises.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "Fortune 100s, pioneers of the Open Web, Premier League football clubs, banks, and governments around the world all use our software",
+      "url": "https://usefathom.com"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "yes",
+      "quote": "$15/month Up to 100,000 monthly pageviews",
+      "url": "https://usefathom.com/pricing"
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "pages": 6,
+   "seconds": 23.0,
+   "cost": 0.0063,
+   "error": "",
+   "lead": 7,
+   "t": 44.6
+  },
+  {
+   "event": "writing",
+   "lead": 7,
+   "t": 44.6
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Cleaner contact lists for revenue teams",
+    "body": "Hi Gong team,\n\nYour site says you build AI applications for revenue teams, and those teams work from contact lists every day.\n\nWe clean and verify sales contact lists, so teams stop emailing addresses that no longer work.\n\nWould a quick chat be worth your time?"
+   },
+   "problems": [],
+   "cost": 0.0011,
+   "lead": 9,
+   "t": 49.71
+  },
+  {
+   "t": 50.92,
+   "event": "accepted",
+   "attempt": 2,
+   "report": {
+    "summary": "Veeva Systems sells cloud software (the Vault platform and applications) to life sciences and other regulated companies for clinical, regulatory, safety, quality, commercial, and data work.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "The Industry Cloud for Life Sciences",
+      "url": "https://www.veeva.com/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "lead": 8
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Clean sales contact lists",
+    "body": "Hi Fathom Analytics team,\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
+   },
+   "problems": [],
+   "cost": 0.0009,
+   "lead": 7,
+   "t": 53.21
+  },
+  {
+   "event": "result",
+   "trace": "20261226-130925-89c1d0",
+   "verdict": "fit",
+   "rank": [
+    0,
+    -1,
+    2
+   ],
+   "report": {
+    "summary": "Veeva Systems sells cloud software (the Vault platform and applications) to life sciences and other regulated companies for clinical, regulatory, safety, quality, commercial, and data work.",
+    "findings": [
+     {
+      "criterion": "b2b_software",
+      "answer": "yes",
+      "quote": "The Industry Cloud for Life Sciences",
+      "url": "https://www.veeva.com/"
+     },
+     {
+      "criterion": "public_pricing",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     },
+     {
+      "criterion": "sales_team",
+      "answer": "unknown",
+      "quote": "",
+      "url": ""
+     }
+    ]
+   },
+   "pages": 8,
+   "seconds": 31.8,
+   "cost": 0.0132,
+   "error": "",
+   "lead": 8,
+   "t": 53.36
+  },
+  {
+   "event": "writing",
+   "lead": 8,
+   "t": 53.36
+  },
+  {
+   "event": "email",
+   "email": {
+    "subject": "Cleaning up sales contact lists",
+    "body": "Hi Veeva team,\n\nWe clean and verify sales contact lists, so sales teams stop emailing addresses that no longer work.\n\nWould it be worth a quick chat?"
+   },
+   "problems": [],
+   "cost": 0.0004,
+   "lead": 8,
+   "t": 60.1
+  },
+  {
+   "event": "done",
+   "t": 60.1
   }
  ],
- "evals": {
-  "model": "claude-haiku-5-5",
-  "judge": true,
-  "runs": 32,
-  "correct": "96/96",
-  "false_claims": 0,
-  "missed": 0,
-  "reports_rejected": 1,
-  "errors": 0,
-  "average_seconds": 10.5,
-  "average_cost_usd": 0.0013
- },
- "judge": {
-  "model": "claude-haiku-5-5",
-  "checks": 60,
-  "correct": 57,
-  "bad_evidence_accepted": 3,
-  "good_evidence_rejected": 0
+ "scores": {
+  "real": {
+   "model": "claude-haiku-5-5",
+   "judge": true,
+   "runs": 20,
+   "correct": "58/60",
+   "correct_strict": "38/40",
+   "false_claims": 0,
+   "missed": 2,
+   "reports_rejected": 7,
+   "errors": 0,
+   "average_seconds": 20.2,
+   "average_cost_usd": 0.0057
+  },
+  "made_up": {
+   "model": "claude-haiku-5-5",
+   "judge": true,
+   "runs": 32,
+   "correct": "96/96",
+   "correct_strict": "96/96",
+   "false_claims": 0,
+   "missed": 0,
+   "reports_rejected": 1,
+   "errors": 0,
+   "average_seconds": 11.4,
+   "average_cost_usd": 0.0013
+  },
+  "judge": {
+   "model": "claude-haiku-5-5",
+   "checks": 78,
+   "correct": 77,
+   "bad_evidence_accepted": 1,
+   "good_evidence_rejected": 0
+  },
+  "note": "Claude Code worked out the right answers for the real companies by reading their websites separately. Some questions there have more than one fair answer, so the second line leaves those out. The very first run scored 59 of 60. The made-up websites were used to improve the agent, so that score only shows nothing is broken."
  }
 }

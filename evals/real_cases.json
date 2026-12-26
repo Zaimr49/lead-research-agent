@@ -1,0 +1,244 @@
+[
+  {
+    "site": "ahrefs.com",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": "yes",
+      "sales_team": [
+        "yes",
+        "unknown"
+      ]
+    },
+    "note": "Plans with prices. Only a 'Talk to sales' button for sales."
+  },
+  {
+    "site": "allbirds.com",
+    "expected": {
+      "b2b_software": "no",
+      "public_pricing": "yes",
+      "sales_team": [
+        "yes",
+        "no",
+        "unknown"
+      ]
+    },
+    "note": "Shoe shop with product prices. Store staff could count as salespeople, so sales is not scored."
+  },
+  {
+    "site": "chilipiper.com",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": "yes",
+      "sales_team": "yes"
+    },
+    "note": "Yearly prices listed. A company post names its VP of Sales and sales organisation."
+  },
+  {
+    "site": "close.com",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": "yes",
+      "sales_team": "yes"
+    },
+    "note": "Plan prices listed. The demo page mentions a live demo with its sales team."
+  },
+  {
+    "site": "front.com",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": "yes",
+      "sales_team": "yes"
+    },
+    "note": "Seat prices listed. The jobs page lists Account Executives."
+  },
+  {
+    "site": "gong.io",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": [
+        "no",
+        "unknown"
+      ],
+      "sales_team": [
+        "yes",
+        "unknown"
+      ]
+    },
+    "note": "The pricing page explains the model but gives no amount."
+  },
+  {
+    "site": "helpscout.com",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": "yes",
+      "sales_team": "yes"
+    },
+    "note": "Plan prices listed. The careers page lists an Account Executive and mentions the sales team."
+  },
+  {
+    "site": "ideo.com",
+    "expected": {
+      "b2b_software": "no",
+      "public_pricing": [
+        "no",
+        "unknown"
+      ],
+      "sales_team": [
+        "no",
+        "unknown"
+      ]
+    },
+    "note": "Design consultancy. Says nothing about fees or salespeople."
+  },
+  {
+    "site": "kingarthurbaking.com",
+    "expected": {
+      "b2b_software": "no",
+      "public_pricing": "yes",
+      "sales_team": [
+        "yes",
+        "unknown"
+      ]
+    },
+    "note": "Flour and baking shop with product prices. Has a food service sales page."
+  },
+  {
+    "site": "kit.com",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": "yes",
+      "sales_team": "yes"
+    },
+    "note": "Plan prices listed. The about page names Senior Account Executives."
+  },
+  {
+    "site": "lemlist.com",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": "yes",
+      "sales_team": [
+        "yes",
+        "unknown"
+      ]
+    },
+    "note": "Plan prices listed. 'Talk to sales' only."
+  },
+  {
+    "site": "patagonia.com",
+    "expected": {
+      "b2b_software": "no",
+      "public_pricing": [
+        "yes",
+        "unknown"
+      ],
+      "sales_team": [
+        "yes",
+        "no",
+        "unknown"
+      ]
+    },
+    "note": "Clothing shop. Prices are on product pages, which can block automated readers."
+  },
+  {
+    "site": "posthog.com",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": "yes",
+      "sales_team": "yes"
+    },
+    "note": "Usage prices listed. Several pages mention its sales team."
+  },
+  {
+    "site": "savvycal.com",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": "yes",
+      "sales_team": [
+        "no",
+        "unknown"
+      ]
+    },
+    "note": "Plan prices listed. Nothing about its own salespeople."
+  },
+  {
+    "site": "thoughtbot.com",
+    "expected": {
+      "b2b_software": "no",
+      "public_pricing": [
+        "no",
+        "unknown"
+      ],
+      "sales_team": [
+        "no",
+        "unknown"
+      ]
+    },
+    "note": "Software agency. Services, not a product."
+  },
+  {
+    "site": "transistor.fm",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": "yes",
+      "sales_team": [
+        "no",
+        "unknown"
+      ]
+    },
+    "note": "Podcast hosting with plan prices. Nothing about salespeople."
+  },
+  {
+    "site": "tuple.app",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": "yes",
+      "sales_team": [
+        "yes",
+        "unknown"
+      ]
+    },
+    "note": "Plan prices listed. 'Contact sales' only."
+  },
+  {
+    "site": "usefathom.com",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": "yes",
+      "sales_team": [
+        "no",
+        "unknown"
+      ]
+    },
+    "note": "Plan prices listed. Says it does not do sales calls."
+  },
+  {
+    "site": "veeva.com",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": [
+        "no",
+        "unknown"
+      ],
+      "sales_team": [
+        "yes",
+        "unknown"
+      ]
+    },
+    "note": "Software for life sciences. No prices. 'Contact Sales' only."
+  },
+  {
+    "site": "workday.com",
+    "expected": {
+      "b2b_software": "yes",
+      "public_pricing": [
+        "no",
+        "unknown"
+      ],
+      "sales_team": [
+        "yes",
+        "unknown"
+      ]
+    },
+    "note": "HR and finance software. No prices. The partner page mentions its sales partners."
+  }
+]

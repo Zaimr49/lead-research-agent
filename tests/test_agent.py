@@ -4,7 +4,7 @@ import asyncio
 import pytest
 from claude_agent_sdk import ResultMessage
 
-from lead_agent import judge
+from lead_agent import judge, llm
 from lead_agent.agent import MAX_PAGES, Session
 from lead_agent.models import Criterion, Finding, Report, verdict
 from lead_agent.sites import LiveSite, PageError, SavedSite, parse
@@ -89,7 +89,7 @@ def test_an_answer_the_judge_skipped_does_not_pass(monkeypatch):
             structured_output={"rulings": [{"criterion": "sales", "supported": True, "reason": ""}]},
         )
 
-    monkeypatch.setattr(judge, "query", answer)
+    monkeypatch.setattr(llm, "query", answer)
     claims = [Finding(criterion=c.id, answer="yes", quote="q", url=HOME) for c in CRITERIA]
     weak, _ = asyncio.run(judge.unsupported(claims, CRITERIA, "any"))
     assert list(weak) == ["pricing"]

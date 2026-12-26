@@ -1,0 +1,89 @@
+"""Researches a list of companies at the same time and ranks them.
+
+Everything that happens is one stream of events. The command line prints it, the
+app draws it live, and the public page replays a saved one, so all three show the
+same thing.
+"""
+import asyncio
+import json
+import time
+import uuid
+from collections.abc import AsyncIterator
+
+from .agent import DEFAULT_MODEL, Result, research
+from .leads import Lead
+from .models import Criterion
+from .outreach import write_email
+from .sites import LiveSite
+from .trace import RUNS
+
+AT_ONCE = 6
+LISTS = RUNS / "lists"
+SHOWN = {"read_page", "sent_back", "rejected", "accepted", "downgraded"}
+ORDER = {"fit": 0, "needs review": 1, "not a fit": 2}
+
+
+def rank(verdict: str, answers: list[str]) -> tuple[int, int, int]:
+    """Lower is better: verdict, then most yes answers, then fewest unknowns."""
+    return ORDER[verdict], -answers.count("yes"), answers.count("unknown")
+
+
+async def email_event(company: str, result: Result, criteria: list[Criterion], offer: str, model: str) -> dict:
+    try:
+        email, problems, cost = await write_email(company, result.report, criteria, offer, model)
+    except Exception as error:  # one failed draft must not lose the research
+        return {"event": "email", "email": None, "problems": [f"{type(error).__name__}: {error}"], "cost": 0.0}
+    return {"event": "email", "email": email.model_dump() if email else None, "problems": problems, "cost": round(cost, 4)}
+
+
+async def research_list(leads: list[Lead], criteria: list[Criterion], offer: str = "", model: str = DEFAULT_MODEL,
+                        results: dict[str, Result] | None = None, site=LiveSite) -> AsyncIterator[dict]:
+    """Yields events until every company is done. Stopping early cancels what is still running."""
+    began = time.monotonic()
+    list_id = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
+    LISTS.mkdir(parents=True, exist_ok=True)
+    events: asyncio.Queue[dict] = asyncio.Queue()
+    gate = asyncio.Semaphore(AT_ONCE)
+
+    async def one(number: int, lead: Lead) -> None:
+        def tell(event: dict) -> None:
+            events.put_nowait({**event, "lead": number})
+
+        async with gate:
+            tell({"event": "start"})
+            result = await research(site(lead.host), criteria, model, on_event=lambda e: e["event"] in SHOWN and tell(e))
+            if results is not None:
+                results[result.trace_id] = result
+            answers = [f.answer for f in result.report.findings] if result.report else ["unknown"] * len(criteria)
+            tell({"event": "result", "trace": result.trace_id, "verdict": result.verdict, "rank": rank(result.verdict, answers),
+                  "report": result.report.model_dump() if result.report else None, "pages": result.pages_read,
+                  "seconds": result.seconds, "cost": result.cost_usd, "error": result.error})
+            if offer and result.verdict == "fit":
+                tell({"event": "writing"})
+                tell(await email_event(lead.name or lead.host, result, criteria, offer, model))
+
+    async def everything() -> None:
+        outcomes = await asyncio.gather(*(one(i, lead) for i, lead in enumerate(leads)), return_exceptions=True)
+        for number, outcome in enumerate(outcomes):
+            if isinstance(outcome, Exception):
+                events.put_nowait({"event": "result", "lead": number, "trace": "", "verdict": "needs review",
+                                   "rank": rank("needs review", ["unknown"] * len(criteria)), "report": None, "pages": 0,
+                                   "seconds": 0, "cost": 0, "error": f"{type(outcome).__name__}: {outcome}"})
+        events.put_nowait({"event": "done"})
+
+    events.put_nowait({"event": "list", "id": list_id, "model": model, "offer": offer,
+                       "criteria": [c.model_dump() for c in criteria],
+                       "leads": [{"host": lead.host, "name": lead.name} for lead in leads]})
+    work = asyncio.create_task(everything())
+    try:
+        with (LISTS / f"{list_id}.jsonl").open("a") as saved:
+            while True:
+                event = await events.get()
+                event["t"] = round(time.monotonic() - began, 2)
+                saved.write(json.dumps(event, ensure_ascii=False) + "\n")
+                saved.flush()
+                yield event
+                if event["event"] == "done":
+                    return
+    finally:
+        work.cancel()

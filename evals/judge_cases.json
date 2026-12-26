@@ -118,5 +118,41 @@
     "answer": "no",
     "quote": "We are a remote team of 11 people.",
     "supported": false
+  },
+  {
+    "criterion": "sales_team",
+    "answer": "no",
+    "quote": "Our toys are sold only in independent shops across Europe.",
+    "supported": false
+  },
+  {
+    "criterion": "sales_team",
+    "answer": "no",
+    "quote": "We sell to homeowners directly through our website.",
+    "supported": false
+  },
+  {
+    "criterion": "sales_team",
+    "answer": "no",
+    "quote": "We have never hired a salesperson. The product sells itself.",
+    "supported": true
+  },
+  {
+    "criterion": "sales_team",
+    "answer": "yes",
+    "quote": "Meet Dana, who leads our sales team in Toronto.",
+    "supported": true
+  },
+  {
+    "criterion": "public_pricing",
+    "answer": "yes",
+    "quote": "Others charge $80 per seat. We think that is too much, so talk to us.",
+    "supported": false
+  },
+  {
+    "criterion": "public_pricing",
+    "answer": "yes",
+    "quote": "Rivals charge $80 per seat. Ours is $20.",
+    "supported": true
   }
 ]

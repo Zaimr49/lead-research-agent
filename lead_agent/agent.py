@@ -144,23 +144,31 @@ class Session:
         return Report(summary=report.summary, findings=kept)
 
 
+def report_schema(criteria: list[Criterion]) -> dict:
+    """The report's shape, allowing only the criteria that were asked about."""
+    schema = Report.model_json_schema()
+    schema["$defs"]["Finding"]["properties"]["criterion"]["enum"] = [c.id for c in criteria]
+    return schema
+
+
 def build_tools(session: Session):
     @tool("read_page", "Read one page of the company's website. Returns its text and links.", {"url": str})
     async def read_page(args):
         return {"content": [{"type": "text", "text": await session.read_page(args["url"])}]}
 
-    @tool("submit_report", "Submit the finished report. Quotes are checked against the pages you read.", Report.model_json_schema())
+    @tool("submit_report", "Submit the finished report. Quotes are checked against the pages you read.", report_schema(session.criteria))
     async def submit_report(args):
         return {"content": [{"type": "text", "text": await session.submit_report(args)}]}
 
     return create_sdk_mcp_server("lead", tools=[read_page, submit_report])
 
 
-async def research(site: Site, criteria: list[Criterion], model: str = DEFAULT_MODEL, use_judge: bool = True) -> Result:
-    trace = Trace()
+async def research(site: Site, criteria: list[Criterion], model: str = DEFAULT_MODEL, use_judge: bool = True,
+                   on_event: Callable[[dict], object] | None = None) -> Result:
+    trace = Trace(on_event=on_event)
     session = Session(site, criteria, trace, judge=partial(unsupported, model=model) if use_judge else None)
     trace.add("start", company=site.home, model=model, judge=use_judge)
-    questions = "\n".join(f"- {c.id}: {c.question}" for c in criteria)
+    questions = "\n".join(f"- criterion {c.id}: {c.question}" for c in criteria)
     options = ClaudeAgentOptions(
         model=model,
         system_prompt=SYSTEM,

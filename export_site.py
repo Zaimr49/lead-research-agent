@@ -1,38 +1,28 @@
-"""Builds the data for the public page from saved runs: python export_site.py <run id> [<run id> ...]"""
+"""Builds the data for the public page from a saved list: python export_site.py <list id>"""
 import json
 import sys
 from pathlib import Path
 
-from lead_agent.models import Finding, load_criteria, verdict
-from lead_agent.trace import RUNS
+from lead_agent.batch import LISTS
 
-criteria = load_criteria("icp.json")
-cases = {c["home"]: c for c in json.loads(Path("evals/cases.json").read_text())}
+EVALS = Path("evals")
+events = [json.loads(line) for line in (LISTS / f"{sys.argv[1]}.jsonl").read_text().splitlines()]
 
 
-def load(run_id: str) -> dict:
-    events = [json.loads(line) for line in (RUNS / f"{run_id}.jsonl").read_text().splitlines()]
-    start, end = events[0], events[-1]
-    report = next(e["report"] for e in reversed(events) if "report" in e)
-    case = cases.get(start["company"])
-    return {
-        "id": run_id,
-        "company": start["company"].split("//")[-1],
-        "test": case["why"] if case else None,
-        "model": start["model"],
-        "verdict": verdict(criteria, [Finding(**f) for f in report["findings"]]),
-        "report": report,
-        "seconds": end["seconds"],
-        "cost": end["cost_usd"],
-        "steps": [e for e in events[1:-1] if e["event"] != "thought"],
-    }
+def scores(name: str) -> dict:
+    return {k: v for k, v in json.loads((EVALS / name).read_text())[0].items() if k != "cases"}
 
 
 data = {
-    "criteria": [c.model_dump() for c in criteria],
-    "runs": [load(run_id) for run_id in sys.argv[1:]],
-    "evals": {k: v for k, v in json.loads(Path("evals/results.json").read_text())[0].items() if k != "cases"},
-    "judge": json.loads(Path("evals/judge_results.json").read_text()),
+    "events": events,
+    "scores": {
+        "real": scores("real_results.json"),
+        "made_up": scores("results.json"),
+        "judge": json.loads((EVALS / "judge_results.json").read_text()),
+        "note": "Claude Code worked out the right answers for the real companies by reading their websites separately. Some questions there "
+                "have more than one fair answer, so the second line leaves those out. The very first run scored 59 of 60. "
+                "The made-up websites were used to improve the agent, so that score only shows nothing is broken.",
+    },
 }
 Path("site/data.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
-print([(r["company"], r["verdict"], len(r["steps"])) for r in data["runs"]])
+print(len(events), "events,", len(events[0]["leads"]), "companies")

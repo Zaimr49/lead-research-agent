@@ -2,6 +2,6 @@
   "criteria": [
     {"id": "b2b_software", "question": "Is the company's main product software that other businesses use for their work?", "must": true},
     {"id": "public_pricing", "question": "Does the website show what the company's own product costs? If prices are only given on request, the answer is no.", "must": false},
-    {"id": "sales_team", "question": "Does the company employ its own salespeople today?", "must": true}
+    {"id": "sales_team", "question": "Does the company employ its own salespeople today?", "must": false}
   ]
 }

@@ -1,0 +1,267 @@
+[
+  {
+    "model": "claude-haiku-5-5",
+    "judge": true,
+    "runs": 20,
+    "correct": "58/60",
+    "correct_strict": "38/40",
+    "false_claims": 0,
+    "missed": 2,
+    "reports_rejected": 7,
+    "errors": 0,
+    "average_seconds": 20.2,
+    "average_cost_usd": 0.0057,
+    "cases": [
+      {
+        "case": "ahrefs.com",
+        "wrong": {},
+        "strict": 2,
+        "strict_wrong": 0,
+        "rejected": 0,
+        "pages": 6,
+        "seconds": 17.7,
+        "cost": 0.0089,
+        "trace": "20261226-130503-f0f9fd",
+        "error": ""
+      },
+      {
+        "case": "allbirds.com",
+        "wrong": {},
+        "strict": 2,
+        "strict_wrong": 0,
+        "rejected": 1,
+        "pages": 2,
+        "seconds": 22.6,
+        "cost": 0.0051,
+        "trace": "20261226-130503-1f339d",
+        "error": ""
+      },
+      {
+        "case": "chilipiper.com",
+        "wrong": {
+          "sales_team": {
+            "expected": "yes",
+            "got": "unknown"
+          }
+        },
+        "strict": 3,
+        "strict_wrong": 1,
+        "rejected": 0,
+        "pages": 4,
+        "seconds": 19.2,
+        "cost": 0.0066,
+        "trace": "20261226-130503-dc7301",
+        "error": ""
+      },
+      {
+        "case": "close.com",
+        "wrong": {},
+        "strict": 3,
+        "strict_wrong": 0,
+        "rejected": 0,
+        "pages": 3,
+        "seconds": 17.3,
+        "cost": 0.0051,
+        "trace": "20261226-130503-40cdad",
+        "error": ""
+      },
+      {
+        "case": "front.com",
+        "wrong": {},
+        "strict": 3,
+        "strict_wrong": 0,
+        "rejected": 0,
+        "pages": 2,
+        "seconds": 14.3,
+        "cost": 0.0033,
+        "trace": "20261226-130503-3252b7",
+        "error": ""
+      },
+      {
+        "case": "gong.io",
+        "wrong": {},
+        "strict": 1,
+        "strict_wrong": 0,
+        "rejected": 1,
+        "pages": 3,
+        "seconds": 22.7,
+        "cost": 0.0045,
+        "trace": "20261226-130503-d43ea7",
+        "error": ""
+      },
+      {
+        "case": "helpscout.com",
+        "wrong": {},
+        "strict": 3,
+        "strict_wrong": 0,
+        "rejected": 0,
+        "pages": 3,
+        "seconds": 12.8,
+        "cost": 0.0039,
+        "trace": "20261226-130519-013270",
+        "error": ""
+      },
+      {
+        "case": "ideo.com",
+        "wrong": {},
+        "strict": 1,
+        "strict_wrong": 0,
+        "rejected": 0,
+        "pages": 6,
+        "seconds": 17.9,
+        "cost": 0.0057,
+        "trace": "20261226-130522-c5348b",
+        "error": ""
+      },
+      {
+        "case": "kingarthurbaking.com",
+        "wrong": {
+          "public_pricing": {
+            "expected": "yes",
+            "got": "unknown"
+          }
+        },
+        "strict": 2,
+        "strict_wrong": 1,
+        "rejected": 1,
+        "pages": 2,
+        "seconds": 29.5,
+        "cost": 0.0065,
+        "trace": "20261226-130523-817adb",
+        "error": ""
+      },
+      {
+        "case": "kit.com",
+        "wrong": {},
+        "strict": 3,
+        "strict_wrong": 0,
+        "rejected": 0,
+        "pages": 4,
+        "seconds": 16.5,
+        "cost": 0.0057,
+        "trace": "20261226-130524-7a765f",
+        "error": ""
+      },
+      {
+        "case": "lemlist.com",
+        "wrong": {},
+        "strict": 2,
+        "strict_wrong": 0,
+        "rejected": 2,
+        "pages": 3,
+        "seconds": 23.4,
+        "cost": 0.0065,
+        "trace": "20261226-130527-e00e2a",
+        "error": ""
+      },
+      {
+        "case": "patagonia.com",
+        "wrong": {},
+        "strict": 1,
+        "strict_wrong": 0,
+        "rejected": 0,
+        "pages": 7,
+        "seconds": 26.3,
+        "cost": 0.0056,
+        "trace": "20261226-130528-cb6ddf",
+        "error": ""
+      },
+      {
+        "case": "posthog.com",
+        "wrong": {},
+        "strict": 3,
+        "strict_wrong": 0,
+        "rejected": 0,
+        "pages": 2,
+        "seconds": 11.9,
+        "cost": 0.0036,
+        "trace": "20261226-130533-80f513",
+        "error": ""
+      },
+      {
+        "case": "savvycal.com",
+        "wrong": {},
+        "strict": 2,
+        "strict_wrong": 0,
+        "rejected": 0,
+        "pages": 5,
+        "seconds": 20.9,
+        "cost": 0.0049,
+        "trace": "20261226-130541-9061a8",
+        "error": ""
+      },
+      {
+        "case": "thoughtbot.com",
+        "wrong": {},
+        "strict": 1,
+        "strict_wrong": 0,
+        "rejected": 0,
+        "pages": 6,
+        "seconds": 23.3,
+        "cost": 0.0057,
+        "trace": "20261226-130541-e2ae95",
+        "error": ""
+      },
+      {
+        "case": "transistor.fm",
+        "wrong": {},
+        "strict": 2,
+        "strict_wrong": 0,
+        "rejected": 1,
+        "pages": 7,
+        "seconds": 27.9,
+        "cost": 0.0079,
+        "trace": "20261226-130545-b18f75",
+        "error": ""
+      },
+      {
+        "case": "tuple.app",
+        "wrong": {},
+        "strict": 2,
+        "strict_wrong": 0,
+        "rejected": 0,
+        "pages": 4,
+        "seconds": 18.8,
+        "cost": 0.0033,
+        "trace": "20261226-130552-650e70",
+        "error": ""
+      },
+      {
+        "case": "usefathom.com",
+        "wrong": {},
+        "strict": 2,
+        "strict_wrong": 0,
+        "rejected": 1,
+        "pages": 3,
+        "seconds": 17.9,
+        "cost": 0.0048,
+        "trace": "20261226-130553-b44af1",
+        "error": ""
+      },
+      {
+        "case": "veeva.com",
+        "wrong": {},
+        "strict": 1,
+        "strict_wrong": 0,
+        "rejected": 0,
+        "pages": 7,
+        "seconds": 27.1,
+        "cost": 0.0112,
+        "trace": "20261226-130555-7ddd87",
+        "error": ""
+      },
+      {
+        "case": "workday.com",
+        "wrong": {},
+        "strict": 1,
+        "strict_wrong": 0,
+        "rejected": 0,
+        "pages": 3,
+        "seconds": 16.7,
+        "cost": 0.0046,
+        "trace": "20261226-130602-ffc388",
+        "error": ""
+      }
+    ]
+  }
+]

@@ -6,7 +6,7 @@
 <title>Lead Research Agent</title>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Lead Research Agent" />
-    <meta property="og:description" content="Reads a company website, decides if it is a good sales lead, and backs each answer with an exact quote." />
+    <meta property="og:description" content="Give it a list of companies. It reads each website, ranks the best leads, and backs every answer with an exact quote." />
     <meta property="og:url" content="https://lead-research-agent-gules.vercel.app" />
     <meta property="og:image" content="https://lead-research-agent-gules.vercel.app/preview.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -20,51 +20,83 @@
 <style>
 :root { --ink: #1f2247; --soft: #5b5f82; --line: #dcdeea; --mark: #ffe680; --yes: #17734a; --no: #a83232; --unknown: #6a5a12; --tint: #f3f4fa; }
 * { box-sizing: border-box; }
-body { margin: 0; color: var(--ink); background: #fff; font: 400 17px/1.55 "Schibsted Grotesk", system-ui, sans-serif; }
+body { margin: 0; color: var(--ink); background: #fff; font: 400 17px/1.5 "Schibsted Grotesk", system-ui, sans-serif; }
 a { color: inherit; text-underline-offset: 3px; }
 h1, h2, h3, p, dl, dd, ol, ul { margin: 0; padding: 0; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-header { padding: 56px 0 40px; }
-h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.05; letter-spacing: -0.02em; max-width: 15ch; }
-header p { max-width: 58ch; margin-top: 18px; font-size: 19px; }
-header nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; font-weight: 500; }
+ol, .steps ul { list-style: none; }
+[hidden] { display: none !important; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+header { padding: 40px 0 28px; }
+h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.05; letter-spacing: -0.02em; }
+header p { max-width: 64ch; margin-top: 14px; font-size: 19px; }
+header nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; font-weight: 500; }
 mark { background: var(--mark); color: inherit; padding: 1px 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.viewer { display: grid; grid-template-columns: 250px 1fr; border-top: 2px solid var(--ink); }
-.picker { padding: 20px 20px 32px 0; border-right: 1px solid var(--line); }
-.picker h3 { margin: 14px 0 6px; font-size: 15px; font-weight: 500; color: var(--soft); }
-.picker h3:first-child { margin-top: 0; }
-.picker button { display: block; width: 100%; padding: 9px 12px; border: 0; border-radius: 6px; background: none; font: inherit; font-weight: 500; color: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
-.picker button:hover { background: var(--tint); }
-.picker button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 :focus-visible { outline: 3px solid #7a86ff; outline-offset: 2px; }
-.run { min-width: 0; padding: 24px 0 48px 36px; }
-.run h2 { font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; overflow-wrap: anywhere; }
-.run .summary { margin-top: 8px; max-width: 62ch; }
-.run .why { margin-top: 8px; color: var(--soft); }
-.finding { padding: 18px 0; border-bottom: 1px solid var(--line); }
-.finding:first-of-type { margin-top: 14px; }
+button, input, textarea { font: inherit; color: inherit; }
+.button { padding: 9px 16px; border: 1.5px solid var(--ink); border-radius: 6px; background: #fff; font-weight: 500; cursor: pointer; }
+.button:hover { background: var(--tint); }
+.button.main { background: var(--ink); color: #fff; }
+.button.main:hover { background: #32366b; }
+.button:disabled { opacity: .5; cursor: default; }
+.muted { color: var(--soft); font-size: 15px; overflow-wrap: anywhere; }
+.error { color: var(--no); font-weight: 500; }
+
+form { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px 48px; padding: 26px 0 30px; border-top: 2px solid var(--ink); }
+form h2 { font-size: 20px; margin-bottom: 8px; }
+form label.title { display: block; font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+textarea { width: 100%; padding: 10px 12px; border: 1px solid #a9adc9; border-radius: 6px; background: #fff; }
+textarea { display: block; resize: vertical; }
+.question textarea { field-sizing: content; min-height: 46px; resize: none; }
+.drop.over textarea { background: var(--tint); border-style: dashed; }
+.under { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; }
+.question { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; margin-bottom: 8px; }
+.question label { display: flex; gap: 6px; align-items: center; white-space: nowrap; }
+.question input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--ink); }
+.question button { width: 34px; height: 34px; border: 0; border-radius: 6px; background: none; font-size: 20px; line-height: 1; cursor: pointer; }
+.question button:hover { background: var(--tint); }
+.offer { margin-top: 20px; }
+.go { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 14px 0; border-top: 2px solid var(--ink); }
+.bar h2 { font-size: 20px; }
+.bar div { display: flex; flex-wrap: wrap; gap: 10px; }
+.viewer { display: grid; grid-template-columns: 340px minmax(0, 1fr); border-top: 1px solid var(--line); border-bottom: 2px solid var(--ink); }
+.leads { padding: 12px 16px 32px 0; border-right: 1px solid var(--line); }
+.leads button { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 2px 8px; width: 100%; padding: 11px 12px; border: 0; border-radius: 6px; background: none; text-align: left; cursor: pointer; }
+.leads button:hover { background: var(--tint); }
+.leads button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.leads .place { grid-row: span 2; font-weight: 700; font-variant-numeric: tabular-nums; }
+.leads strong { overflow-wrap: anywhere; }
+.leads small { font-size: 15px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.leads button[aria-pressed=true] small { color: #d5d8f0; }
+.lead { min-width: 0; padding: 24px 0 48px 36px; }
+.lead > h2 { font-size: 30px; line-height: 1.15; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.lead .summary { margin-top: 8px; max-width: 64ch; }
+.finding { padding: 16px 0; border-bottom: 1px solid var(--line); }
 .finding h3 { font-size: 17px; font-weight: 500; }
-.finding .answer { font-weight: 700; }
+.answer { font-weight: 700; }
 .yes { color: var(--yes); } .no { color: var(--no); } .unknown { color: var(--unknown); }
 .finding blockquote { margin: 8px 0 4px; font-size: 18px; overflow-wrap: anywhere; }
-.finding .source, .muted { color: var(--soft); font-size: 15px; overflow-wrap: anywhere; }
-.steps { margin-top: 30px; }
-.steps h3 { font-size: 20px; }
-.steps ol { list-style: none; margin-top: 10px; }
-.steps li { display: grid; grid-template-columns: 58px 1fr; gap: 12px; padding: 7px 0; font-size: 16px; }
+.email, .steps { margin-top: 28px; }
+.email h3, .steps h3 { font-size: 20px; }
+.email .paper { margin: 12px 0; padding: 18px 20px; background: var(--tint); border-radius: 6px; max-width: 66ch; }
+.email .paper p { white-space: pre-line; overflow-wrap: anywhere; }
+.email .paper .subject { font-weight: 700; margin-bottom: 10px; }
+.steps ol { margin-top: 10px; }
+.steps ol > li { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; padding: 6px 0; font-size: 16px; overflow-wrap: anywhere; }
 .steps time { color: var(--soft); font-variant-numeric: tabular-nums; }
-.steps li div { min-width: 0; overflow-wrap: anywhere; }
-.steps ul { margin: 4px 0 0 18px; color: var(--soft); }
-.about { padding: 44px 0 64px; border-top: 2px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; }
+.steps ul { color: var(--soft); }
+.about { padding: 40px 0 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; }
 .about h2 { font-size: 24px; margin-bottom: 10px; }
 .about p + p { margin-top: 12px; }
 .about dl { display: grid; grid-template-columns: 1fr auto; }
 .about dt, .about dd { padding: 8px 0; border-bottom: 1px solid var(--line); }
 .about dd { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
-@media (max-width: 760px) {
-  .viewer, .about { grid-template-columns: minmax(0, 1fr); }
-  .picker { padding-right: 0; border-right: 0; border-bottom: 1px solid var(--line); }
-  .run { padding-left: 0; }
+@media (max-width: 820px) {
+  form, .viewer, .about { grid-template-columns: minmax(0, 1fr); }
+  .leads { padding-right: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .lead { padding-left: 0; }
+  .question { grid-template-columns: 1fr auto; } .question textarea { grid-column: 1 / -1; }
 }
 </style>
 </head>
@@ -72,86 +104,65 @@ mark { background: var(--mark); color: inherit; padding: 1px 3px; box-decoration
 <div class="wrap">
   <header>
     <h1>Lead Research Agent</h1>
-    <p>It reads a company's website, decides if the company is a good sales lead, and backs each answer with <mark>an exact quote from the page</mark>. If the site does not say, it answers "unknown" instead of guessing.</p>
-    <nav><a href="https://github.com/Zaimr49/lead-research-agent">Code on GitHub</a><a href="#tested">How it is tested</a></nav>
+    <p>Give it a list of companies. It reads each website, ranks the best leads, and backs every answer with <mark>an exact quote from the page</mark>. If a site does not say, it answers "unknown" instead of guessing.</p>
+    <nav id="links"><a href="https://github.com/Zaimr49/lead-research-agent">Code on GitHub</a><a href="#tested">How it is tested</a></nav>
   </header>
   <main>
-    <section class="viewer" aria-label="Recorded runs">
-      <div class="picker" id="picker"></div>
-      <article class="run" id="run" aria-live="polite"><p>Loading the recorded runs.</p></article>
+    <form id="form" hidden>
+      <div class="drop" id="drop">
+        <label class="title" for="companies">Companies</label>
+        <textarea id="companies" rows="9" spellcheck="false" placeholder="Paste websites, one per line, or drop a CSV file here"></textarea>
+        <div class="under">
+          <button type="button" class="button" id="choose">Choose a CSV file</button>
+          <input type="file" id="file" accept=".csv,.txt,.tsv,text/csv,text/plain" hidden>
+          <span class="muted" id="found" aria-live="polite"></span>
+        </div>
+      </div>
+      <div>
+        <h2>What makes a good customer?</h2>
+        <div id="questions"></div>
+        <button type="button" class="button" id="add">Add a question</button>
+        <div class="offer">
+          <label class="title" for="offer">What do you sell? (optional)</label>
+          <textarea id="offer" rows="2" maxlength="600" placeholder="Fill this in to get a first email drafted for each good lead"></textarea>
+        </div>
+      </div>
+      <div class="go">
+        <button class="button main" id="start">Research companies</button>
+        <span class="error" id="problem" role="alert"></span>
+      </div>
+    </form>
+    <section id="results" aria-label="Results" hidden>
+      <div class="bar">
+        <h2 id="progress" aria-live="polite"></h2>
+        <div>
+          <button type="button" class="button" id="stop" hidden>Stop</button>
+          <button type="button" class="button" id="replay" hidden>Watch it work</button>
+          <button type="button" class="button" id="download">Download CSV</button>
+        </div>
+      </div>
+      <div class="viewer">
+        <div class="leads" id="leads"></div>
+        <article class="lead" id="lead"></article>
+      </div>
     </section>
-    <section class="about" id="tested">
+    <p class="error" id="broken" role="alert"></p>
+    <section class="about" id="tested" hidden>
       <div>
         <h2>What counts as proof</h2>
         <p>The model chooses which pages to read. Code decides what it may do: two tools, one website and eight pages at most.</p>
-        <p>When the agent submits its answers, code checks that every quote is really on the page. A separate model call then judges whether the quote supports the answer. A weak answer goes back with the reason. After three attempts, anything unproven becomes "unknown".</p>
-        <p>These are recorded runs. To run it on any website, follow the steps on GitHub.</p>
+        <p>Code checks that every quote is really on the page. A separate model call then judges whether the quote supports the answer. A weak answer goes back with the reason. After three attempts, anything unproven becomes "unknown".</p>
+        <p>Emails are written from proven quotes only, then checked for anything the quotes do not support. That check can miss a loose claim, so read each draft. Nothing is ever sent.</p>
+        <p>This page shows a recorded run. To run it on your own list, follow the steps on GitHub.</p>
       </div>
       <div>
         <h2>Test results</h2>
-        <dl id="results"></dl>
-        <p class="muted" style="margin-top:12px">Eight made-up websites with known answers, four runs each. The wording was improved using these same tests, so expect lower scores on new websites.</p>
+        <dl id="scores"></dl>
+        <p class="muted" style="margin-top:12px" id="scorenote"></p>
       </div>
     </section>
   </main>
 </div>
-<script>
-const el = (tag, props = {}, ...kids) => {
-  const node = Object.assign(document.createElement(tag), props)
-  node.append(...kids.filter((k) => k !== null && k !== undefined))
-  return node
-}
-const VERDICT = { fit: 'is a fit', 'not a fit': 'is not a fit', 'needs review': 'needs a person to check' }
-const STEP = {
-  read_page: (s) => [s.error ? `Tried ${s.url}. ${s.error}` : `Read ${s.url}`],
-  sent_back: () => ['Sent back once: it answered "unknown" with pages still unread'],
-  rejected: (s) => ['Report rejected', el('ul', {}, ...s.problems.map((p) => el('li', { style: 'display:list-item;padding:2px 0' }, p)))],
-  accepted: () => ['Report accepted'],
-  downgraded: () => ['Unproven answers changed to "unknown"'],
-}
-
-function show(data, run) {
-  for (const b of document.querySelectorAll('#picker button')) b.setAttribute('aria-pressed', b.dataset.id === run.id)
-  const findings = data.criteria.map((c) => {
-    const f = run.report.findings.find((x) => x.criterion === c.id)
-    const source = f.url && (run.test ? el('span', {}, f.url) : el('a', { href: f.url, rel: 'noopener' }, f.url))
-    return el('div', { className: 'finding' },
-      el('h3', {}, c.question + ' ', el('span', { className: `answer ${f.answer}` }, f.answer[0].toUpperCase() + f.answer.slice(1))),
-      f.answer === 'unknown' ? el('p', { className: 'muted' }, 'The pages it read do not say.') : el('blockquote', {}, el('mark', {}, f.quote)),
-      source ? el('p', { className: 'source' }, source) : null)
-  })
-  document.getElementById('run').replaceChildren(...[
-    el('h2', {}, `${run.company} ${VERDICT[run.verdict]}`),
-    el('p', { className: 'summary' }, run.report.summary),
-    run.test ? el('p', { className: 'why' }, `Made-up test website. What it tests: ${run.test[0].toLowerCase()}${run.test.slice(1)}.`) : null,
-    ...findings,
-    el('div', { className: 'steps' },
-      el('h3', {}, 'What the agent did'),
-      el('ol', {}, ...run.steps.map((s) => el('li', {}, el('time', {}, `${s.t.toFixed(1)} s`), el('div', {}, ...STEP[s.event](s))))),
-      el('p', { className: 'muted' }, `Model: ${run.model}. Model cost: $${run.cost.toFixed(4)}. Recorded ${run.id.slice(6, 8)}/${run.id.slice(4, 6)}/${run.id.slice(0, 4)}; the website may have changed.`)),
-  ].filter(Boolean))
-}
-
-fetch('data.json').then((r) => { if (!r.ok) throw new Error(); return r.json() }).then((data) => {
-  const picker = document.getElementById('picker')
-  for (const [title, runs] of [['Real companies', data.runs.filter((r) => !r.test)], ['Made-up test websites', data.runs.filter((r) => r.test)]]) {
-    picker.append(el('h3', {}, title), ...runs.map((run) => {
-      const button = el('button', { type: 'button', onclick: () => {
-        show(data, run)
-        if (matchMedia('(max-width: 760px)').matches) document.getElementById('run').scrollIntoView({ block: 'start' })
-      } }, run.company)
-      button.dataset.id = run.id
-      return button
-    }))
-  }
-  const rows = [
-    ['Correct answers', data.evals.correct.replace('/', ' of ')], ['False claims', data.evals.false_claims], ['Missed answers', data.evals.missed],
-    ['Average time', `${data.evals.average_seconds} s`], ['Average model cost', `$${data.evals.average_cost_usd}`],
-    ['Judge tested alone', `${data.judge.correct} of ${data.judge.checks}`],
-  ]
-  document.getElementById('results').append(...rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, String(v))]))
-  show(data, data.runs[0])
-}).catch(() => { document.getElementById('run').textContent = 'The recorded runs could not be loaded. Please refresh the page.' })
-</script>
+<script src="app.js"></script>
 </body>
 </html>
