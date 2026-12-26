@@ -9,17 +9,19 @@ RUNS = Path("runs")
 
 
 class Trace:
-    def __init__(self, folder: Path = RUNS, on_event: Callable[[dict], object] | None = None):
+    def __init__(self, folder: Path = RUNS, on_event: Callable[[dict], object] | None = None, save: bool = True):
         self.id = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
         self._start = time.monotonic()
         self._on_event = on_event
-        folder.mkdir(parents=True, exist_ok=True)
-        self.path = folder / f"{self.id}.jsonl"
+        self.path = folder / f"{self.id}.jsonl" if save else None
+        if self.path:
+            folder.mkdir(parents=True, exist_ok=True)
 
     def add(self, event: str, **data) -> None:
         line = {"t": round(time.monotonic() - self._start, 2), "event": event, **data}
-        with self.path.open("a") as f:
-            f.write(json.dumps(line, ensure_ascii=False) + "\n")
+        if self.path:
+            with self.path.open("a") as f:
+                f.write(json.dumps(line, ensure_ascii=False) + "\n")
         if self._on_event:
             self._on_event(line)
 

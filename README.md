@@ -4,9 +4,9 @@ Describe your ideal customer in a sentence and add your own yes or no questions.
 
 It can repeat the search every morning, skipping companies it has already researched. You can also give it your own list.
 
-**See a recorded run:** https://lead-research-agent-gules.vercel.app
+**Website:** https://lead-research-agent-gules.vercel.app (while live search is closed, it shows a recorded run)
 
-![The app showing ranked companies and the quotes behind each answer](site/preview.jpg)
+![The website, asking who you want to sell to](site/preview.jpg)
 
 ## Why it is built this way
 
@@ -50,11 +50,11 @@ A sales team can live with a gap. It cannot live with a confident wrong answer, 
 
 ## Run it
 
-Needs Python 3.12+ and either a Claude Code login or `ANTHROPIC_API_KEY`.
+Needs Python 3.12+ and either a Claude Code login or `ANTHROPIC_API_KEY`. With a key set, it calls the Claude API directly (`lead_agent/api.py`). Without one, it uses the login through the Claude Agent SDK (`lead_agent/login.py`). The tools, prompts and checks are the same.
 
 ```bash
 python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 python -m lead_agent serve          # the app, at http://127.0.0.1:8765
 ```
 
@@ -78,6 +78,20 @@ python -m evals.finder --live       # run four real searches to look through
 ```
 
 The starting questions are in `icp.json`.
+
+## The public website
+
+The page is in `site/`, the server in `lead_agent/web.py`, and Vercel runs both. Live search opens when the project has an `ANTHROPIC_API_KEY`. Without one, the page shows a recorded run.
+
+Strangers can use it, so it has limits the local app does not need:
+
+- **Per run:** 5 companies, 4 questions, 5 web searches and 270 seconds. When time runs out, visitors get what is finished.
+- **Per visitor:** 4 runs an hour. Three people can search at once.
+- **Per day:** $1 of model use, or whatever `SITE_DAILY_USD` says.
+- These counts live in memory, so each copy of the server has its own. The limit that cannot be passed is prepaid credit on the key, with automatic top-ups off.
+- **Addresses:** it connects to the exact address it checked, so a name cannot point somewhere private a moment later.
+- **Privacy:** searches and results are not saved. The log keeps the number of companies, the cost and the time.
+- Some websites refuse visits from Vercel's servers. In a check of 14, one did. Those companies are skipped or go to a person.
 
 ## Observing it
 
@@ -141,4 +155,5 @@ Four real searches found 32 companies. None looked obviously wrong when read thr
 - **Still open: loose claims in emails.** The checker can let a general remark through, such as "those teams work from contact lists every day". There is no scored test set for emails yet, so a person should read each draft.
 - **Still open: a person checking the real-company answers.**
 - **Still open: a rival's price inside a quote,** which the judge sometimes gets wrong.
+- **Still open: scoring the API version.** The scores above come from runs through the Claude Code login. The API version shares everything but the connection, and has only been tested with a stand-in so far.
 - Pages that need JavaScript are not read.

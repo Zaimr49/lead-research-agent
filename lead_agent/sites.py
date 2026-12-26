@@ -59,12 +59,15 @@ class LiveSite:
         self._robots: RobotFileParser | None = None
 
     async def _get(self, url: str) -> httpx.Response:
+        """The page, after redirects. It connects to the exact address that was checked, so a name cannot change where it points in between."""
         for _ in range(5):
             parts = urlparse(url)
             if parts.scheme not in ("http", "https") or bare_host(url) != bare_host(self.home):
                 raise PageError("Only pages on the company's own website can be read.")
-            await self._require_public(parts.hostname)
-            async with self._client.stream("GET", url) as response:
+            address = await self._public_address(parts.hostname)
+            target = httpx.URL(url).copy_with(host=address)
+            host = httpx.URL(url).netloc.decode()
+            async with self._client.stream("GET", target, headers={"Host": host}, extensions={"sni_hostname": httpx.URL(url).raw_host.decode()}) as response:
                 if response.is_redirect:
                     url = urljoin(url, response.headers["location"])
                     continue
@@ -73,17 +76,18 @@ class LiveSite:
                     body += chunk
                     if len(body) > MAX_BYTES:
                         raise PageError("The page is too large.")
-                return httpx.Response(response.status_code, headers={"content-type": response.headers.get("content-type", "")}, content=body, request=response.request)
+                return httpx.Response(response.status_code, headers={"content-type": response.headers.get("content-type", "")}, content=body, request=httpx.Request("GET", url))
         raise PageError("Too many redirects.")
 
     @staticmethod
-    async def _require_public(host: str) -> None:
+    async def _public_address(host: str) -> str:
         try:
             found = await asyncio.get_running_loop().getaddrinfo(host, None, type=socket.SOCK_STREAM)
         except OSError as error:
             raise PageError("That address does not exist.") from error
         if not all(ipaddress.ip_address(info[4][0]).is_global for info in found):
             raise PageError("That address is not public.")
+        return next((info[4][0] for info in found if info[0] == socket.AF_INET), found[0][4][0])
 
     async def _allowed(self, url: str) -> bool:
         if self._robots is None:

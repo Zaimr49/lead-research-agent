@@ -3,19 +3,11 @@ from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from functools import partial
 
-from claude_agent_sdk import (
-    AssistantMessage,
-    ClaudeAgentOptions,
-    ResultMessage,
-    TextBlock,
-    create_sdk_mcp_server,
-    query,
-    tool,
-)
 from pydantic import ValidationError
 
 from .evidence import problems
 from .judge import unsupported
+from .llm import Tool, run_agent
 from .models import Criterion, Finding, Report, verdict
 from .sites import Page, PageError, Site
 from .trace import Trace
@@ -151,57 +143,29 @@ def report_schema(criteria: list[Criterion]) -> dict:
     return schema
 
 
-def build_tools(session: Session):
-    @tool("read_page", "Read one page of the company's website. Returns its text and links.", {"url": str})
-    async def read_page(args):
-        return {"content": [{"type": "text", "text": await session.read_page(args["url"])}]}
-
-    @tool("submit_report", "Submit the finished report. Quotes are checked against the pages you read.", report_schema(session.criteria))
-    async def submit_report(args):
-        return {"content": [{"type": "text", "text": await session.submit_report(args)}]}
-
-    return create_sdk_mcp_server("lead", tools=[read_page, submit_report])
+def build_tools(session: Session) -> list[Tool]:
+    page = {"type": "object", "required": ["url"], "properties": {"url": {"type": "string"}}}
+    return [
+        Tool("read_page", "Read one page of the company's website. Returns its text and links.", page, lambda args: session.read_page(args["url"])),
+        Tool("submit_report", "Submit the finished report. Quotes are checked against the pages you read.",
+             report_schema(session.criteria), session.submit_report),
+    ]
 
 
 async def research(site: Site, criteria: list[Criterion], model: str = DEFAULT_MODEL, use_judge: bool = True,
-                   on_event: Callable[[dict], object] | None = None) -> Result:
-    trace = Trace(on_event=on_event)
+                   on_event: Callable[[dict], object] | None = None, save: bool = True) -> Result:
+    trace = Trace(on_event=on_event, save=save)
     session = Session(site, criteria, trace, judge=partial(unsupported, model=model) if use_judge else None)
     trace.add("start", company=site.home, model=model, judge=use_judge)
     questions = "\n".join(f"- criterion {c.id}: {c.question}" for c in criteria)
-    options = ClaudeAgentOptions(
-        model=model,
-        system_prompt=SYSTEM,
-        mcp_servers={"lead": build_tools(session)},
-        strict_mcp_config=True,  # ignore any other servers set up on this computer
-        tools=[],  # no shell, files or web: only the two tools above
-        allowed_tools=["mcp__lead__read_page", "mcp__lead__submit_report"],
-        setting_sources=[],
-        max_turns=MAX_TURNS,
-        max_budget_usd=MAX_COST_USD,
-    )
-    result = Result("needs review", None, trace.id, 0, 0)
-    try:
-        async for message in query(prompt=f"Company website: {site.home}\n\nCriteria:\n{questions}", options=options):
-            if isinstance(message, AssistantMessage):
-                for block in message.content:
-                    if isinstance(block, TextBlock) and block.text.strip():
-                        trace.add("thought", text=block.text.strip())
-            elif isinstance(message, ResultMessage):
-                result.turns = message.num_turns
-                result.seconds = round(message.duration_ms / 1000, 1)
-                result.cost_usd = round(message.total_cost_usd or 0, 4)
-                if message.is_error:
-                    result.error = message.result or message.subtype
-    except Exception as error:  # keep the trace and hand the lead to a person
-        result.error = f"{type(error).__name__}: {error}"
+    run = await run_agent(SYSTEM, f"Company website: {site.home}\n\nCriteria:\n{questions}", build_tools(session), model,
+                          max_turns=MAX_TURNS, max_cost=MAX_COST_USD, on_text=lambda text: trace.add("thought", text=text))
+    result = Result("needs review", None, trace.id, len(session.pages), session.rejected, run.turns, run.seconds,
+                    round(run.cost + session.judge_cost, 4), run.error)
     if session.accepted:
         result.report = session.accepted
         result.verdict = verdict(criteria, session.accepted.findings)
     elif not result.error:
         result.error = "The agent stopped without an accepted report."
-    result.cost_usd = round(result.cost_usd + session.judge_cost, 4)
-    result.pages_read = len(session.pages)
-    result.rejected_reports = session.rejected
     trace.add("end", verdict=result.verdict, turns=result.turns, seconds=result.seconds, cost_usd=result.cost_usd, error=result.error)
     return result

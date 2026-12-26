@@ -1,16 +1,16 @@
-// One page, two uses. On your own computer it runs the agent. On the public site it
-// plays back a saved run. Both draw the same stream of events.
+// One page for the public site and for the app on your own computer. Both draw the same
+// stream of events, whether it comes from a live run or from the saved example.
 const $ = (id) => document.getElementById(id)
 const el = (tag, props = {}, ...kids) => {
   const node = Object.assign(document.createElement(tag), props)
   node.append(...kids.flat().filter((k) => k !== null && k !== undefined && k !== false))
   return node
 }
-const LIVE = ['localhost', '127.0.0.1'].includes(location.hostname)
 const SPEED = 4
 const VERDICT = { fit: 'Good fit', 'not a fit': 'Not a fit', 'needs review': 'Needs a person to check' }
 const capital = (text) => text[0].toUpperCase() + text.slice(1)
 
+let server = null // what this server allows, or null when it cannot run searches
 let run = null
 let selected = null
 let picked = false // until someone picks a company, follow the best one
@@ -89,12 +89,12 @@ function drawEmail(lead) {
     copy.onclick = () => navigator.clipboard.writeText(`${email.subject}\n\n${email.body}`).then(() => { copy.textContent = 'Copied' }, () => { copy.textContent = 'Could not copy' })
     return el('section', { className: 'email' }, el('h3', {}, 'First email'),
       el('div', { className: 'paper' }, el('p', { className: 'subject' }, email.subject), el('p', {}, email.body)),
-      copy, el('p', { className: 'muted', style: 'margin-top:8px' }, LIVE ? 'Uses proven quotes only. Nothing has been sent.' : `Example draft for a made-up seller: "${run.offer}" Nothing was sent.`))
+      copy, el('p', { className: 'muted', style: 'margin-top:8px' }, !run.example ? 'Uses proven quotes only. Nothing has been sent.' : `Example draft for a made-up seller: "${run.offer}" Nothing was sent.`))
   }
   if (lead.email) return el('section', { className: 'email' }, el('h3', {}, 'No email'), el('p', { className: 'muted' }, 'No draft passed the checks:'), ...lead.email.problems.map((p) => el('p', { className: 'muted' }, p)))
   const proven = answersOf(lead).some((f) => f.answer !== 'unknown')
   const offer = $('offer').value.trim()
-  if (!LIVE || run.past || !proven || run.state === 'running' || offer.length < 10) return null
+  if (server?.mode !== 'local' || run.past || !proven || run.state === 'running' || offer.length < 10) return null
   const draft = el('button', { type: 'button', className: 'button' }, 'Draft an email')
   const problem = el('p', { className: 'error' })
   draft.onclick = async () => {
@@ -119,7 +119,6 @@ const drawSteps = (steps, start) => el('ol', {}, steps.map((s) => el('li', {}, e
 function drawFinder() {
   return [
     el('h2', {}, run.error ? 'No companies found' : run.state === 'finding' ? 'Looking for companies' : 'The search was stopped'),
-    el('p', { className: 'summary' }, run.search),
     run.error && el('p', { className: 'error' }, run.error),
     el('section', { className: 'steps' }, drawSteps(run.finder ?? [], 0)),
   ].filter(Boolean)
@@ -148,12 +147,12 @@ function draw() {
   const done = run.leads.filter((l) => l.state === 'done').length
   const cost = run.leads.reduce((sum, l) => sum + (l.result?.cost ?? 0) + (l.email?.cost ?? 0), run.find_cost ?? 0)
   $('results').hidden = false
-  $('progress').textContent = looking ? (run.error ? 'Nothing to research' : `${run.leads.length} of ${run.wanted} companies found`) : run.state === 'done'
+  $('heading').textContent = run.example ? `Example: ${run.search}` : run.search || 'Your list'
+  $('progress').textContent = looking ? (run.error ? 'Nothing to research' : `Looking for companies. ${run.leads.length} of ${run.wanted} found so far`) : run.state === 'done'
     ? `${done} companies in ${Math.round(run.seconds)} seconds, $${cost.toFixed(2)} of model use`
-    : run.state === 'stopped' ? `Stopped after ${done} of ${run.leads.length}` : `${done} of ${run.leads.length} done`
-  $('stop').hidden = !(LIVE && ['running', 'finding'].includes(run.state))
-  $('replay').hidden = LIVE
-  $('replay').classList.toggle('main', !LIVE)
+    : run.state === 'stopped' ? `Stopped after ${done} of ${run.leads.length}` : `Reading their websites. ${done} of ${run.leads.length} done`
+  $('stop').hidden = !(!run.example && ['running', 'finding'].includes(run.state))
+  $('replay').hidden = !run.example
   $('replay').textContent = ['running', 'finding'].includes(run.state) ? 'Skip to the end' : 'Watch it work'
   $('download').disabled = !done
   const focused = document.activeElement?.dataset?.lead
@@ -194,7 +193,7 @@ async function send(path, data, signal) {
     answer = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data), signal })
   } catch (error) {
     if (error.name === 'AbortError') throw error
-    throw new Error('The app is not running. Start it again in Terminal.')
+    throw new Error(server?.mode === 'local' ? 'The app is not running. Start it again in Terminal.' : 'The site could not be reached. Check your connection and try again.')
   }
   if (!answer.ok) throw new Error((await answer.json().catch(() => ({}))).error ?? 'Something went wrong. Try again.')
   return answer
@@ -213,27 +212,33 @@ function addQuestion(question = '', must = false) {
   limitQuestions()
   return text
 }
+const askedQuestions = () => [...$('questions').children].map((row) => ({ question: row.querySelector('textarea').value.trim(), must: row.querySelector('[type=checkbox]').checked })).filter((q) => q.question)
+const sayChecks = () => { $('checks').textContent = `Now: ${askedQuestions().map((q) => q.question.split('?')[0] + '?').join(' ')}` }
 function limitQuestions() {
   const rows = $('questions').children
-  $('add').disabled = rows.length >= 6
+  $('add').disabled = rows.length >= (server?.max_questions ?? 4)
   for (const row of rows) row.querySelector('button').disabled = rows.length === 1
+  sayChecks()
 }
 
 async function start(event) {
   event.preventDefault()
   $('problem').textContent = ''
-  const questions = [...$('questions').children].map((row) => ({ question: row.querySelector('textarea').value.trim(), must: row.querySelector('[type=checkbox]').checked })).filter((q) => q.question)
+  const questions = askedQuestions()
   const search = finding() ? $('search').value.trim() : ''
   if (finding() && search.length < 10) return void ($('problem').textContent = 'Describe the companies you want in a few more words.')
-  if (finding() && !$('wanted').checkValidity()) return void ($('problem').textContent = 'Choose between 1 and 25 companies.')
+  if (finding() && !$('wanted').checkValidity()) return void ($('problem').textContent = `Choose between 1 and ${server.max_leads} companies.`)
   if (!finding() && !$('companies').value.trim()) return void ($('problem').textContent = 'Add at least one company website.')
   if (!questions.length) return void ($('problem').textContent = 'Add at least one question.')
   if (questions.some((q) => q.question.length < 8)) return void ($('problem').textContent = 'Write each question as a full yes or no question.')
-  $('start').disabled = true
+  timers.forEach(clearTimeout)
+  $('start').disabled = $('again').disabled = true
+  $('start').textContent = 'Working'
+  $('promise').textContent = 'Keep this page open while it works.'
   stopper = new AbortController()
   let finished = false
   try {
-    const answer = await send('/api/research', { companies: search ? '' : $('companies').value, search, wanted: Number($('wanted').value) || 10, questions, offer: $('offer').value.trim() }, stopper.signal)
+    const answer = await send('/api/research', { companies: search ? '' : $('companies').value, search, wanted: Number($('wanted').value), questions, offer: $('offer').value.trim() }, stopper.signal)
     const reader = answer.body.pipeThrough(new TextDecoderStream()).getReader()
     let rest = ''
     for (;;) {
@@ -254,16 +259,19 @@ async function start(event) {
     if (error.name !== 'AbortError') $('problem').textContent = error.message
     if (['running', 'finding'].includes(run?.state)) { run.state = 'stopped'; run.leads.forEach((l) => { l.writing = false }); draw() }
   } finally {
-    $('start').disabled = false
-    pastLists()
+    $('start').disabled = $('again').disabled = false
+    chooseSource()
+    if (server.mode === 'local') pastLists()
   }
 }
 
 const finding = () => document.querySelector('[name=source]:checked').value === 'find'
 function chooseSource() {
-  $('describe').hidden = !finding()
+  $('describe').hidden = $('ideas').hidden = $('many').hidden = !finding()
   $('drop').hidden = finding()
-  $('start').textContent = finding() ? 'Find and research' : 'Research companies'
+  if ($('start').disabled) return
+  $('start').textContent = $('again').textContent = finding() ? 'Find companies' : 'Check my list'
+  $('promise').textContent = server.mode === 'local' ? '' : `Free, no account. ${finding() ? '' : `Up to ${server.max_leads} companies. `}Usually takes a minute or two.`
 }
 
 async function pastLists() {
@@ -286,7 +294,7 @@ let checking = 0
 async function countCompanies() {
   const mine = ++checking
   const companies = $('companies').value
-  if (!companies.trim()) return void ($('found').textContent = '')
+  if (!companies.trim() || server.mode !== 'local') return void ($('found').textContent = '')
   try {
     const { count, skipped } = await (await send('/api/check', { companies })).json()
     if (mine === checking) $('found').textContent = `${count} ${count === 1 ? 'company' : 'companies'} found${skipped ? `, ${skipped} ${skipped === 1 ? 'row' : 'rows'} without a website` : ''}`
@@ -301,16 +309,30 @@ async function useFile(file) {
   countCompanies()
 }
 
-async function live() {
-  const setup = await (await fetch('/api/setup')).json()
+function closed() {
+  $('form').hidden = true
+  $('closed').hidden = false
+}
+
+async function open() {
+  const answer = await fetch('/api/setup')
+  if (!answer.ok) throw new Error()
+  const setup = await answer.json()
+  if (!setup.open) return closed()
+  server = setup
   setup.criteria.forEach((c) => addQuestion(c.question, c.must))
-  $('form').hidden = false
-  $('links').hidden = true
+  const local = setup.mode === 'local'
+  $('wanted').max = setup.max_leads
+  $('wanted').value = Math.min(10, setup.max_leads)
+  if (local) $('search').maxLength = $('offer').maxLength = 600
+  $('links').hidden = $('footer').hidden = local
+  $('start').disabled = $('again').disabled = false
   $('form').onsubmit = start
+  $('search').onkeydown = (e) => { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); $('form').requestSubmit() } }
   document.querySelectorAll('[name=source]').forEach((r) => { r.onchange = chooseSource })
+  document.querySelectorAll('#ideas button').forEach((b) => { b.onclick = () => { $('search').value = b.textContent; $('search').focus() } })
   chooseSource()
-  $('lists').onchange = openList
-  await pastLists()
+  $('questions').addEventListener('input', sayChecks)
   $('add').onclick = () => addQuestion().focus()
   $('stop').onclick = () => stopper.abort()
   $('choose').onclick = () => $('file').click()
@@ -321,20 +343,23 @@ async function live() {
   drop.ondragover = (e) => { e.preventDefault(); drop.classList.add('over') }
   drop.ondragleave = () => drop.classList.remove('over')
   drop.ondrop = (e) => { e.preventDefault(); drop.classList.remove('over'); useFile(e.dataTransfer.files[0]) }
+  if (local) {
+    $('lists').onchange = openList
+    await pastLists()
+  }
 }
 
-async function recorded() {
+async function example() {
   const answer = await fetch('data.json')
   if (!answer.ok) throw new Error()
   const data = await answer.json()
-  const finish = () => { timers.forEach(clearTimeout); timers = []; data.events.forEach(apply); draw() }
+  const show = (event) => { apply(event); run.example = true }
+  const finish = () => { timers.forEach(clearTimeout); timers = []; data.events.forEach(show); draw() }
   $('replay').onclick = () => {
     if (['running', 'finding'].includes(run.state)) return finish()
-    timers = data.events.map((e) => setTimeout(() => { apply(e); draw() }, (e.t * 1000) / SPEED))
+    timers = data.events.map((e) => setTimeout(() => { show(e); draw() }, (e.t * 1000) / SPEED))
   }
-  finish()
-  $('searched').textContent = run.search
-  $('recorded').hidden = false
+  if (!run) finish() // a visitor may already have started their own search
   const { real, made_up: madeUp, judge, match } = data.scores
   const of = (text) => text.replace('/', ' of ')
   const rows = [
@@ -352,4 +377,8 @@ async function recorded() {
 }
 
 $('download').onclick = download
-;(LIVE ? live() : recorded()).catch(() => { $('broken').textContent = LIVE ? 'The app could not start. Check Terminal, then refresh.' : 'The recorded run could not be loaded. Please refresh the page.' })
+const here = ['localhost', '127.0.0.1'].includes(location.hostname)
+open().catch(() => {
+  if (here && !server) return void ($('broken').textContent = 'The app could not start. Check Terminal, then refresh.')
+  closed()
+}).then(() => server?.mode !== 'local' && example().catch(() => { $('broken').textContent = 'The example could not be loaded. Please refresh the page.' }))

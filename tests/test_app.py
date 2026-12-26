@@ -81,7 +81,7 @@ def test_no_email_is_better_than_an_unproven_one(monkeypatch):
 
 @pytest.fixture
 def client(monkeypatch, tmp_path):
-    async def research(site, criteria, model, on_event):
+    async def research(site, criteria, model, on_event, save):
         on_event({"t": 0.1, "event": "thought", "text": "private"})
         on_event({"t": 0.2, "event": "read_page", "url": site})
         if site == "broken.com":
@@ -173,7 +173,7 @@ SEARCH = {**JOB, "companies": "", "search": "Software companies that help dentis
 def test_a_search_finds_companies_and_the_next_one_skips_them(client, monkeypatch, tmp_path):
     asked = []
 
-    async def find(description, wanted, model, seen, tell):
+    async def find(description, wanted, model, seen, tell, **_):
         asked.append(seen)
         tell({"event": "found", "host": "acme.com", "name": "Acme", "why": "x"})
         return [Lead("acme.com", "Acme"), Lead("broken.com", "Broken")], 0.02
@@ -191,7 +191,7 @@ def test_a_search_finds_companies_and_the_next_one_skips_them(client, monkeypatc
 
 
 def test_a_failed_search_ends_with_the_reason(client, monkeypatch):
-    async def find(*_):
+    async def find(*_, **__):
         raise RuntimeError("No new companies were found.")
 
     monkeypatch.setattr(finder, "find_companies", find)

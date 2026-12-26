@@ -9,6 +9,7 @@ import json
 import time
 import uuid
 from collections.abc import AsyncIterator
+from contextlib import nullcontext
 
 from . import finder
 from .agent import DEFAULT_MODEL, Result, research
@@ -39,13 +40,19 @@ async def email_event(company: str, result: Result, criteria: list[Criterion], o
 
 async def research_list(leads: list[Lead], criteria: list[Criterion], offer: str = "", model: str = DEFAULT_MODEL,
                         results: dict[str, Result] | None = None, site=LiveSite,
-                        search: str = "", wanted: int = 10) -> AsyncIterator[dict]:
-    """Yields events until every company is done. With `search`, it finds the companies itself. Stopping early cancels what is still running."""
+                        search: str = "", wanted: int = 10, save: bool = True, searches: int = finder.MAX_SEARCHES,
+                        seconds: float | None = None) -> AsyncIterator[dict]:
+    """Yields events until every company is done. With `search`, it finds the companies itself. Stopping early cancels what is still running.
+
+    `save` keeps the run on disk and skips companies found before. `seconds` ends the run in time, with what is finished by then.
+    """
     began = time.monotonic()
     list_id = time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:6]
-    LISTS.mkdir(parents=True, exist_ok=True)
+    if save:
+        LISTS.mkdir(parents=True, exist_ok=True)
     events: asyncio.Queue[dict] = asyncio.Queue()
     gate = asyncio.Semaphore(AT_ONCE)
+    finished: set[int] = set()
 
     async def one(number: int, lead: Lead) -> None:
         def tell(event: dict) -> None:
@@ -53,9 +60,10 @@ async def research_list(leads: list[Lead], criteria: list[Criterion], offer: str
 
         async with gate:
             tell({"event": "start"})
-            result = await research(site(lead.host), criteria, model, on_event=lambda e: e["event"] in SHOWN and tell(e))
+            result = await research(site(lead.host), criteria, model, on_event=lambda e: e["event"] in SHOWN and tell(e), save=save)
             if results is not None:
                 results[result.trace_id] = result
+            finished.add(number)
             answers = [f.answer for f in result.report.findings] if result.report else ["unknown"] * len(criteria)
             tell({"event": "result", "trace": result.trace_id, "verdict": result.verdict, "rank": rank(result.verdict, answers),
                   "report": result.report.model_dump() if result.report else None, "pages": result.pages_read,
@@ -69,7 +77,9 @@ async def research_list(leads: list[Lead], criteria: list[Criterion], offer: str
         if search:
             events.put_nowait({"event": "finding", "id": list_id, "model": model, "search": search, "wanted": wanted})
             try:
-                found, find_cost = await finder.find_companies(search, wanted, model, finder.already_researched(LISTS), events.put_nowait)
+                found, find_cost = await finder.find_companies(
+                    search, wanted, model, finder.already_researched(LISTS) if save else set(), events.put_nowait,
+                    searches=searches, seconds=seconds and seconds * 0.5)
             except Exception as error:
                 events.put_nowait({"event": "failed", "error": str(error)})
                 events.put_nowait({"event": "done"})
@@ -77,22 +87,32 @@ async def research_list(leads: list[Lead], criteria: list[Criterion], offer: str
         events.put_nowait({"event": "list", "id": list_id, "model": model, "offer": offer, "find_cost": find_cost,
                            "criteria": [c.model_dump() for c in criteria],
                            "leads": [{"host": lead.host, "name": lead.name} for lead in found]})
-        outcomes = await asyncio.gather(*(one(i, lead) for i, lead in enumerate(found)), return_exceptions=True)
+        tasks = [asyncio.create_task(one(i, lead)) for i, lead in enumerate(found)]
+        try:
+            await asyncio.wait(tasks, timeout=seconds and max(1, seconds - (time.monotonic() - began)))
+        finally:
+            for task in tasks:
+                task.cancel()
+        outcomes = await asyncio.gather(*tasks, return_exceptions=True)
         for number, outcome in enumerate(outcomes):
-            if isinstance(outcome, Exception):
+            late = isinstance(outcome, asyncio.CancelledError)
+            if late and number in finished:  # only its email was still being written
+                events.put_nowait({"event": "email", "lead": number, "email": None, "problems": ["There was no time left to write it."], "cost": 0})
+            elif isinstance(outcome, BaseException):
                 events.put_nowait({"event": "result", "lead": number, "trace": "", "verdict": "needs review",
-                                   "rank": rank("needs review", ["unknown"] * len(criteria)), "report": None, "pages": 0,
-                                   "seconds": 0, "cost": 0, "error": f"{type(outcome).__name__}: {outcome}"})
+                                   "rank": rank("needs review", ["unknown"] * len(criteria)), "report": None, "pages": 0, "seconds": 0, "cost": 0,
+                                   "error": "There was no time left to finish this one." if late else f"{type(outcome).__name__}: {outcome}"})
         events.put_nowait({"event": "done"})
 
     work = asyncio.create_task(everything())
     try:
-        with (LISTS / f"{list_id}.jsonl").open("a") as saved:
+        with (LISTS / f"{list_id}.jsonl").open("a") if save else nullcontext() as saved:
             while True:
                 event = await events.get()
                 event["t"] = round(time.monotonic() - began, 2)
-                saved.write(json.dumps(event, ensure_ascii=False) + "\n")
-                saved.flush()
+                if saved:
+                    saved.write(json.dumps(event, ensure_ascii=False) + "\n")
+                    saved.flush()
                 yield event
                 if event["event"] == "done":
                     return

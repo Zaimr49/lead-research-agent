@@ -11,16 +11,15 @@ import re
 from collections.abc import Callable
 from pathlib import Path
 
-from claude_agent_sdk import AssistantMessage, ClaudeAgentOptions, ResultMessage, ToolUseBlock, create_sdk_mcp_server, query, tool
-
 from pydantic import BaseModel, Field
 
 from .leads import Lead, host_of
-from .llm import ask
+from .llm import Tool, ask, run_agent
 from .sites import LiveSite, PageError
 
 MAX_TURNS = 20
 MAX_COST_USD = 0.60
+MAX_SEARCHES = 15
 # Pages about companies, not companies to sell to.
 DIRECTORIES = ("g2.com", "capterra.com", "getapp.com", "softwareadvice.com", "sourceforge.net", "slashdot.org", "producthunt.com",
                "trustpilot.com", "wikipedia.org", "youtube.com", "reddit.com", "medium.com", "github.com", "ycombinator.com",
@@ -130,35 +129,22 @@ class Finder:
         return f"{len(self.leads)} accepted so far. Find {missing} more." + ("\nSkipped:\n- " + "\n- ".join(skipped) if skipped else "")
 
 
-async def find_companies(description: str, wanted: int, model: str, seen: set[str], tell: Callable[[dict], object]) -> tuple[list[Lead], float]:
+async def find_companies(description: str, wanted: int, model: str, seen: set[str], tell: Callable[[dict], object],
+                         searches: int = MAX_SEARCHES, seconds: float | None = None) -> tuple[list[Lead], float]:
     finder = Finder(wanted, seen, tell, check=lambda name, homepage: fits(description, name, homepage, model))
-
-    @tool("propose_companies", "Propose companies that match. Each website is opened and checked.", SCHEMA)
-    async def propose(args):
-        return {"content": [{"type": "text", "text": await finder.propose(args["companies"])}]}
-
-    options = ClaudeAgentOptions(
-        model=model, system_prompt=SYSTEM,
-        mcp_servers={"finder": create_sdk_mcp_server("finder", tools=[propose])}, strict_mcp_config=True,
-        tools=["WebSearch"],  # it can search and propose, nothing else
-        allowed_tools=["WebSearch", "mcp__finder__propose_companies"],
-        setting_sources=[], max_turns=MAX_TURNS, max_budget_usd=MAX_COST_USD,
-    )
     known = f"\n\nAlready researched, so do not propose: {', '.join(sorted(seen)[:200])}" if seen else ""
     prompt = f"Find {wanted} companies that match this description:\n{description}{known}"
     cost, problem = 0.0, ""
     try:
-        async for message in query(prompt=prompt, options=options):
-            if isinstance(message, AssistantMessage):
-                for block in message.content:
-                    if isinstance(block, ToolUseBlock) and block.name == "WebSearch":
-                        tell({"event": "searched", "query": str(block.input.get("query", ""))[:200]})
-            elif isinstance(message, ResultMessage):
-                cost = message.total_cost_usd or 0.0
-                if message.is_error:
-                    problem = message.result or message.subtype
-    except Exception as error:  # keep what was found before it broke
-        problem = f"{type(error).__name__}: {error}"
+        async with asyncio.timeout(seconds):
+            # It can search and propose, nothing else.
+            run = await run_agent(SYSTEM, prompt, [Tool("propose_companies", "Propose companies that match. Each website is opened and checked.",
+                                                        SCHEMA, lambda args: finder.propose(args["companies"]))],
+                                  model, max_turns=MAX_TURNS, max_cost=MAX_COST_USD, searches=searches,
+                                  on_search=lambda query: tell({"event": "searched", "query": query[:200]}))
+        cost, problem = run.cost, run.error
+    except TimeoutError:  # keep what was found in time
+        problem = "The search took too long. Try a simpler description."
     if not finder.leads:
         raise RuntimeError(problem or "No new companies were found. Try a wider description.")
     return finder.leads, round(cost + finder.cost, 4)

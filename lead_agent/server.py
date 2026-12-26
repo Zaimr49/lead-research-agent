@@ -15,7 +15,7 @@ from starlette.staticfiles import StaticFiles
 from .agent import DEFAULT_MODEL, Result
 from . import batch, daily
 from .batch import email_event, research_list
-from .leads import MAX_LEADS, read_leads
+from .leads import MAX_LEADS, Lead, read_leads
 from .models import Criterion, load_criteria
 
 ROOT = Path(__file__).parent.parent
@@ -49,25 +49,41 @@ class PageFiles(StaticFiles):
         return super().lookup_path(path)
 
 
+async def read_json(request: Request, shape):
+    # A web page open in the same browser must not be able to start runs. Browsers
+    # only send JSON across sites after asking, and this server never says yes.
+    if request.headers.get("content-type", "").split(";")[0] != "application/json":
+        raise ValueError("Send JSON.")
+    try:
+        return shape(**json.loads(await request.body()))
+    except ValidationError as error:
+        first = error.errors()[0]
+        raise ValueError(f"{' '.join(map(str, first['loc']))}: {first['msg']}") from error
+    except (ValueError, TypeError) as error:
+        raise ValueError("Send JSON.") from error
+
+
+def plan(job: Job, most: int, questions: int = 6) -> tuple[list[Lead], list[Criterion]]:
+    """The companies and questions in a job, or a ValueError that says what to fix."""
+    search = job.search.strip()
+    if search and len(search) < 10:
+        raise ValueError("Describe the companies in a few more words.")
+    leads = [] if search else read_leads(job.companies)[0]
+    if not leads and not search:
+        raise ValueError("No company websites were found in that list.")
+    if len(leads) > most:
+        raise ValueError(f"That is {len(leads)} companies. The limit is {most} at a time.")
+    if len(job.questions) > questions:
+        raise ValueError(f"The limit is {questions} questions.")
+    return leads, [Criterion(id=f"q{i}", question=q.question.strip(), must=q.must) for i, q in enumerate(job.questions, 1)]
+
+
 def create_app(model: str = DEFAULT_MODEL, criteria_path: Path = ROOT / "icp.json") -> Starlette:
     results: dict[str, Result] = {}
     asked: dict[str, list[Criterion]] = {}
 
-    async def body(request: Request, shape):
-        # A web page open in the same browser must not be able to start runs. Browsers
-        # only send JSON across sites after asking, and this server never says yes.
-        if request.headers.get("content-type", "").split(";")[0] != "application/json":
-            raise ValueError("Send JSON.")
-        try:
-            return shape(**json.loads(await request.body()))
-        except ValidationError as error:
-            first = error.errors()[0]
-            raise ValueError(f"{' '.join(map(str, first['loc']))}: {first['msg']}") from error
-        except (json.JSONDecodeError, TypeError) as error:
-            raise ValueError("Send JSON.") from error
-
     async def setup(_: Request):
-        return JSONResponse({"model": model, "max_leads": MAX_LEADS, "criteria": [c.model_dump() for c in load_criteria(criteria_path)]})
+        return JSONResponse({"mode": "local", "open": True, "max_leads": MAX_LEADS, "max_questions": 6, "criteria": [c.model_dump() for c in load_criteria(criteria_path)]})
 
     async def check(request: Request):
         """What a pasted list or CSV contains, before anything is spent."""
@@ -80,19 +96,11 @@ def create_app(model: str = DEFAULT_MODEL, criteria_path: Path = ROOT / "icp.jso
 
     async def start(request: Request):
         try:
-            job = await body(request, Job)
+            job = await read_json(request, Job)
+            leads, criteria = plan(job, MAX_LEADS)
         except ValueError as error:
             return JSONResponse({"error": str(error)}, 400)
         search = job.search.strip()
-        leads, _ = ([], 0) if search else read_leads(job.companies)
-        if search and len(search) < 10:
-            return JSONResponse({"error": "Describe the companies in a few more words."}, 400)
-        if not leads and not search:
-            return JSONResponse({"error": "No company websites were found in that list."}, 400)
-        if len(leads) > MAX_LEADS:
-            return JSONResponse({"error": f"That is {len(leads)} companies. The limit is {MAX_LEADS} at a time."}, 400)
-        criteria = [Criterion(id=f"q{i}", question=q.question.strip(), must=q.must) for i, q in enumerate(job.questions, 1)]
-
         if search:
             daily.remember(search, job.wanted, criteria, job.offer.strip())
 
@@ -110,7 +118,7 @@ def create_app(model: str = DEFAULT_MODEL, criteria_path: Path = ROOT / "icp.jso
 
     async def email(request: Request):
         try:
-            wanted = await body(request, EmailRequest)
+            wanted = await read_json(request, EmailRequest)
         except ValueError as error:
             return JSONResponse({"error": str(error)}, 400)
         result = results.get(wanted.trace)
