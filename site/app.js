@@ -153,6 +153,7 @@ function draw() {
     : run.state === 'stopped' ? `Stopped after ${done} of ${run.leads.length}` : `${done} of ${run.leads.length} done`
   $('stop').hidden = !(LIVE && ['running', 'finding'].includes(run.state))
   $('replay').hidden = LIVE
+  $('replay').classList.toggle('main', !LIVE)
   $('replay').textContent = ['running', 'finding'].includes(run.state) ? 'Skip to the end' : 'Watch it work'
   $('download').disabled = !done
   const focused = document.activeElement?.dataset?.lead
@@ -332,6 +333,8 @@ async function recorded() {
     timers = data.events.map((e) => setTimeout(() => { apply(e); draw() }, (e.t * 1000) / SPEED))
   }
   finish()
+  $('searched').textContent = run.search
+  $('recorded').hidden = false
   const { real, made_up: madeUp, judge, match } = data.scores
   const of = (text) => text.replace('/', ' of ')
   const rows = [

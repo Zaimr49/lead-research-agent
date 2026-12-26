@@ -54,6 +54,9 @@ legend { padding: 0; margin-bottom: 8px; font-size: 20px; font-weight: 700; }
 input[type=radio] { width: 18px; height: 18px; margin: 0 4px 0 0; vertical-align: -3px; accent-color: var(--ink); }
 input[type=number], select { padding: 8px 10px; border: 1px solid #a9adc9; border-radius: 6px; background: #fff; font: inherit; color: inherit; }
 input[type=number] { width: 80px; }
+.recorded { padding: 20px 0 22px; border-top: 2px solid var(--ink); }
+.recorded h2 { font-size: 24px; line-height: 1.25; }
+.recorded p { margin-top: 6px; max-width: 70ch; }
 .past { padding: 0 0 22px; } .past select { max-width: 100%; }
 .steps summary { font-size: 20px; font-weight: 700; cursor: pointer; }
 .question { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; margin-bottom: 8px; }
@@ -151,6 +154,10 @@ input[type=number] { width: 80px; }
       </div>
     </form>
     <div class="past" id="past" hidden><label>Past lists <select id="lists"><option value="">Choose one</option></select></label></div>
+    <section class="recorded" id="recorded" hidden>
+      <h2>Search: <span id="searched"></span></h2>
+      <p>This is a recorded run. Press "Watch it work" to see it find and research the companies, at four times the speed. To search for your own, <a href="https://github.com/Zaimr49/lead-research-agent#run-it">run the app on your computer</a>.</p>
+    </section>
     <section id="results" aria-label="Results" hidden>
       <div class="bar">
         <h2 id="progress" aria-live="polite"></h2>
