@@ -149,7 +149,7 @@ function draw() {
   $('results').hidden = false
   $('heading').textContent = run.example ? `Example: ${run.search}` : run.search || 'Your list'
   $('progress').textContent = looking ? (run.error ? 'Nothing to research' : `Looking for companies. ${run.leads.length} of ${run.wanted} found so far`) : run.state === 'done'
-    ? `${done} companies in ${Math.round(run.seconds)} seconds, $${cost.toFixed(2)} of model use`
+    ? `${done} ${done === 1 ? 'company' : 'companies'} in ${Math.round(run.seconds)} seconds, $${cost.toFixed(2)} of model use`
     : run.state === 'stopped' ? `Stopped after ${done} of ${run.leads.length}` : `Reading their websites. ${done} of ${run.leads.length} done`
   $('stop').hidden = !(!run.example && ['running', 'finding'].includes(run.state))
   $('replay').hidden = !run.example
