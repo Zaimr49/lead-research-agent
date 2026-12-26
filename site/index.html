@@ -13,7 +13,7 @@
     <meta property="og:image:height" content="675" />
     <meta name="twitter:card" content="summary_large_image" />
 <meta name="description" content="Describe who you want to sell to. It finds matching companies, reads their websites and ranks the best leads, with an exact quote behind every answer.">
-<meta name="theme-color" content="#1f2247">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231f2247'/><path d='M9 21c3 0 4-3 4-7H9V9h7v6c0 5-3 9-7 9zm10 0c3 0 4-3 4-7h-4V9h7v6c0 5-3 9-7 9z' fill='%23ffe04a'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,19 +23,19 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <button type="button" id="menu" aria-expanded="false" aria-controls="side">Menu</button>
   <a href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#ffe04a"/><path d="M9 21c3 0 4-3 4-7H9V9h7v6c0 5-3 9-7 9zm10 0c3 0 4-3 4-7h-4V9h7v6c0 5-3 9-7 9z" fill="#1f2247"/></svg>Saidso</a>
+  <button type="button" class="button" id="menu" aria-expanded="false" aria-controls="side">Menu</button>
 </header>
 <div class="shade" id="shade" hidden></div>
 <nav class="side" id="side" aria-label="Main">
   <a class="brand" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#ffe04a"/><path d="M9 21c3 0 4-3 4-7H9V9h7v6c0 5-3 9-7 9zm10 0c3 0 4-3 4-7h-4V9h7v6c0 5-3 9-7 9z" fill="#1f2247"/></svg>Saidso</a>
-  <a class="new" href="#/">New search</a>
-  <a class="item" href="#/leads" id="toleads">My leads <span id="leadcount"></span></a>
+  <a class="button main new" href="#/"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New search</a>
+  <a class="item" href="#/leads" id="toleads"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg>My leads <span id="leadcount"></span></a>
   <h2>Searches</h2>
   <div class="lists" id="lists"></div>
   <div class="foot">
-    <a class="item" href="#/how">How it works</a>
-    <a class="item" href="https://github.com/Zaimr49/lead-research-agent" target="_blank" rel="noopener">Source code</a>
+    <a class="item" href="#/how"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>How it works</a>
+    <a class="item" href="https://github.com/Zaimr49/lead-research-agent" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Source code</a>
   </div>
 </nav>
 <main id="main" tabindex="-1"><noscript>This app needs JavaScript.</noscript></main>
@@ -84,7 +84,8 @@
     </form>
     <p class="error" data-id="problem" role="alert"></p>
     <p class="tries" data-id="ideas"><span>Try:</span></p>
-    <p class="below" data-id="below"></p>
+    <section class="extra" data-id="extra" hidden></section>
+    <p class="terms" data-id="terms"></p>
   </div>
 </template>
 

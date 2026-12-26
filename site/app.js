@@ -15,6 +15,21 @@ const companies = (n) => count(n, 'company', 'companies')
 const capital = (text) => text[0].toUpperCase() + text.slice(1)
 const shortUrl = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
 
+// Drawn on a 24 by 24 grid. These are the only things on the page made from markup.
+const ICONS = {
+  yes: 'm5 13 4 4L19 7', no: 'M6 6l12 12M18 6 6 18', unknown: 'M6 12h12', plus: 'M12 5v14M5 12h14', save: 'M6 4h12v16l-6-4.5L6 20z',
+  export: 'M12 4v11m-4-4 4 4 4-4M5 20h14', edit: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4', trash: 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13', stop: 'M7 7h10v10H7z',
+  list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01', mail: 'M4 6h16v12H4zM4 7l8 6 8-6', close: 'M6 6l12 12M18 6 6 18', open: 'M8 16 18 6M10 6h8v8', copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
+}
+function icon(name) {
+  const box = document.createElement('span')
+  box.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`
+  return box.firstChild
+}
+const withIcon = (name, node) => { node.prepend(icon(name)); return node }
+const badge = (name) => el('span', { className: 'badge', 'aria-hidden': 'true' }, name.replace(/^the /i, '')[0].toUpperCase())
+const answer = (value) => el('span', { className: `answer ${value}` }, icon(value), capital(value))
+
 const IDEAS = ['Software companies that sell to gyms', 'Booking software for hair salons', 'Payroll software for restaurants']
 const SUGGESTED = ['Do they offer a free trial?', 'Do they have an API for developers?', 'Are they hiring salespeople now?', 'Do they name any of their customers?']
 
@@ -186,8 +201,8 @@ function drawHome() {
   const most = server?.max_questions ?? 4
   const say = () => {
     const list = asked()
-    at.toquestions.textContent = count(list.length, 'question', 'questions')
-    at.tooffer.textContent = at.offer.value.trim() ? 'Emails on' : 'Emails off'
+    at.toquestions.replaceChildren(icon('list'), count(list.length, 'question', 'questions'))
+    at.tooffer.replaceChildren(icon('mail'), at.offer.value.trim() ? 'Emails on' : 'Emails off')
     at.nomust.textContent = list.some((q) => q.must) ? '' : 'No question is "must be yes", so every company will count as a good fit.'
     const rows = at.questions.children
     at.add.disabled = rows.length >= most
@@ -312,11 +327,25 @@ function drawHome() {
     at.closed.append('A search is still running. ', el('a', { href: `#/list/${run.list.id}` }, 'See how it is going'), '. You can start another when it is done.')
     at.start.disabled = true
   }
-  if (example) at.below.append(server?.mode === 'local' ? '' : 'Free, no account. A search takes about a minute. ', el('a', { href: '#/list/example' }, 'See an example result'))
+  if (server?.mode === 'public') at.terms.textContent = 'Free to use, no account needed. A search takes about a minute.'
+  drawExtra(at.extra)
   $('main').replaceChildren(page)
   choose()
   say()
   if (own() && server) read()
+}
+
+/** Under the form: your latest searches, or for a first visit three companies from the example. */
+function drawExtra(box) {
+  if (lists.length) {
+    box.append(el('header', {}, el('h2', {}, 'Recent searches')), el('ul', { className: 'recent' }, lists.slice(0, 4).map((l) => el('li', {}, el('a', { href: `#/list/${l.id}` },
+      el('strong', {}, titleOf(l)), el('span', { className: 'muted' }, working(l) ? 'Working on it now' : `${companies(l.leads.length)}, ${when(l.made)}`))))))
+  } else if (example) {
+    const picks = ranked(example).map((lead) => ({ lead, proof: answersOf(example, lead).find((f, i) => i && f.answer === 'yes') })).filter((p) => p.proof).slice(0, 3)
+    box.append(el('header', {}, el('h2', {}, 'What you get back'), el('a', { href: '#/list/example' }, 'Open the full example')), el('ul', {}, picks.map(({ lead, proof }) => el('li', {}, el('a', { href: `#/list/example/${lead.host}` },
+      badge(nameOf(example, lead)), el('div', {}, el('strong', {}, nameOf(example, lead)), el('p', {}, example.criteria.find((c) => c.id === proof.criterion).question.split('?')[0] + '? ', el('mark', {}, proof.quote))), answer('yes'))))))
+  }
+  box.hidden = !box.children.length
 }
 
 /** Opens the new search page with this list's description, questions and offer filled in. */
@@ -356,7 +385,7 @@ function stagePicker(list, lead, label) {
 /** One row. Clicking anywhere opens the company, and its name is a real link for keyboards. */
 function row(href, on, name, small, ...cells) {
   const link = el('a', { href, 'data-key': href }, name)
-  const tr = el('tr', { className: on ? 'on' : '' }, el('td', { className: 'who' }, link, small && el('p', {}, small)), ...cells)
+  const tr = el('tr', { className: on ? 'on' : '' }, el('td', { className: 'who' }, el('div', {}, badge(name), el('div', {}, link, small && el('p', {}, small)))), ...cells)
   tr.onclick = (e) => { if (!e.target.closest('a, button, select') && !String(getSelection())) location.hash = href }
   return tr
 }
@@ -381,18 +410,18 @@ function drawList(list, host) {
     ? list.state === 'finding' ? `Looking for companies. ${size} of ${list.wanted} found so far.` : `Reading their websites. ${target} of ${size} done.`
     : `${companies(done.length)}, ${count(fits, 'good fit', 'good fits')}${list.queue.length ? `, ${list.queue.length} still to check` : ''}${server?.mode === 'local' && list.cost ? `. $${list.cost.toFixed(2)} of model use` : ''}`
   const actions = [
-    busy && button('Stop', () => run?.stop.abort()),
-    !busy && canSearch(list) && button(moreText(list), () => more(list), 'button main'),
-    done.length > 0 && button('Export CSV', () => download(titleOf(list), done.map((lead) => ({ list, lead: { ...lead, name: nameOf(list, lead) } })))),
-    !busy && button(list.example ? 'Try this search' : 'Change and run again', () => again(list)),
-    !busy && !list.example && button('Delete', async () => {
+    busy && withIcon('stop', button('Stop', () => run?.stop.abort())),
+    !busy && canSearch(list) && withIcon('plus', button(moreText(list), () => more(list), 'button main')),
+    done.length > 0 && withIcon('export', button('Export CSV', () => download(titleOf(list), done.map((lead) => ({ list, lead: { ...lead, name: nameOf(list, lead) } }))))),
+    !busy && withIcon('edit', button(list.example ? 'Try this search' : 'Change and run again', () => again(list))),
+    !busy && !list.example && withIcon('trash', button('Delete', async () => {
       const mine = list.leads.filter((l) => l.stage).length
       if (!await confirmDelete('Delete this search?', mine ? `${companies(mine)} in My leads, with your notes, will be deleted too.` : 'Its results will be gone from this browser.')) return
       lists = lists.filter((l) => l !== list)
       forget(list)
       remember({ hidden: [...(remembered().hidden ?? []), ...list.ids].slice(-200) })
       location.hash = '#/'
-    }),
+    }, 'button quiet')),
   ]
   actions.forEach((b) => b && b.setAttribute('data-key', b.textContent))
 
@@ -406,7 +435,7 @@ function drawList(list, host) {
       list.criteria.map((c) => el('th', { scope: 'col', className: 'answers', title: c.question }, el('span', {}, c.question))), !list.example && el('th', { scope: 'col', className: 'wide' }, el('span', { className: 'sr' }, 'My leads')))),
     el('tbody', {}, shown.map((lead) => row(`${here}/${lead.host}`, lead.host === host, nameOf(list, lead), small(lead),
       el('td', { className: 'verdict' }, status(lead)),
-      answersOf(list, lead).map((f) => el('td', { className: 'answers', title: f.quote }, lead.result?.report ? el('span', { className: `answer ${f.answer}` }, capital(f.answer)) : '')),
+      answersOf(list, lead).map((f) => el('td', { className: 'answers', title: f.quote }, lead.result?.report ? answer(f.answer) : '')),
       !list.example && el('td', { className: 'act wide' }, lead.result && (lead.stage ? stagePicker(list, lead, `Stage for ${nameOf(list, lead)}`)
         : el('button', { type: 'button', className: 'button', 'data-key': `save-${lead.host}`, 'aria-label': `Save ${nameOf(list, lead)} to my leads`, onclick: () => { setStage(list, lead, STAGES[0]); toast('Added to My leads') } }, 'Save')))))))
 
@@ -427,7 +456,7 @@ function drawLeads(id, host) {
   const of = (s) => all.filter(({ lead }) => lead.stage === s).length
   if (stage !== 'all' && !of(stage)) stage = 'all'
   const shown = all.filter(({ lead }) => stage === 'all' || lead.stage === stage).sort((a, b) => STAGES.indexOf(a.lead.stage) - STAGES.indexOf(b.lead.stage))
-  const exportAll = button('Export CSV', () => download('my-leads', shown.map(({ list, lead }) => ({ list, lead: { ...lead, name: nameOf(list, lead) } }))))
+  const exportAll = withIcon('export', button('Export CSV', () => download('my-leads', shown.map(({ list, lead }) => ({ list, lead: { ...lead, name: nameOf(list, lead) } })))))
   return el('div', { className: 'page' },
     el('header', { className: 'head' }, el('div', {}, el('h1', {}, 'My leads'), el('p', { className: 'sub' }, all.length ? 'The companies you saved, with your notes. Kept in this browser only.' : '')), all.length > 0 && exportAll),
     all.length > 0 && filters([['all', 'All', all.length], ...STAGES.map((s) => [s, s, of(s)])], stage, (v) => { stage = v; draw() }),
@@ -472,8 +501,8 @@ function drawEmail(list, lead) {
     const subject = el('input', { className: 'field', value: lead.email.subject, readOnly: !!list.example })
     const body = el('textarea', { className: 'body', value: lead.email.body, readOnly: !!list.example })
     subject.oninput = body.oninput = () => { Object.assign(lead.email, { subject: subject.value, body: body.value }); keep(list) }
-    const copy = button('Copy email', () => navigator.clipboard.writeText(`${subject.value}\n\n${body.value}`).then(() => toast('Email copied'), () => toast('Could not copy. Select the text instead.')))
-    const open = el('a', { className: 'button', href: '#' }, 'Open in email app')
+    const copy = withIcon('copy', button('Copy email', () => navigator.clipboard.writeText(`${subject.value}\n\n${body.value}`).then(() => toast('Email copied'), () => toast('Could not copy. Select the text instead.'))))
+    const open = withIcon('mail', el('a', { className: 'button', href: '#' }, 'Open in email app'))
     open.onclick = () => { open.href = `mailto:?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body.value)}` }
     section.append(el('label', {}, 'Subject', subject), el('label', {}, 'Message', body), el('div', { className: 'row' }, copy, open),
       el('p', { className: 'small' }, list.example ? `Example draft for a made-up seller: "${list.offer}"` : 'It uses proven quotes only, but read it before you send it. Changes you make here are kept.'))
@@ -491,16 +520,15 @@ function drawPanel(list, lead, back) {
   const name = nameOf(list, lead)
   const note = el('textarea', { rows: 3, value: lead.note ?? '', maxLength: 4000, placeholder: 'Who to ask for, what they said, when to follow up' })
   note.oninput = () => { lead.note = note.value; keep(list) }
-  const site = el('a', { href: `https://${lead.host}`, target: '_blank', rel: 'noopener' }, lead.host)
+  const site = withIcon('open', el('a', { className: 'button quiet', href: `https://${lead.host}`, target: '_blank', rel: 'noopener' }, lead.host))
   return el('aside', { className: 'panel', 'aria-label': name },
-    el('div', { className: 'topline' }, el('a', { href: back, 'data-key': 'close' }, 'Close'), site),
-    el('h2', { tabIndex: -1 }, name),
-    result ? el('p', {}, fitness(lead)) : el('p', { className: 'muted' }, working(list) ? 'Still being read' : 'Not finished'),
+    el('div', { className: 'topline' }, withIcon('close', el('a', { className: 'button quiet', href: back, 'data-key': 'close' }, 'Close')), site),
+    el('div', { className: 'title' }, badge(name), el('div', {}, el('h2', { tabIndex: -1 }, name), result ? fitness(lead) : el('p', { className: 'muted' }, working(list) ? 'Still being read' : 'Not finished'))),
     result?.report && el('p', { className: 'summary' }, result.report.summary),
     result?.error && el('p', { className: 'error summary' }, result.error),
-    result && !list.example && el('div', { className: 'row' }, lead.stage ? el('label', {}, 'Stage', stagePicker(list, lead)) : button('Save to my leads', () => { setStage(list, lead, STAGES[0]); toast('Added to My leads') }, 'button main')),
+    result && !list.example && el('div', { className: 'row' }, lead.stage ? el('label', {}, 'Stage', stagePicker(list, lead)) : withIcon('save', button('Save to my leads', () => { setStage(list, lead, STAGES[0]); toast('Added to My leads') }, 'button main'))),
     result?.report && el('section', {}, answersOf(list, lead).map((f, i) => el('div', { className: 'finding' },
-      el('h3', {}, list.criteria[i].question + ' ', el('span', { className: `answer ${f.answer}` }, capital(f.answer))),
+      el('h3', {}, el('span', {}, list.criteria[i].question), ' ', answer(f.answer)),
       f.answer === 'unknown' ? el('p', { className: 'small' }, 'The pages it read do not prove an answer.') : el('blockquote', {}, el('mark', {}, f.quote)),
       f.answer !== 'unknown' && /^https?:/.test(f.url) && el('a', { href: f.url, target: '_blank', rel: 'noopener' }, shortUrl(f.url))))),
     result && drawEmail(list, lead),
@@ -613,7 +641,30 @@ addEventListener('scroll', () => { topBefore = scrollY }, { passive: true })
 
 // ---- Start
 
+const OLD = 'https://lead-research-agent-gules.vercel.app'
+const NEW = 'https://saidso-leads.vercel.app'
+/** The app has a new address. Browsers keep saved work per address, so the old one hands it over. */
+function moveHouse() {
+  if (location.origin === OLD) {
+    const kept = Object.entries({ ...localStorage }).filter(([key]) => key.startsWith('list:') || key === 'settings')
+    const packed = encodeURIComponent(JSON.stringify(kept))
+    if (packed.length > 1_000_000) return false // too much for a link, so it stays usable here
+    location.replace(`${NEW}/${kept.length ? `#/move/${packed}` : location.hash}`)
+    return true
+  }
+  if (!location.hash.startsWith('#/move/')) return false
+  try {
+    // Only the old address may add to this browser. Anyone can write a link.
+    if (document.referrer === `${OLD}/`) for (const [key, value] of JSON.parse(decodeURIComponent(location.hash.slice(7)))) {
+      if ((key.startsWith('list:') || key === 'settings') && localStorage.getItem(key) === null) localStorage.setItem(key, value)
+    }
+  } catch { /* a damaged link must not stop the app */ }
+  history.replaceState(null, '', '#/')
+  return false
+}
+
 async function open() {
+  try { if (moveHouse()) return } catch { /* storage is turned off */ }
   try { lists = loadAll() } catch { /* storage is turned off: the app still works until the page closes */ }
   const get = (path) => fetch(path).then((a) => (a.ok ? a.json() : null)).catch(() => null)
   const [setup, data] = await Promise.all([get('/api/setup'), get('data.json')])
